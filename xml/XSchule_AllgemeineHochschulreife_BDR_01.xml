@@ -1,0 +1,273 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xsc:abschlusszeugnis xmlns:xbd="http://xbildung.de/def/xbildung/1.3/xsd"
+ xmlns:din91379="urn:xoev-de:kosit:xoev:datentyp:din-91379_2022-08"
+ xmlns:xoev-code="http://xoev.de/schemata/code/1_0"
+ xmlns:xsc="http://xschule.digital/def/xschule/1.3/xsd"
+ xmlns:ds="http://www.w3.org/2000/09/xmldsig#"
+ xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+ xsi:schemaLocation="http://xschule.digital/def/xschule/1.3/xsd">
+   
+    <xbd:titel>Zeugnis der Allgemeinen Hochsculreife</xbd:titel>
+    
+    <xbd:ausstellung>
+        <xbd:datum>2026-06-26</xbd:datum>
+        <xbd:ortsangabe>
+            <xbd:ort>Bergen</xbd:ort>
+        </xbd:ortsangabe>
+    </xbd:ausstellung>
+    
+    <xbd:gueltigkeit>
+        <xbd:beginn>2026-06-26</xbd:beginn>
+    </xbd:gueltigkeit>
+    
+    <xbd:sprache listVersionID="20240925-0">
+        <code>https://publications.europa.eu/resource/authority/language/DEU</code>
+    </xbd:sprache>
+    
+    <xsc:allgemeineAngaben>
+        <xsc:bildungsgang>Gymnasium (aHR)</xsc:bildungsgang>
+        <xsc:niveauEQR listVersionID="20230118-0">
+            <code>http://data.europa.eu/snb/eqf/4</code>
+        </xsc:niveauEQR>
+        <xsc:artDerHZB listVersionID="2027-01-01">
+            <code>http://xschule.digital/def/destatis/1.0/code/artderhzb/3</code>
+        </xsc:artDerHZB>
+        <xsc:artDesSchulabschlusses>
+            <xsc:code listVersionID="2027-01-01">
+                <code>http://xbildung.de/def/destatis/2025-10-28/code/artdesschulabschlusses/allgemeine_hochschulreife</code>
+            </xsc:code>
+        </xsc:artDesSchulabschlusses>
+       
+        <xsc:erwerb>
+            <xsc:datum>2026-06-26</xsc:datum>
+            <xsc:ort>
+                <xsc:ort>Bergen
+                </xsc:ort>
+                <xsc:staat listVersionID="2024-08-01">
+                    <code>000</code>
+                    <name>Deutschland</name>
+                </xsc:staat>
+                <xsc:verwaltungspolitischeKodierung>
+                    <xsc:kreis listVersionID="2025-03-31">
+                        <code>14523</code> <!-- Vogtlandkreis -->
+                    </xsc:kreis>
+                    <xsc:bundesland listVersionID="2010-04-01">
+                        <code>14</code><!-- Sachsen -->
+                    </xsc:bundesland>
+                    <xsc:gemeindeschluessel listVersionID="listVersionID10"><!--noch anpassen-->
+                        <code>14523050</code>
+                    </xsc:gemeindeschluessel>
+                </xsc:verwaltungspolitischeKodierung>
+            </xsc:ort>
+        </xsc:erwerb>
+    </xsc:allgemeineAngaben>
+    
+    <xsc:inhaber>
+        <xsc:nameNatuerlichePerson>
+            <xsc:anrede>Frau</xsc:anrede>
+            <xsc:familienname>
+                <xsc:name>Müller</xsc:name>
+            </xsc:familienname>
+            <xsc:vorname>
+                <xsc:name>Anna</xsc:name>
+            </xsc:vorname>
+        </xsc:nameNatuerlichePerson>
+        <xsc:geburt>
+            <xsc:datum>
+                <xbd:jahrMonatTag>2008-03-14</xbd:jahrMonatTag>
+            </xsc:datum>
+            <xsc:geburtsort>
+                <xsc:ort>Leipzig
+                </xsc:ort>
+                <xsc:staat listVersionID="2024-08-01">
+                    <code>000</code>
+                    <name>Deutschland</name>
+                </xsc:staat>
+            </xsc:geburtsort>
+        </xsc:geburt>
+        <xsc:anschrift>
+            <xsc:ort>Bergen</xsc:ort>
+        </xsc:anschrift>
+    </xsc:inhaber>
+    
+    <xsc:bildungseinrichtung>
+        <xsc:name>
+            <xsc:name>Beispielgymnasium Bergen</xsc:name>
+        </xsc:name>
+        <xsc:anschrift>
+            <xsc:strasse>Beispielstraße</xsc:strasse>
+            <xsc:hausnummer>12</xsc:hausnummer>
+            <xsc:postleitzahl>08239</xsc:postleitzahl>
+            <xsc:ort>Bergen</xsc:ort>
+            <xsc:staat listVersionID="2024-08-01">
+                <code>000</code>
+                <name>Deutschland</name>
+            </xsc:staat>
+            <xsc:verwaltungspolitischeKodierung>
+                <xsc:kreis listVersionID="2025-03-31">
+                    <code>08239</code>
+                </xsc:kreis>
+                <xsc:bundesland listVersionID="2010-04-01">
+                    <code>14</code>
+                </xsc:bundesland>
+                <xsc:gemeindeschluessel listVersionID="listVersionID27"><!--noch anpassen-->
+                    <code>14523050</code>
+                </xsc:gemeindeschluessel>
+            </xsc:verwaltungspolitischeKodierung>
+        </xsc:anschrift>
+        <xsc:artDerTraegerschaft listVersionID="2027-01-01">
+            <code>http://xbildung.de/def/code/xbildung/artdertraegerschaft/kommune</code>
+        </xsc:artDerTraegerschaft>
+        <xsc:schulform>
+            <xsc:code listVersionID="2027-01-01">
+                <code>http://xbildung.de/def/code/kmk/artderschule/gymnasium</code>
+            </xsc:code>
+        </xsc:schulform>
+    </xsc:bildungseinrichtung>
+    
+    <xsc:herausgebendeStelle>
+        <xsc:name>
+            <xsc:name>Bundesdruckerei Service</xsc:name>
+            <xsc:kurzbezeichnung>bdr</xsc:kurzbezeichnung>
+        </xsc:name>   
+    </xsc:herausgebendeStelle>
+    
+    <xsc:gesamtnote>
+        <xsc:note>
+            <xbd:note>1,7</xbd:note>
+            <xbd:wortbezeichnung>Eins Komma Sieben</xbd:wortbezeichnung>
+            <xbd:punkte>714</xbd:punkte>
+            <xbd:bewertungsschemaPunkte>
+                <xbd:schemaURI>http://xbildung.de/def/xbildung/2025-02-04/code/bewertungsschema/de_kmk_abitur_000_300_900</xbd:schemaURI>
+            </xbd:bewertungsschemaPunkte>
+            <xbd:beschreibung xml:lang="en-US">The total combines the results of Blocks I and II.</xbd:beschreibung>
+        </xsc:note>
+    </xsc:gesamtnote>
+    
+    <xsc:leistungsblock>
+        <xsc:bezeichnung>Block I</xsc:bezeichnung>
+        <xsc:leistung>
+            <xsc:bezeichnung>Deutsch</xsc:bezeichnung>
+            <xsc:fach listURI="urn:xschule-digital:xschule:codeliste:abiturfachdigital" listVersionID="2027-01-01">
+                <code>http://xschule.digital/def/code/xschule/abiturfachdigital/200</code> <!-- Deutsch -->
+            </xsc:fach>
+            <xsc:note>
+                <xbd:note>2,0</xbd:note>
+                <xbd:wortbezeichnung>Zwei Komma Null</xbd:wortbezeichnung>
+                <xbd:punkte>140</xbd:punkte>
+                <xbd:bewertungsschemaPunkte>
+                    <xbd:schemaURI>http://xbildung.de/def/xbildung/2025-02-04/code/bewertungsschema/de_kmk_abitur_000_300_900</xbd:schemaURI>
+                </xbd:bewertungsschemaPunkte>
+            </xsc:note>
+        </xsc:leistung>
+        <xsc:leistung>
+            <xsc:bezeichnung>Englsich</xsc:bezeichnung>
+            <xsc:fach listURI="urn:xschule-digital:xschule:codeliste:abiturfachdigital" listVersionID="2027-01-01">
+                <code>http://xschule.digital/def/code/xschule/abiturfachdigital/220</code> <!-- Englisch -->
+            </xsc:fach>
+            <xsc:note>
+                <xbd:note>1,3</xbd:note>
+                <xbd:wortbezeichnung>Eins Komma Drei</xbd:wortbezeichnung>
+                <xbd:punkte>200</xbd:punkte>
+                <xbd:bewertungsschemaPunkte>
+                    <xbd:schemaURI>http://xbildung.de/def/xbildung/2025-02-04/code/bewertungsschema/de_kmk_abitur_000_300_900</xbd:schemaURI>
+                </xbd:bewertungsschemaPunkte>
+            </xsc:note>
+        </xsc:leistung>
+        <xsc:leistung>
+            <xsc:bezeichnung>Latein</xsc:bezeichnung>
+            <xsc:fach listURI="urn:xschule-digital:xschule:codeliste:abiturfachdigital" listVersionID="2027-01-01">
+                <code>http://xschule.digital/def/code/xschule/abiturfachdigital/680</code> <!-- Latein -->
+            </xsc:fach>
+            <xsc:note>
+                <xbd:note>2,0</xbd:note>
+                <xbd:wortbezeichnung>Zwei Komma Null</xbd:wortbezeichnung>
+                <xbd:punkte>2140</xbd:punkte>
+                <xbd:bewertungsschemaPunkte>
+                    <xbd:schemaURI>http://xbildung.de/def/xbildung/2025-02-04/code/bewertungsschema/de_kmk_abitur_000_300_900</xbd:schemaURI>
+                </xbd:bewertungsschemaPunkte>
+            </xsc:note>
+        </xsc:leistung>
+    </xsc:leistungsblock>
+    
+    <xsc:leistungsblock>
+        <xsc:bezeichnung>Leistungsblock II</xsc:bezeichnung>
+        <xsc:leistung>
+            <xsc:bezeichnung>Mathematik</xsc:bezeichnung>
+            <xsc:fach listURI="urn:xschule-digital:xschule:codeliste:abiturfachdigital" listVersionID="2027-01-01">
+                <code>http://xschule.digital/def/code/xschule/abiturfachdigital/740</code> <!-- Mathe -->
+            </xsc:fach>
+            <xsc:note>
+                <xbd:note>1,7</xbd:note>
+                <xbd:wortbezeichnung xml:lang="en-US">Eins Komma Sieben</xbd:wortbezeichnung>
+                <xbd:punkte>78</xbd:punkte>
+                <xbd:bewertungsschemaPunkte>
+                    <xbd:schemaURI>http://xbildung.de/def/xbildung/2025-02-04/code/bewertungsschema/de_kmk_abitur_000_300_900</xbd:schemaURI>
+                </xbd:bewertungsschemaPunkte>
+            </xsc:note>
+        </xsc:leistung>
+        <xsc:leistung>
+            <xsc:bezeichnung>Physik</xsc:bezeichnung>
+            <xsc:fach listURI="urn:xschule-digital:xschule:codeliste:abiturfachdigital" listVersionID="2027-01-01">
+                <code>http://xschule.digital/def/code/xschule/abiturfachdigital/860</code> <!-- Physik -->
+            </xsc:fach>
+            <xsc:note>
+                <xbd:note>1,7</xbd:note>
+                <xbd:wortbezeichnung xml:lang="en-US">Eins Komma Sieben</xbd:wortbezeichnung>
+                <xbd:punkte>78</xbd:punkte>
+                <xbd:bewertungsschemaPunkte>
+                    <xbd:schemaURI>http://xbildung.de/def/xbildung/2025-02-04/code/bewertungsschema/de_kmk_abitur_000_300_900</xbd:schemaURI>
+                </xbd:bewertungsschemaPunkte>
+            </xsc:note>
+        </xsc:leistung>
+        <xsc:leistung>
+            <xsc:bezeichnung>Philosophie</xsc:bezeichnung>
+            <xsc:fach listURI="urn:xschule-digital:xschule:codeliste:abiturfachdigital" listVersionID="2027-01-01">
+                <code>http://xschule.digital/def/code/xschule/abiturfachdigital/840</code> <!-- Philosophie -->
+            </xsc:fach>
+            <xsc:note>
+                <xbd:note>1,7</xbd:note>
+                <xbd:wortbezeichnung xml:lang="en-US">Eins Komma Sieben</xbd:wortbezeichnung>
+                <xbd:punkte>78</xbd:punkte>
+                <xbd:bewertungsschemaPunkte>
+                    <xbd:schemaURI>http://xbildung.de/def/xbildung/2025-02-04/code/bewertungsschema/de_kmk_abitur_000_300_900</xbd:schemaURI>
+                </xbd:bewertungsschemaPunkte>
+            </xsc:note>
+        </xsc:leistung>  
+    </xsc:leistungsblock>
+    
+    <xsc:sprachkenntnisse>
+        <xsc:fremdsprache>
+            <xsc:sprache listVersionID="20240925-0">
+                <code>https://publications.europa.eu/resource/authority/language/ENG</code> <!-- Englisch -->
+            </xsc:sprache>
+            <xsc:abfolge>
+                <xsc:code listVersionID="2027-01-01">
+                    <code>http://xschule.digital/def/code/xschule/abfolgederfremdsprachen/1_fremdsprache</code>
+                </xsc:code>
+            </xsc:abfolge>
+            <xsc:ger>
+                <code>http://data.europa.eu/snb/cefr/c_097c5ed1</code> <!-- B2 -->
+            </xsc:ger>
+            <xsc:ger>
+                <code>http://data.europa.eu/snb/cefr/c_2f49f1ce</code> <!-- C1 -->
+            </xsc:ger>
+            <xsc:belegteJahre>6</xsc:belegteJahre>
+        </xsc:fremdsprache>
+        <xsc:fremdsprache>
+            <xsc:sprache listVersionID="20240925-0">
+                <code>https://publications.europa.eu/resource/authority/language/LAT</code> <!-- Latein -->
+            </xsc:sprache>
+            <xsc:abfolge>
+                <xsc:code listVersionID="2027-01-01">
+                    <code>http://xschule.digital/def/code/xschule/abfolgederfremdsprachen/2_fremdsprache</code>
+                </xsc:code>
+            </xsc:abfolge>
+            <xsc:belegteJahre>3</xsc:belegteJahre>
+        </xsc:fremdsprache>
+        <xsc:weitereSprachkenntnisse listVersionID="2027-01-01">
+            <code>http://xschule.digital/def/code/xschule/artweiterersprachkenntnisse/latinum</code>
+        </xsc:weitereSprachkenntnisse>
+    </xsc:sprachkenntnisse>
+    
+</xsc:abschlusszeugnis>

@@ -1,19 +1,19 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<xsc:schueler.wechsel.0001 xmlns:xsc="http://xschule.digital/def/xschule/1.2/xsd"
+<xsc:dokumente.schulwechsel xmlns:xsc="http://xschule.digital/def/xschule/1.3/xsd"
     xmlns:din91379="urn:xoev-de:kosit:xoev:datentyp:din-91379_2022-08"
     xmlns:ds="http://www.w3.org/2000/09/xmldsig#"
-    xmlns:xbd="http://xbildung.de/def/xbildung/1.2/xsd"
+    xmlns:xbd="http://xbildung.de/def/xbildung/1.3/xsd"
     xmlns:xoev-code="http://xoev.de/schemata/code/1_0"
     xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
-    xsi:schemaLocation="http://xschule.digital/def/xschule/1.2/xsd https://xschule.digital/def/xschule/1.2/xsd/xschule.xsd">
+    xsi:schemaLocation="http://xschule.digital/def/xschule/1.3/xsd">
 
 
 
     <!--
-        Datum: 10.11.2025
+        Datum: 05.11.2026
         Name der Beispieldatei: XSchule_Wechsel_01
         Beschreibung des Beispieldatensatzes: Stammdatensatz und weitere Angaben zum Wechsel in der Primarstufe
-        Lizenz: XSchule - Creative Commons 4.0 Namensnennung International, ]init[ AG im Auftrag des Landes Sachsen-Anhalt
+        Lizenz: XSchule - Creative Commons 4.0 Namensnennung International, ]init[ AG im Auftrag der Bundesrepublik Deutschland
         
         Fachlicher Sachverhalt: 
         Schüler der Klasse 1 aus der Schule Musterschule im Bundesland Brandenburg geht ab 01.09.2025 normal versetzt in die 2. Klasse im Bundesland Bayern.
@@ -50,7 +50,7 @@
             </xsc:datum>
             <xsc:geburtsort>
                 <xsc:ort>Villingen-Schwenningen</xsc:ort>
-                <xsc:staat listVersionID="2024-08-01">
+                <xsc:staat listVersionID="2026-08-05">
                     <!-- https://www.xrepository.de/details/urn:de:bund:destatis:bevoelkerungsstatistik:schluessel:staatsangehoerigkeit -->
                     <code>000</code>
                     <name>Deutschland</name>
@@ -64,11 +64,11 @@
         <xsc:impfung>
             <xsc:impfschutz>
                 <xsc:code>
-                    <code>http://xschule.digital/def/xschule/1.0/code/impfschutz/vorhanden</code>
+                    <code>http://xschule.digital/def/xschule/code/impfschutz/vorhanden</code>
                 </xsc:code>
             </xsc:impfschutz>
             <xsc:krankheit>
-                <code>http://xschule.digital/def/xschule/1.0/code/krankheit/masern</code>
+                <code>http://xschule.digital/def/xschule/code/krankheit/masern</code>
             </xsc:krankheit>
         </xsc:impfung>
         <xsc:herkunftssprache>
@@ -89,7 +89,7 @@
             <xsc:hausnummer>84</xsc:hausnummer>
             <xsc:postleitzahl>79104</xsc:postleitzahl>
             <xsc:ort>Freiburg im Breisgau</xsc:ort>
-            <xsc:staat listVersionID="2024-08-01">
+            <xsc:staat listVersionID="2026-08-05">
                 <!-- https://www.xrepository.de/details/urn:de:bund:destatis:bevoelkerungsstatistik:schluessel:staatsangehoerigkeit -->
                 <code>000</code>
                 <name>Deutschland</name>
@@ -131,7 +131,7 @@
             <xsc:hausnummer>84</xsc:hausnummer>
             <xsc:postleitzahl>79104</xsc:postleitzahl>
             <xsc:ort>Freiburg im Breisgau</xsc:ort>
-            <xsc:staat listVersionID="2024-08-01">
+            <xsc:staat listVersionID="2026-08-05">
                 <!-- https://www.xrepository.de/details/urn:de:bund:destatis:bevoelkerungsstatistik:schluessel:staatsangehoerigkeit -->
                 <code>000</code>
                 <name>Deutschland</name>
@@ -179,7 +179,7 @@
             <xsc:postleitzahl>79194</xsc:postleitzahl>
             <xsc:ort>Vörstetten</xsc:ort>
             <xsc:verwaltungspolitischeKodierung>
-                <xsc:gemeindeschluessel listVersionID="2025-11-30">
+                <xsc:gemeindeschluessel listVersionID="2026-11-30">
                     <!-- https://www.xrepository.de/details/urn:de:bund:destatis:bevoelkerungsstatistik:schluessel:ags -->
                     <code>09773136</code>
                     <!-- Gundelfingen a.d.Donau, St -->
@@ -202,7 +202,7 @@
             <xsc:versetzt>true</xsc:versetzt>
             <xsc:versetzungsOderAusnahmetatbestandstyp>
                 <xsc:code>
-                    <code>http://xschule.digital/def/xschule/2025-11-13/code/versetzungstyp/versetzung</code>
+                    <code>http://xschule.digital/def/xschule/code/versetzungstyp/versetzung</code>
                     <!-- normale Versetzung ohne Ausnahmetatbestand -->
                 </xsc:code>
             </xsc:versetzungsOderAusnahmetatbestandstyp>
@@ -228,7 +228,7 @@
         </xsc:identifikation>
         <xsc:schulform>
             <xsc:code>
-                <code>http://xbildung.de/def/kmk/1.0/code/artderschule/grundschule_1_4</code>
+                <code>http://xbildung.de/def/kmk/code/artderschule/grundschule_1_4</code>
             </xsc:code>
             <!-- Grundschule (1 - 4) -->
         </xsc:schulform>
@@ -236,7 +236,7 @@
             <xsc:schulbesuchsjahreInSchuleingangsphase>1</xsc:schulbesuchsjahreInSchuleingangsphase>
             <xsc:teilnahmeGemeinsamerUnterricht>
                 <xsc:code>
-                    <code>http://xschule.digital/def/xschule/1.0/code/teilnahmegemeinsamerunterricht/zielgleich</code>
+                    <code>http://xschule.digital/def/xschule/code/teilnahmegemeinsamerunterricht/zielgleich</code>
                 </xsc:code>
             </xsc:teilnahmeGemeinsamerUnterricht>
         </xsc:schulformspezifischeZusatzdaten>
@@ -249,7 +249,7 @@
         </xsc:zeitraum>
         <xsc:schuljahrgang>
             <xsc:jahrgangsstufe>
-                <code>http://xschule.digital/def/xschule/1.0/code/jahrgangsstufe/jahrgangsstufe_1</code>
+                <code>http://xschule.digital/def/xschule/code/jahrgangsstufe/jahrgangsstufe_1</code>
             </xsc:jahrgangsstufe>
             <xsc:unterrichtsteilnahme>
                 <!-- Genehmigte Nichtteilnahme am Unterricht im ersten Monat der ersten Klasse-->
@@ -259,7 +259,7 @@
                 </xsc:zeitraum>
                 <xsc:art>
                     <xsc:code>
-                        <code>http://xschule.digital/def/xschule/1.0/code/artderunterrichtsteilnahme/freigestellt</code>
+                        <code>http://xschule.digital/def/xschule/code/artderunterrichtsteilnahme/freigestellt</code>
                     </xsc:code>
                 </xsc:art>
                 <xsc:nichtteilnahmeAmUnterricht>true</xsc:nichtteilnahmeAmUnterricht>
@@ -275,4 +275,4 @@
             <xbd:jahrMonatTag>2024-09-01</xbd:jahrMonatTag>
         </xsc:beginnDerSchulpflicht>
     </xsc:schullaufbahn>
-</xsc:schueler.wechsel.0001>
+</xsc:dokumente.schulwechsel>

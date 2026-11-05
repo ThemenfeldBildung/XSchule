@@ -1,28 +1,32 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<xsc:schueler.schulbescheinigung.0004 xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
-    xsi:schemaLocation="http://xschule.digital/def/xschule/1.2/xsd http://xschule.digital/def/xschule/1.2/xsd/xschule.xsd"
-    xmlns:xbd="http://xbildung.de/def/xbildung/1.2/xsd"
+<xsc:schulbescheinigung xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://xschule.digital/def/xschule/1.3/xsd http://xschule.digital/def/xschule/1.3/xsd/xschule.xsd"
+    xmlns:xbd="http://xbildung.de/def/xbildung/1.3/xsd"
     xmlns:xoev-code="http://xoev.de/schemata/code/1_0"
     xmlns:xoev-lc="http://xoev.de/latinchars/1_1/datatypes"
-    xmlns:xsc="http://xschule.digital/def/xschule/1.2/xsd">
+    xmlns:xsc="http://xschule.digital/def/xschule/1.3/xsd">
 
     <!--
-        Datum: 27.10.2025
+        Datum: 05.11.2025
         Name der Beispieldatei: Nachweis Schulbescheinigung nach Musterdatei Schülerin Muster
-        Lizenz: Creative Commons 4.0 Namensnennung International, ]init[ AG im Auftrag des Landes Sachsen-Anhalt
+        Lizenz: Creative Commons 4.0 Namensnennung International, ]init[ AG im Auftrag der Bundesrepublik Deutschland
         Link zur Beispieldatei: https://xbildung.de/web/musternachweis/30080
+        Änderungen zur Vorversion: - Die Klassenbezeichnung (Q2a) kann jetzt angegeben werden
     -->
 
     <xbd:titel>Schulbescheinigung</xbd:titel>
     <xbd:ausstellung>
         <xbd:datum>2026-03-01</xbd:datum>
-        <xbd:ort>
+        <xbd:ortsangabe>
             <xbd:ort>Bremen</xbd:ort>
-        </xbd:ort>
+        </xbd:ortsangabe>
     </xbd:ausstellung>
 
-    <xbd:gueltigkeitsdatum>2026-03-01</xbd:gueltigkeitsdatum>
+    <xbd:gueltigkeit>
+        <xbd:beginn>2026-03-01</xbd:beginn>
+    </xbd:gueltigkeit>
     <xbd:sprache>
+        <!-- https://www.xrepository.de/details/urn:xbildung-de:publicationsoffice-eu:codeliste:language -->
         <code>http://publications.europa.eu/resource/authority/language/DEU</code>
     </xbd:sprache>
 
@@ -41,7 +45,7 @@
             </xsc:datum>
             <xsc:geburtsort>
                 <xsc:ort>Bremen</xsc:ort>
-                <xsc:staat listVersionID="2024-08-01">
+                <xsc:staat listVersionID="2026-08-05">
                     <!-- https://www.xrepository.de/details/urn:de:bund:destatis:bevoelkerungsstatistik:schluessel:staatsangehoerigkeit -->
                     <code>000</code>
                     <name>Deutschland</name>
@@ -53,12 +57,13 @@
             <xsc:hausnummer>3</xsc:hausnummer>
             <xsc:postleitzahl>28213</xsc:postleitzahl>
             <xsc:ort>Bremen</xsc:ort>
-            <xsc:staat listVersionID="2024-08-01">
+            <xsc:staat listVersionID="2026-08-05">
+                <!-- https://www.xrepository.de/details/urn:de:bund:destatis:bevoelkerungsstatistik:schluessel:staatsangehoerigkeit -->
                 <code>000</code>
                 <name>Deutschland</name>
             </xsc:staat>
             <xsc:verwaltungspolitischeKodierung>
-                <xsc:kreis listVersionID="2025-03-31">
+                <xsc:kreis listVersionID="2026-01-31">
                     <!-- https://www.xrepository.de/details/urn:de:bund:destatis:bevoelkerungsstatistik:schluessel:kreis -->
                     <code>04011</code>
                     <!-- Bremen, Stadt -->
@@ -68,9 +73,11 @@
     </xsc:schueler>
 
     <xsc:schulbesuch>
-        <xsc:jahrgangsstufe>
-            <code>http://xschule.digital/def/xschule/1.0/code/jahrgangsstufe/qualifikationsphase_2</code>
+        <xsc:jahrgangsstufe listVersionID="2027-01-01">
+            <!-- https://www.xrepository.de/details/urn:xschule-digital:xschule:codeliste:jahrgangsstufe -->
+            <code>http://xschule.digital/def/code/xschule/jahrgangsstufe/qualifikationsphase_2</code>
         </xsc:jahrgangsstufe>
+        <xsc:klasse>Q2a</xsc:klasse>
         <xsc:zeitraum>
             <xsc:ende>2026-06-30</xsc:ende>
             <!-- "Voraussichtlich wird die Schule besucht bis zum ..." -->
@@ -83,12 +90,14 @@
         </xsc:name>
         <xsc:kommunikation>
             <xsc:kanal>
+                <!-- https://www.xrepository.de/details/urn:de:xoev:codeliste:erreichbarkeit -->
                 <code>02</code>
             </xsc:kanal>
             <xsc:kennung>+49 421 555-3640</xsc:kennung>
         </xsc:kommunikation>
         <xsc:kommunikation>
             <xsc:kanal>
+                <!-- https://www.xrepository.de/details/urn:de:xoev:codeliste:erreichbarkeit -->
                 <code>04</code>
             </xsc:kanal>
             <xsc:kennung>+49 421 555-59093</xsc:kennung>
@@ -98,26 +107,29 @@
             <xsc:hausnummer>62</xsc:hausnummer>
             <xsc:postleitzahl>28209</xsc:postleitzahl>
             <xsc:ort>Bremen</xsc:ort>
-            <xsc:staat listVersionID="2024-08-01">
+            <xsc:staat listVersionID="2026-08-05">
+                <!-- https://www.xrepository.de/details/urn:de:bund:destatis:bevoelkerungsstatistik:schluessel:staatsangehoerigkeit -->
                 <code>000</code>
                 <name>Deutschland</name>
             </xsc:staat>
             <xsc:verwaltungspolitischeKodierung>
-                <xsc:kreis listVersionID="2025-03-31">
+                <xsc:kreis listVersionID="2026-01-31">
                     <!-- https://www.xrepository.de/details/urn:de:bund:destatis:bevoelkerungsstatistik:schluessel:kreis -->
                     <code>04011</code>
                     <!-- Bremen, Stadt -->
                 </xsc:kreis>
             </xsc:verwaltungspolitischeKodierung>
         </xsc:anschrift>
-        <xsc:artDerTraegerschaft>
-            <code>http://xbildung.de/def/xbildung/1.0/code/artdertraegerschaft/kommune</code>
+        <xsc:artDerTraegerschaft listVersionID="2027-01-01">
+            <!-- https://www.xrepository.de/details/urn:xbildung-de:xbildung:codeliste:artdertraegerschaft -->
+            <code>http://xbildung.de/def/code/xbildung/artdertraegerschaft/kommune</code>
         </xsc:artDerTraegerschaft>
         <xsc:schulform>
-            <xsc:code>
-                <code>http://xbildung.de/def/kmk/1.0/code/artderschule/gymnasium</code>
+            <xsc:code listVersionID="2027-01-01">
+                <!-- https://www.xrepository.de/details/urn:xbildung-de:kmk:codeliste:artderschule -->
+                <code>http://xbildung.de/def/code/kmk/artderschule/gymnasium</code>
             </xsc:code>
         </xsc:schulform>
     </xsc:schule>
 
-</xsc:schueler.schulbescheinigung.0004>
+</xsc:schulbescheinigung>

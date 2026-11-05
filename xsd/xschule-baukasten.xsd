@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema"
-           xmlns:xsc="http://xschule.digital/def/xschule/1.2/xsd"
+           xmlns:xsc="http://xschule.digital/def/xschule/1.3/xsd"
            xmlns:din91379="urn:xoev-de:kosit:xoev:datentyp:din-91379_2022-08"
-           xmlns:xbd="http://xbildung.de/def/xbildung/1.2/xsd"
+           xmlns:xbd="http://xbildung.de/def/xbildung/1.3/xsd"
            xmlns:xoev-code="http://xoev.de/schemata/code/1_0"
-           targetNamespace="http://xschule.digital/def/xschule/1.2/xsd"
-           version="1.2"
+           targetNamespace="http://xschule.digital/def/xschule/1.3/xsd"
+           version="1.3"
            elementFormDefault="qualified"
            attributeFormDefault="unqualified">
    <xs:annotation>
@@ -18,18 +18,18 @@
             <beschreibung>XSchule ist ein föderaler IT-Standard, der für die Erstellung von elektronischen Bildungsnachweisen sowie den Datenaustausch im Schulwesen entwickelt wird. Er ist Teil der Standard-Familie XBildung. </beschreibung>
          </standard>
          <versionStandard>
-            <version>1.2</version>
-            <beschreibung>Diese Version 1.2 des Standards XSchule beinhaltet die zur XÖV-Zertifizierung notwendigen Anpassungen am Modell und an weiteren standardbezogenen Artefakten. Im Rahmen der Pilotierung wurden Anpassungen am Bildungsnachweis "Abiturzeugnis" vorgenommen. Besonders betroffen war der allgemeine Teil, der überarbeitet wurde, um die Anforderungen aus der praktischen Erprobung besser abzubilden und die Verständlichkeit sowie Nachvollziehbarkeit zu erhöhen.</beschreibung>
+            <version>1.3</version>
+            <beschreibung>Diese Pre-Release-Version 1.3 des Standards XSchule bereitet die verbindliche Nutzung ab 2029 vor und beinhaltet das neue Dokument "Abschlusszeugnis".</beschreibung>
             <versionXOEVProfil>3.0.3</versionXOEVProfil>
             <versionXOEVHandbuch>3.0.2</versionXOEVHandbuch>
-            <versionXGenerator>3.1.1</versionXGenerator>
+            <versionXGenerator>3.2.8</versionXGenerator>
             <versionModellierungswerkzeug>19.0 SP 4</versionModellierungswerkzeug>
             <nameModellierungswerkzeug>MagicDraw</nameModellierungswerkzeug>
          </versionStandard>
       </xs:appinfo>
    </xs:annotation>
-   <xs:import schemaLocation="http://xbildung.de/def/xbildung/1.2/xsd/xbildung-baukasten.xsd"
-              namespace="http://xbildung.de/def/xbildung/1.2/xsd"/>
+   <xs:import schemaLocation="http://xbildung.de/def/xbildung/1.3/xsd/xbildung-baukasten.xsd"
+              namespace="http://xbildung.de/def/xbildung/1.3/xsd"/>
    <xs:import schemaLocation="http://xoev.de/schemata/code/1_0/xoev-code.xsd"
               namespace="http://xoev.de/schemata/code/1_0"/>
    <xs:import schemaLocation="https://xoev.de/schemata/din/91379/2022-08/din-norm-91379-datatypes.xsd"
@@ -41,42 +41,20 @@
       <xs:sequence>
          <xs:element name="name" minOccurs="0" type="din91379:datatypeC">
             <xs:annotation>
-               <xs:documentation>Die Komponente "name" ist der eigentliche Familien- oder Vorname als Zeichenkette. Nachnamen, z.B. mit Adelstiteln bzw. ausländische Nachnamen werden als ein Name übermittelt und nicht in verschiedene Bestandteile aufgeteilt.</xs:documentation>
+               <xs:documentation>Die Komponente "name" ist eine Namensangabe, wie z. B. der Vor- oder Nachname als Zeichenkette. Nachnamen, z.B. mit Adelstiteln bzw. ausländische Nachnamen werden als ein Name übermittelt und nicht in verschiedene Bestandteile aufgeteilt.</xs:documentation>
             </xs:annotation>
          </xs:element>
          <xs:element name="nichtVorhanden" minOccurs="0" type="xs:boolean">
             <xs:annotation>
-               <xs:documentation>Diese Komponente beinhaltet eine Feststellung (wahr oder falsch), ob zu Recht kein Name angegeben wurde. Ueber das Setzen auf TRUE, wird angezeigt, dass zurecht kein Name angegeben wurde. Diese Komponente sollte nur bei der Verwendung der Komponente "AllgemeinerName" als Vorname oder Familienname verwendet werden.</xs:documentation>
+               <xs:documentation>Diese Komponente beinhaltet eine Feststellung (wahr oder falsch), ob zu Recht kein Name angegeben wurde. Über das Setzen auf TRUE, wird angezeigt, dass zurecht kein Name angegeben wurde. Diese Komponente sollte nur bei der Verwendung der Komponente "AllgemeinerName" als Vorname oder Familienname verwendet werden.</xs:documentation>
             </xs:annotation>
          </xs:element>
          <xs:element name="alternativeRepraesentation"
                      minOccurs="0"
                      maxOccurs="unbounded"
-                     type="xsc:AlternativeRepraesentation">
+                     type="xs:string">
             <xs:annotation>
-               <xs:documentation>Die Komponente "alternativeRepraesentation" beinhaltet Bestandteile aus dem Objekt AllgemeinerName in einer Form, die einer festgelegten Konvention folgt. Die im Element AlternativeRepraesentation übermittelten Informationen müssen redundant zu den anderen Elementen der Komponente "AllgemeinerName" sein, sie dürfen diese nicht ersetzen. Anmerkung: Die alternative Repräsentation soll u.a. für die redundante Übermittlung eines Nachnamens genutzt werden, um die Bestandteile "Präfix" und "namensgebenden Bestandteil" eines Nachnamens zusätzlich getrennt zu übermitteln. Der hierfür zu nutzende Algorithmus könnte z.B. lauten: "namensgebender Bestandteil, Präfix". Der Name "Graf Lambsdorf" wird also alternativ als "Lambsdorf, Graf" übertragen.</xs:documentation>
-            </xs:annotation>
-         </xs:element>
-      </xs:sequence>
-   </xs:complexType>
-   <xs:complexType name="AlternativeRepraesentation">
-      <xs:annotation>
-         <xs:documentation>Diese Klasse beinhaltet das mit ihm verbundene Objekt in einer alternativen Form, die einer festgelegten Konvention folgt. Das Element kann Inhalte anderer Elemente des verbundenen Objekts beinhalten. Die in der Komponente "AlternativeRepraesentation" übermittelten Informationen müssen redundant zu den anderen Elementen des mit ihm verbundenen Objekts sein. Eine "AlternativeRepraesentation" kann auch eine multimediale Abbildung des Objektes darstellen. Hierzu zählen beispielsweise Logos oder Bilder. Beispiel: Ein Beispiel für die Verwendung einer alternativen Repraesentation ist die Übermittlung von Namen. Der Name "Andrè Müller" würde nach ICAO-Standard, in dem keine Umlaute erlaubt sind, daher alternativ als "ANDRE MUELLER" übertragen.</xs:documentation>
-      </xs:annotation>
-      <xs:sequence>
-         <xs:element name="repraesentation" type="xs:base64Binary">
-            <xs:annotation>
-               <xs:documentation>Die Komponente "repraesentation" enthält die alternative Repräsentation von Inhalten, die originär an anderer Stelle und in anderer Form übermittelt werden und der festgelegten Konvention folgt. Als Datentyp wird Binary (BASE64) gewählt, damit jeder beliebige Inhalt (so z. B. auch XML) in jeder beliebigen Codierung übermittelt werden kann.</xs:documentation>
-            </xs:annotation>
-         </xs:element>
-         <xs:element name="algorithmus" minOccurs="0" type="din91379:datatypeC">
-            <xs:annotation>
-               <xs:documentation>Die Komponente "algorithmus" enthält den Algorithmus, der (möglichst in formaler Notation) genau beschreibt wie die alternative Repräsentation erzeugt wird. Beispiel: Analog der Vorgehensweise bei XML Signature, wo über URIs die Hashalgorithmen benannt werden, in Form von URLs oder URIs.</xs:documentation>
-            </xs:annotation>
-         </xs:element>
-         <xs:element name="hinweis" minOccurs="0" type="din91379:datatypeC">
-            <xs:annotation>
-               <xs:documentation>Die Komponente "hinweis" enthält einen zusätzlichen Hinweis des Senders über die von ihm intendierte Umgehensweise mit der alternativen Repräsentation.</xs:documentation>
+               <xs:documentation>Die Komponente "alternativeRepraesentation" beinhaltet Bestandteile aus dem Objekt AllgemeinerName in einer Form, die einer festgelegten Konvention folgt. Die alternative Repräsentation erlaubt die Übermittlung von Zeichen, die datatypeC nicht erlaubt und damit eine Übermittlung des nicht trankribierten Namens, z.B. mit Schriftzeichen, die von der deutschen Verwaltung nicht verarbeitet werden können.</xs:documentation>
             </xs:annotation>
          </xs:element>
       </xs:sequence>
@@ -164,7 +142,7 @@
    </xs:complexType>
    <xs:complexType name="AnschriftSchuelerAbiturzeugnis">
       <xs:annotation>
-         <xs:documentation>Diese Klasse enthält die Angaben zur Anschrift, die zur nachweisinhabenden Person im Abiturzeugnis relevant sind.</xs:documentation>
+         <xs:documentation>Diese Klasse enthält die Angaben zur Anschrift, die zur dokumentinhabenden Person im Abiturzeugnis relevant sind.</xs:documentation>
       </xs:annotation>
       <xs:sequence>
          <xs:element name="postleitzahl" minOccurs="0" type="din91379:datatypeC">
@@ -209,48 +187,22 @@
                <nameKurz>Abfolge der Fremdsprachen</nameKurz>
                <nameTechnisch>AbfolgeDerFremdsprachen-Codes</nameTechnisch>
                <kennung>urn:xschule-digital:xschule:codeliste:abfolgederfremdsprachen</kennung>
-               <beschreibung>Diese Codeliste enthält Einträge, um angeben zu können, ob eine Fremdsprache als 1., 2. oder 3. Fremdsprache belegt wurde, ergänzt um "Wert nicht bekannt", "Wert nicht in Liste" sowie "Wert aus rechtlichen Gründen nicht übermittelt". Die Liste wurde vom XSchule-Projekt in Zusammenarbeit mit den Stakeholdern erstellt.</beschreibung>
+               <beschreibung>Diese Codeliste enthält Einträge, um die Reihenfolge, in der Fremdsprachen belegt wurden, angeben zu können. Link zur Website: https://www.xrepository.de/details/urn:xschule-digital:xschule:codeliste:abfolgederfremdsprachen</beschreibung>
                <herausgebernameLang>XSchule</herausgebernameLang>
                <herausgebernameKurz>XSchule</herausgebernameKurz>
             </codeliste>
-            <versionCodeliste>
-               <version>1.0</version>
-               <versionCodelistenHandbuch>1.2</versionCodelistenHandbuch>
-            </versionCodeliste>
-            <codelistenspalten>
-               <code>
-                  <datentyp>string</datentyp>
-                  <codeSpalte>true</codeSpalte>
-                  <verwendung>required</verwendung>
-                  <empfohleneCodeSpalte>true</empfohleneCodeSpalte>
-               </code>
-               <description-de-DE>
-                  <spaltennameLang>Reihenfolge</spaltennameLang>
-                  <datentyp>string</datentyp>
-                  <sprache>de-DE</sprache>
-                  <codeSpalte>false</codeSpalte>
-                  <verwendung>required</verwendung>
-                  <empfohleneCodeSpalte>false</empfohleneCodeSpalte>
-               </description-de-DE>
-            </codelistenspalten>
-            <genutzteCodeSpalte>code</genutzteCodeSpalte>
          </xs:appinfo>
       </xs:annotation>
       <xs:complexContent>
          <xs:restriction base="xoev-code:Code">
             <xs:sequence>
-               <xs:element name="code"
-                           form="unqualified"
-                           type="xsc:AbfolgeDerFremdsprachen-Codes"/>
+               <xs:element name="code" type="xs:token" form="unqualified"/>
             </xs:sequence>
             <xs:attribute name="listURI"
                           type="xs:anyURI"
                           use="optional"
                           fixed="urn:xschule-digital:xschule:codeliste:abfolgederfremdsprachen"/>
-            <xs:attribute name="listVersionID"
-                          type="xs:normalizedString"
-                          use="optional"
-                          fixed="1.0"/>
+            <xs:attribute name="listVersionID" type="xs:normalizedString" use="required"/>
          </xs:restriction>
       </xs:complexContent>
    </xs:complexType>
@@ -276,53 +228,22 @@
                <nameKurz>Art der HZB</nameKurz>
                <nameTechnisch>ArtDerHZB-Codes</nameTechnisch>
                <kennung>urn:xschule-digital:destatis:codeliste:artderhzb</kennung>
-               <beschreibung>Diese Codeliste enthält Herkunft (Schulart/Prüfung) und Grad von Hochschulzugangsberechtigungen. Sie basiert auf den Schlüsselverzeichnissen für die Studenten- und Prüfungsstatistik, Promovierendenstatistik und Gasthörerstatistik, die jährlich von Destatis herausgegeben werden. Hinweis: Die Codeliste wird initial als Typ-1-Codeliste durch XSchule veröffentlicht. Mittelfristig wird angestrebt, dass auf eine direkt durch Destatis veröffentlichte Version verwiesen werden kann. Dann soll es auch möglich sein, auf eine andere als die neueste Version zu verweisen. Erhebungsinformationen zur Studierendenstatistik: https://www.statistik-nord.de/zahlen-fakten/bildung-rechtspflege/erhebungsinformationen-hochschulstatistiken/studierendenstatistik Quelle WS 2023/2024 und SS 2024 (PDF): https://www.statistik-nord.de/fileadmin/Dokumente/Erhebungen/Hochschulstatistiken/1_Studenten_2_Pr%C3%BCfungen/Schluesselverzeichnis_WS_2023.pdf</beschreibung>
+               <beschreibung>Diese Codeliste enthält Herkunft (Schulart/Prüfung) und Grad von Hochschulzugangsberechtigungen. Link zur Website: https://www.xrepository.de/details/urn:xschule-digital:destatis:codeliste:artderhzb</beschreibung>
                <herausgebernameLang>Statistisches Bundesamt</herausgebernameLang>
                <herausgebernameKurz>Destatis</herausgebernameKurz>
             </codeliste>
-            <versionCodeliste>
-               <version>1.0</version>
-               <versionCodelistenHandbuch>1.2</versionCodelistenHandbuch>
-            </versionCodeliste>
-            <codelistenspalten>
-               <code>
-                  <datentyp>string</datentyp>
-                  <codeSpalte>true</codeSpalte>
-                  <verwendung>required</verwendung>
-                  <empfohleneCodeSpalte>true</empfohleneCodeSpalte>
-               </code>
-               <description-de-DE>
-                  <spaltennameLang>Schulart / Prüfung</spaltennameLang>
-                  <datentyp>string</datentyp>
-                  <sprache>de-DE</sprache>
-                  <codeSpalte>false</codeSpalte>
-                  <verwendung>optional</verwendung>
-                  <empfohleneCodeSpalte>false</empfohleneCodeSpalte>
-               </description-de-DE>
-               <mapping-grad>
-                  <spaltennameLang>Grad der HZB</spaltennameLang>
-                  <datentyp>string</datentyp>
-                  <codeSpalte>false</codeSpalte>
-                  <verwendung>optional</verwendung>
-                  <empfohleneCodeSpalte>false</empfohleneCodeSpalte>
-               </mapping-grad>
-            </codelistenspalten>
-            <genutzteCodeSpalte>code</genutzteCodeSpalte>
          </xs:appinfo>
       </xs:annotation>
       <xs:complexContent>
          <xs:restriction base="xoev-code:Code">
             <xs:sequence>
-               <xs:element name="code" form="unqualified" type="xsc:ArtDerHZB-Codes"/>
+               <xs:element name="code" type="xs:token" form="unqualified"/>
             </xs:sequence>
             <xs:attribute name="listURI"
                           type="xs:anyURI"
                           use="optional"
                           fixed="urn:xschule-digital:destatis:codeliste:artderhzb"/>
-            <xs:attribute name="listVersionID"
-                          type="xs:normalizedString"
-                          use="optional"
-                          fixed="1.0"/>
+            <xs:attribute name="listVersionID" type="xs:normalizedString" use="required"/>
          </xs:restriction>
       </xs:complexContent>
    </xs:complexType>
@@ -334,46 +255,22 @@
                <nameKurz>Art der Schulaufnahme</nameKurz>
                <nameTechnisch>ArtDerSchulaufnahme-Codes</nameTechnisch>
                <kennung>urn:xschule-digital:xschule:codeliste:artderschulaufnahme</kennung>
-               <beschreibung>Die Art der Schulaufnahme gibt an, wie ein junger Mensch in die Schule aufgenommen wurde, ergänzt um "Wert nicht bekannt", "Wert nicht in Liste" sowie "Wert aus rechtlichen Gründen nicht übermittelt". Die Liste wurde vom XSchule-Projekt in Zusammenarbeit mit den Stakeholdern erstellt.</beschreibung>
+               <beschreibung>Diese Codeliste enthält die Arten der Schulaufnahme. Link zur Website: https://www.xrepository.de/details/urn:xschule-digital:xschule:codeliste:artderschulaufnahme</beschreibung>
                <herausgebernameLang>XSchule</herausgebernameLang>
                <herausgebernameKurz>XSchule</herausgebernameKurz>
             </codeliste>
-            <versionCodeliste>
-               <version>2025-02-25</version>
-               <versionCodelistenHandbuch>1.2</versionCodelistenHandbuch>
-            </versionCodeliste>
-            <codelistenspalten>
-               <code>
-                  <datentyp>string</datentyp>
-                  <codeSpalte>true</codeSpalte>
-                  <verwendung>required</verwendung>
-                  <empfohleneCodeSpalte>true</empfohleneCodeSpalte>
-               </code>
-               <description-de-DE>
-                  <spaltennameLang>Art der Schulaufnahme</spaltennameLang>
-                  <datentyp>string</datentyp>
-                  <sprache>de-DE</sprache>
-                  <codeSpalte>false</codeSpalte>
-                  <verwendung>required</verwendung>
-                  <empfohleneCodeSpalte>false</empfohleneCodeSpalte>
-               </description-de-DE>
-            </codelistenspalten>
-            <genutzteCodeSpalte>code</genutzteCodeSpalte>
          </xs:appinfo>
       </xs:annotation>
       <xs:complexContent>
          <xs:restriction base="xoev-code:Code">
             <xs:sequence>
-               <xs:element name="code" form="unqualified" type="xsc:ArtDerSchulaufnahme-Codes"/>
+               <xs:element name="code" type="xs:token" form="unqualified"/>
             </xs:sequence>
             <xs:attribute name="listURI"
                           type="xs:anyURI"
                           use="optional"
                           fixed="urn:xschule-digital:xschule:codeliste:artderschulaufnahme"/>
-            <xs:attribute name="listVersionID"
-                          type="xs:normalizedString"
-                          use="optional"
-                          fixed="2025-02-25"/>
+            <xs:attribute name="listVersionID" type="xs:normalizedString" use="required"/>
          </xs:restriction>
       </xs:complexContent>
    </xs:complexType>
@@ -385,48 +282,22 @@
                <nameKurz>Art der Unterrichtsteilnahme</nameKurz>
                <nameTechnisch>ArtDerUnterrichtsteilnahme-Codes</nameTechnisch>
                <kennung>urn:xschule-digital:xschule:codeliste:artderunterrichtsteilnahme</kennung>
-               <beschreibung>Diese Codeliste beinhaltet verschiedene Arten der Teilnahme am Unterricht, wie sie im Rahmen des Schulwechsels relevant sind, ergänzt um "Wert nicht in Liste". Die Liste wurde vom XSchule-Projekt in Zusammenarbeit mit den Stakeholdern erstellt.</beschreibung>
+               <beschreibung>Diese Codeliste beinhaltet verschiedene Arten der Teilnahme am Unterricht. Link zur Website: https://www.xrepository.de/details/urn:xschule-digital:xschule:codeliste:artderunterrichtsteilnahme</beschreibung>
                <herausgebernameLang>XSchule</herausgebernameLang>
                <herausgebernameKurz>XSchule</herausgebernameKurz>
             </codeliste>
-            <versionCodeliste>
-               <version>1.0</version>
-               <versionCodelistenHandbuch>1.2</versionCodelistenHandbuch>
-            </versionCodeliste>
-            <codelistenspalten>
-               <code>
-                  <datentyp>string</datentyp>
-                  <codeSpalte>true</codeSpalte>
-                  <verwendung>required</verwendung>
-                  <empfohleneCodeSpalte>true</empfohleneCodeSpalte>
-               </code>
-               <description-de-DE>
-                  <spaltennameLang>Art der Unterrichtsteilnahme</spaltennameLang>
-                  <datentyp>string</datentyp>
-                  <sprache>de-DE</sprache>
-                  <codeSpalte>false</codeSpalte>
-                  <verwendung>required</verwendung>
-                  <empfohleneCodeSpalte>false</empfohleneCodeSpalte>
-               </description-de-DE>
-            </codelistenspalten>
-            <genutzteCodeSpalte>code</genutzteCodeSpalte>
          </xs:appinfo>
       </xs:annotation>
       <xs:complexContent>
          <xs:restriction base="xoev-code:Code">
             <xs:sequence>
-               <xs:element name="code"
-                           form="unqualified"
-                           type="xsc:ArtDerUnterrichtsteilnahme-Codes"/>
+               <xs:element name="code" type="xs:token" form="unqualified"/>
             </xs:sequence>
             <xs:attribute name="listURI"
                           type="xs:anyURI"
                           use="optional"
                           fixed="urn:xschule-digital:xschule:codeliste:artderunterrichtsteilnahme"/>
-            <xs:attribute name="listVersionID"
-                          type="xs:normalizedString"
-                          use="optional"
-                          fixed="1.0"/>
+            <xs:attribute name="listVersionID" type="xs:normalizedString" use="required"/>
          </xs:restriction>
       </xs:complexContent>
    </xs:complexType>
@@ -438,48 +309,22 @@
                <nameKurz>Art weiterer Sprachkenntnisse</nameKurz>
                <nameTechnisch>ArtWeitererSprachkenntnisse-Codes</nameTechnisch>
                <kennung>urn:xschule-digital:xschule:codeliste:artweiterersprachkenntnisse</kennung>
-               <beschreibung>Diese Codeliste ermöglicht die Angabe von zusätzlichen, standardisierten Sprachkenntnissen. Sie basiert auf der "Vereinbarung über das Latinum und das Graecum" (Beschluss der Kultusministerkonferenz vom 22.09.2005), erweitert um landesspezifische Bedarfe der XSchule-Stakeholder. Beschluss der Kultusministerkonferenz (PDF): https://www.kmk.org/fileadmin/Dateien/pdf/PresseUndAktuelles/Beschluesse_​Veroeffentlichungen/allg_Schulwesen/Latinum_Graecum.pdf</beschreibung>
+               <beschreibung>Diese Codeliste ermöglicht die Angabe von zusätzlichen, standardisierten Sprachkenntnissen. Link zur Website: https://www.xrepository.de/details/urn:xschule-digital:xschule:codeliste:artweiterersprachkenntnisse</beschreibung>
                <herausgebernameLang>XSchule</herausgebernameLang>
                <herausgebernameKurz>XSchule</herausgebernameKurz>
             </codeliste>
-            <versionCodeliste>
-               <version>1.0</version>
-               <versionCodelistenHandbuch>1.2</versionCodelistenHandbuch>
-            </versionCodeliste>
-            <codelistenspalten>
-               <code>
-                  <datentyp>string</datentyp>
-                  <codeSpalte>true</codeSpalte>
-                  <verwendung>required</verwendung>
-                  <empfohleneCodeSpalte>true</empfohleneCodeSpalte>
-               </code>
-               <description-de-DE>
-                  <spaltennameLang>Art weiterer Sprachkenntnisse</spaltennameLang>
-                  <datentyp>string</datentyp>
-                  <sprache>de-DE</sprache>
-                  <codeSpalte>false</codeSpalte>
-                  <verwendung>required</verwendung>
-                  <empfohleneCodeSpalte>false</empfohleneCodeSpalte>
-               </description-de-DE>
-            </codelistenspalten>
-            <genutzteCodeSpalte>code</genutzteCodeSpalte>
          </xs:appinfo>
       </xs:annotation>
       <xs:complexContent>
          <xs:restriction base="xoev-code:Code">
             <xs:sequence>
-               <xs:element name="code"
-                           form="unqualified"
-                           type="xsc:ArtWeitererSprachkenntnisse-Codes"/>
+               <xs:element name="code" type="xs:token" form="unqualified"/>
             </xs:sequence>
             <xs:attribute name="listURI"
                           type="xs:anyURI"
                           use="optional"
                           fixed="urn:xschule-digital:xschule:codeliste:artweiterersprachkenntnisse"/>
-            <xs:attribute name="listVersionID"
-                          type="xs:normalizedString"
-                          use="optional"
-                          fixed="1.0"/>
+            <xs:attribute name="listVersionID" type="xs:normalizedString" use="required"/>
          </xs:restriction>
       </xs:complexContent>
    </xs:complexType>
@@ -491,46 +336,22 @@
                <nameKurz>Aufgabenfeld</nameKurz>
                <nameTechnisch>Aufgabenfeld-Codes</nameTechnisch>
                <kennung>urn:xschule-digital:kmk:codeliste:aufgabenfeld</kennung>
-               <beschreibung>Diese Codeliste basiert auf den einheitlichen Aufgabenfeldern der Allgemeinen Hochschulreife, die von der KMK festgelegt wurden, ergänzt um "Wert nicht in Liste". Beschluss der KMK von 1972 (PDF): https://www.kmk.org/fileadmin/veroeffentlichungen_beschluesse/1972/1972_07_07-VB-gymnasiale-Oberstufe-Abiturpruefung.pdf Beschluss der KMK von 1974 (PDF): https://www.kmk.org/fileadmin/veroeffentlichungen_beschluesse/?1974/1974_01_08-Zeugnis-Allg-Hochschulreife.pdf</beschreibung>
+               <beschreibung>Diese Codeliste bildet die einheitlichen Aufgabenfelder der Allgemeinen Hochschulreife ab. Link zur Website: https://www.xrepository.de/details/urn:xschule-digital:kmk:codeliste:aufgabenfeld</beschreibung>
                <herausgebernameLang>Kultusministerkonferenz</herausgebernameLang>
                <herausgebernameKurz>KMK</herausgebernameKurz>
             </codeliste>
-            <versionCodeliste>
-               <version>1.0</version>
-               <versionCodelistenHandbuch>1.2</versionCodelistenHandbuch>
-            </versionCodeliste>
-            <codelistenspalten>
-               <code>
-                  <datentyp>string</datentyp>
-                  <codeSpalte>true</codeSpalte>
-                  <verwendung>required</verwendung>
-                  <empfohleneCodeSpalte>true</empfohleneCodeSpalte>
-               </code>
-               <description-de-DE>
-                  <spaltennameLang>Aufgabenfeld</spaltennameLang>
-                  <datentyp>string</datentyp>
-                  <sprache>de-DE</sprache>
-                  <codeSpalte>false</codeSpalte>
-                  <verwendung>required</verwendung>
-                  <empfohleneCodeSpalte>false</empfohleneCodeSpalte>
-               </description-de-DE>
-            </codelistenspalten>
-            <genutzteCodeSpalte>code</genutzteCodeSpalte>
          </xs:appinfo>
       </xs:annotation>
       <xs:complexContent>
          <xs:restriction base="xoev-code:Code">
             <xs:sequence>
-               <xs:element name="code" form="unqualified" type="xsc:Aufgabenfeld-Codes"/>
+               <xs:element name="code" type="xs:token" form="unqualified"/>
             </xs:sequence>
             <xs:attribute name="listURI"
                           type="xs:anyURI"
                           use="optional"
                           fixed="urn:xschule-digital:kmk:codeliste:aufgabenfeld"/>
-            <xs:attribute name="listVersionID"
-                          type="xs:normalizedString"
-                          use="optional"
-                          fixed="1.0"/>
+            <xs:attribute name="listVersionID" type="xs:normalizedString" use="required"/>
          </xs:restriction>
       </xs:complexContent>
    </xs:complexType>
@@ -571,46 +392,22 @@
                <nameKurz>Halbjahr</nameKurz>
                <nameTechnisch>Halbjahr-Codes</nameTechnisch>
                <kennung>urn:xschule-digital:xschule:codeliste:halbjahr</kennung>
-               <beschreibung>Die Codeliste bildet typische Zeiträume im schulischen Kontext ab, insbesondere die möglichen Schulhalbjahre. Die Liste wurde vom XSchule-Projekt in Zusammenarbeit mit den Stakeholdern erstellt.</beschreibung>
+               <beschreibung>Die Codeliste bildet typische Zeiträume im schulischen Kontext ab, insbesondere die möglichen Schulhalbjahre. Link zur Website: https://www.xrepository.de/details/urn:xschule-digital:xschule:codeliste:halbjahr</beschreibung>
                <herausgebernameLang>XSchule</herausgebernameLang>
                <herausgebernameKurz>XSchule</herausgebernameKurz>
             </codeliste>
-            <versionCodeliste>
-               <version>1.0</version>
-               <versionCodelistenHandbuch>1.2</versionCodelistenHandbuch>
-            </versionCodeliste>
-            <codelistenspalten>
-               <code>
-                  <datentyp>string</datentyp>
-                  <codeSpalte>true</codeSpalte>
-                  <verwendung>required</verwendung>
-                  <empfohleneCodeSpalte>true</empfohleneCodeSpalte>
-               </code>
-               <description-de-DE>
-                  <spaltennameLang>Zeitraum</spaltennameLang>
-                  <datentyp>string</datentyp>
-                  <sprache>de-DE</sprache>
-                  <codeSpalte>false</codeSpalte>
-                  <verwendung>required</verwendung>
-                  <empfohleneCodeSpalte>false</empfohleneCodeSpalte>
-               </description-de-DE>
-            </codelistenspalten>
-            <genutzteCodeSpalte>code</genutzteCodeSpalte>
          </xs:appinfo>
       </xs:annotation>
       <xs:complexContent>
          <xs:restriction base="xoev-code:Code">
             <xs:sequence>
-               <xs:element name="code" form="unqualified" type="xsc:Halbjahr-Codes"/>
+               <xs:element name="code" type="xs:token" form="unqualified"/>
             </xs:sequence>
             <xs:attribute name="listURI"
                           type="xs:anyURI"
                           use="optional"
                           fixed="urn:xschule-digital:xschule:codeliste:halbjahr"/>
-            <xs:attribute name="listVersionID"
-                          type="xs:normalizedString"
-                          use="optional"
-                          fixed="1.0"/>
+            <xs:attribute name="listVersionID" type="xs:normalizedString" use="required"/>
          </xs:restriction>
       </xs:complexContent>
    </xs:complexType>
@@ -622,46 +419,22 @@
                <nameKurz>Impfschutz</nameKurz>
                <nameTechnisch>Impfschutz-Codes</nameTechnisch>
                <kennung>urn:xschule-digital:xschule:codeliste:impfschutz</kennung>
-               <beschreibung>Diese Codeliste soll es ermöglichen, möglichst datensparsam den Stand des gesetzlich geforderten Nachweises einer Immunität zu übermitteln, ohne auf medizinische Details einzugehen. Sie wurde ergänzt um "Wert nicht bekannt", "Wert nicht in Liste" sowie "Wert aus rechtlichen Gründen nicht übermittelt". Die Liste wurde vom XSchule-Projekt in Zusammenarbeit mit den Stakeholdern erstellt.</beschreibung>
+               <beschreibung>Diese Codeliste soll es ermöglichen, möglichst datensparsam den Stand des gesetzlich geforderten Nachweises einer Immunität zu übermitteln, ohne auf medizinische Details einzugehen. Link zur Website: https://www.xrepository.de/details/urn:xschule-digital:xschule:codeliste:impfschutz</beschreibung>
                <herausgebernameLang>XSchule</herausgebernameLang>
                <herausgebernameKurz>XSchule</herausgebernameKurz>
             </codeliste>
-            <versionCodeliste>
-               <version>1.0</version>
-               <versionCodelistenHandbuch>1.2</versionCodelistenHandbuch>
-            </versionCodeliste>
-            <codelistenspalten>
-               <code>
-                  <datentyp>string</datentyp>
-                  <codeSpalte>true</codeSpalte>
-                  <verwendung>required</verwendung>
-                  <empfohleneCodeSpalte>true</empfohleneCodeSpalte>
-               </code>
-               <description-de-DE>
-                  <spaltennameLang>Impfschutz</spaltennameLang>
-                  <datentyp>string</datentyp>
-                  <sprache>de-DE</sprache>
-                  <codeSpalte>false</codeSpalte>
-                  <verwendung>required</verwendung>
-                  <empfohleneCodeSpalte>false</empfohleneCodeSpalte>
-               </description-de-DE>
-            </codelistenspalten>
-            <genutzteCodeSpalte>code</genutzteCodeSpalte>
          </xs:appinfo>
       </xs:annotation>
       <xs:complexContent>
          <xs:restriction base="xoev-code:Code">
             <xs:sequence>
-               <xs:element name="code" form="unqualified" type="xsc:Impfschutz-Codes"/>
+               <xs:element name="code" type="xs:token" form="unqualified"/>
             </xs:sequence>
             <xs:attribute name="listURI"
                           type="xs:anyURI"
                           use="optional"
                           fixed="urn:xschule-digital:xschule:codeliste:impfschutz"/>
-            <xs:attribute name="listVersionID"
-                          type="xs:normalizedString"
-                          use="optional"
-                          fixed="1.0"/>
+            <xs:attribute name="listVersionID" type="xs:normalizedString" use="required"/>
          </xs:restriction>
       </xs:complexContent>
    </xs:complexType>
@@ -673,46 +446,22 @@
                <nameKurz>Jahrgangsstufe</nameKurz>
                <nameTechnisch>Jahrgangsstufe-Codes</nameTechnisch>
                <kennung>urn:xschule-digital:xschule:codeliste:jahrgangsstufe</kennung>
-               <beschreibung>Die Codeliste basiert auf dem Kerndatensatz (KDS) der Länder für schulstatistische Individualdaten in der Version 4.0. Sie enthält die Synthese aller möglichen Ausprägungen der Merkmale "Klassenstufe" (laufende Nummer 2.3), "Klassen-/Jahrgangsstufe/Schuljahrgang des Schülers/der Schülerin" (laufende Nummer 4.9) und "Schulische Herkunft: Im Vorjahr besuchte Jahrgangs-/Klassenstufe (laufende Nummer 4.18)". Stakeholder-Feedback hat dazu geführt, dass die Codeliste den Begriff "Jahrgangsstufe" statt "Klassenstufe" verwendet. Zudem wurden die Werte "Jahrgangsstufe 11-13" und "Qualifikationsphase 3 und 4" ergänzt.</beschreibung>
+               <beschreibung>Diese Codeliste beinhaltet die möglichen Ausprägungen der Jahrgangsstufe. Link zur Website: https://www.xrepository.de/details/urn:xschule-digital:xschule:codeliste:jahrgangsstufe</beschreibung>
                <herausgebernameLang>XSchule</herausgebernameLang>
                <herausgebernameKurz>XSchule</herausgebernameKurz>
             </codeliste>
-            <versionCodeliste>
-               <version>1.0</version>
-               <versionCodelistenHandbuch>1.2</versionCodelistenHandbuch>
-            </versionCodeliste>
-            <codelistenspalten>
-               <code>
-                  <datentyp>string</datentyp>
-                  <codeSpalte>true</codeSpalte>
-                  <verwendung>required</verwendung>
-                  <empfohleneCodeSpalte>true</empfohleneCodeSpalte>
-               </code>
-               <description-de-DE>
-                  <spaltennameLang>Jahrgangsstufe</spaltennameLang>
-                  <datentyp>string</datentyp>
-                  <sprache>de-DE</sprache>
-                  <codeSpalte>false</codeSpalte>
-                  <verwendung>required</verwendung>
-                  <empfohleneCodeSpalte>false</empfohleneCodeSpalte>
-               </description-de-DE>
-            </codelistenspalten>
-            <genutzteCodeSpalte>code</genutzteCodeSpalte>
          </xs:appinfo>
       </xs:annotation>
       <xs:complexContent>
          <xs:restriction base="xoev-code:Code">
             <xs:sequence>
-               <xs:element name="code" form="unqualified" type="xsc:Jahrgangsstufe-Codes"/>
+               <xs:element name="code" type="xs:token" form="unqualified"/>
             </xs:sequence>
             <xs:attribute name="listURI"
                           type="xs:anyURI"
                           use="optional"
                           fixed="urn:xschule-digital:xschule:codeliste:jahrgangsstufe"/>
-            <xs:attribute name="listVersionID"
-                          type="xs:normalizedString"
-                          use="optional"
-                          fixed="1.0"/>
+            <xs:attribute name="listVersionID" type="xs:normalizedString" use="required"/>
          </xs:restriction>
       </xs:complexContent>
    </xs:complexType>
@@ -738,46 +487,22 @@
                <nameKurz>Krankheit</nameKurz>
                <nameTechnisch>Krankheit-Codes</nameTechnisch>
                <kennung>urn:xschule-digital:xschule:codeliste:krankheit</kennung>
-               <beschreibung>Liste von Krankheiten, zu denen Informationen erhoben werden können. Diese Liste wurde vom XSchule-Projekt in Zusammenarbeit mit den Stakeholdern erstellt.</beschreibung>
+               <beschreibung>Diese Codeliste beinhaltet die Krankheiten, zu denen Informationen erhoben werden können. Link zur Website: https://www.xrepository.de/details/urn:xschule-digital:xschule:codeliste:krankheit</beschreibung>
                <herausgebernameLang>XSchule</herausgebernameLang>
                <herausgebernameKurz>XSchule</herausgebernameKurz>
             </codeliste>
-            <versionCodeliste>
-               <version>1.0</version>
-               <versionCodelistenHandbuch>1.2</versionCodelistenHandbuch>
-            </versionCodeliste>
-            <codelistenspalten>
-               <code>
-                  <datentyp>string</datentyp>
-                  <codeSpalte>true</codeSpalte>
-                  <verwendung>required</verwendung>
-                  <empfohleneCodeSpalte>true</empfohleneCodeSpalte>
-               </code>
-               <description-de-DE>
-                  <spaltennameLang>Krankheit</spaltennameLang>
-                  <datentyp>string</datentyp>
-                  <sprache>de-DE</sprache>
-                  <codeSpalte>false</codeSpalte>
-                  <verwendung>required</verwendung>
-                  <empfohleneCodeSpalte>false</empfohleneCodeSpalte>
-               </description-de-DE>
-            </codelistenspalten>
-            <genutzteCodeSpalte>code</genutzteCodeSpalte>
          </xs:appinfo>
       </xs:annotation>
       <xs:complexContent>
          <xs:restriction base="xoev-code:Code">
             <xs:sequence>
-               <xs:element name="code" form="unqualified" type="xsc:Krankheit-Codes"/>
+               <xs:element name="code" type="xs:token" form="unqualified"/>
             </xs:sequence>
             <xs:attribute name="listURI"
                           type="xs:anyURI"
                           use="optional"
                           fixed="urn:xschule-digital:xschule:codeliste:krankheit"/>
-            <xs:attribute name="listVersionID"
-                          type="xs:normalizedString"
-                          use="optional"
-                          fixed="1.0"/>
+            <xs:attribute name="listVersionID" type="xs:normalizedString" use="required"/>
          </xs:restriction>
       </xs:complexContent>
    </xs:complexType>
@@ -789,54 +514,22 @@
                <nameKurz>Kursstatus</nameKurz>
                <nameTechnisch>Kursstatus-Codes</nameTechnisch>
                <kennung>urn:xschule-digital:xschule:codeliste:kursstatus</kennung>
-               <beschreibung>Diese Codeliste enthält mögliche Ausprägungen für den Status eines Kurses aus der Sicht der lernenden Person, ergänzt um "Wert nicht bekannt". Die Liste wurde vom XSchule-Projekt in Zusammenarbeit mit den Stakeholdern erstellt.</beschreibung>
+               <beschreibung>Diese Codeliste enthält mögliche Ausprägungen für den Status eines Kurses aus der Sicht der lernenden Person. Link zur Website: https://www.xrepository.de/details/urn:xschule-digital:xschule:codeliste:kursstatus</beschreibung>
                <herausgebernameLang>XSchule</herausgebernameLang>
                <herausgebernameKurz>XSchule</herausgebernameKurz>
             </codeliste>
-            <versionCodeliste>
-               <version>1.0</version>
-               <versionCodelistenHandbuch>1.2</versionCodelistenHandbuch>
-            </versionCodeliste>
-            <codelistenspalten>
-               <code>
-                  <datentyp>string</datentyp>
-                  <codeSpalte>true</codeSpalte>
-                  <verwendung>required</verwendung>
-                  <empfohleneCodeSpalte>true</empfohleneCodeSpalte>
-               </code>
-               <description-de-DE>
-                  <spaltennameLang>Status</spaltennameLang>
-                  <datentyp>string</datentyp>
-                  <sprache>de-DE</sprache>
-                  <codeSpalte>false</codeSpalte>
-                  <verwendung>optional</verwendung>
-                  <empfohleneCodeSpalte>false</empfohleneCodeSpalte>
-               </description-de-DE>
-               <description-en-GB>
-                  <spaltennameLang>Status</spaltennameLang>
-                  <datentyp>string</datentyp>
-                  <sprache>en-GB</sprache>
-                  <codeSpalte>false</codeSpalte>
-                  <verwendung>optional</verwendung>
-                  <empfohleneCodeSpalte>false</empfohleneCodeSpalte>
-               </description-en-GB>
-            </codelistenspalten>
-            <genutzteCodeSpalte>code</genutzteCodeSpalte>
          </xs:appinfo>
       </xs:annotation>
       <xs:complexContent>
          <xs:restriction base="xoev-code:Code">
             <xs:sequence>
-               <xs:element name="code" form="unqualified" type="xsc:Kursstatus-Codes"/>
+               <xs:element name="code" type="xs:token" form="unqualified"/>
             </xs:sequence>
             <xs:attribute name="listURI"
                           type="xs:anyURI"
                           use="optional"
                           fixed="urn:xschule-digital:xschule:codeliste:kursstatus"/>
-            <xs:attribute name="listVersionID"
-                          type="xs:normalizedString"
-                          use="optional"
-                          fixed="1.0"/>
+            <xs:attribute name="listVersionID" type="xs:normalizedString" use="required"/>
          </xs:restriction>
       </xs:complexContent>
    </xs:complexType>
@@ -848,46 +541,22 @@
                <nameKurz>Laufbahnempfehlung</nameKurz>
                <nameTechnisch>Laufbahnempfehlung-Codes</nameTechnisch>
                <kennung>urn:xschule-digital:xschule:codeliste:laufbahnempfehlung</kennung>
-               <beschreibung>Mit dieser Codeliste werden die Laufbahnempfehlungen für die Sekundarstufe I angegeben, ergänzt um "Wert nicht bekannt" und "Wert nicht in Liste". Die Liste wurde vom XSchule-Projekt in Zusammenarbeit mit den Stakeholdern erstellt.</beschreibung>
+               <beschreibung>Diese Codeliste beinhaltet die Laufbahnempfehlungen für die Sekundarstufe I. Link zur Website: https://www.xrepository.de/details/urn:xschule-digital:xschule:codeliste:laufbahnempfehlung</beschreibung>
                <herausgebernameLang>XSchule</herausgebernameLang>
                <herausgebernameKurz>XSchule</herausgebernameKurz>
             </codeliste>
-            <versionCodeliste>
-               <version>1.0</version>
-               <versionCodelistenHandbuch>1.2</versionCodelistenHandbuch>
-            </versionCodeliste>
-            <codelistenspalten>
-               <code>
-                  <datentyp>string</datentyp>
-                  <codeSpalte>true</codeSpalte>
-                  <verwendung>required</verwendung>
-                  <empfohleneCodeSpalte>true</empfohleneCodeSpalte>
-               </code>
-               <description-de-DE>
-                  <spaltennameLang>Laufbahnempfehlung</spaltennameLang>
-                  <datentyp>string</datentyp>
-                  <sprache>de-DE</sprache>
-                  <codeSpalte>false</codeSpalte>
-                  <verwendung>required</verwendung>
-                  <empfohleneCodeSpalte>false</empfohleneCodeSpalte>
-               </description-de-DE>
-            </codelistenspalten>
-            <genutzteCodeSpalte>code</genutzteCodeSpalte>
          </xs:appinfo>
       </xs:annotation>
       <xs:complexContent>
          <xs:restriction base="xoev-code:Code">
             <xs:sequence>
-               <xs:element name="code" form="unqualified" type="xsc:Laufbahnempfehlung-Codes"/>
+               <xs:element name="code" type="xs:token" form="unqualified"/>
             </xs:sequence>
             <xs:attribute name="listURI"
                           type="xs:anyURI"
                           use="optional"
                           fixed="urn:xschule-digital:xschule:codeliste:laufbahnempfehlung"/>
-            <xs:attribute name="listVersionID"
-                          type="xs:normalizedString"
-                          use="optional"
-                          fixed="1.0"/>
+            <xs:attribute name="listVersionID" type="xs:normalizedString" use="required"/>
          </xs:restriction>
       </xs:complexContent>
    </xs:complexType>
@@ -899,46 +568,22 @@
                <nameKurz>Nachprüfung</nameKurz>
                <nameTechnisch>Nachpruefung-Codes</nameTechnisch>
                <kennung>urn:xschule-digital:xschule:codeliste:nachpruefung</kennung>
-               <beschreibung>Die Codeliste gibt an, ob es sich um eine Nachprüfung freiwilliger oder verpflichtender Art handelt, ergänzt um "Wert nicht bekannt" und "Wert nicht in Liste". Die Liste wurde vom XSchule-Projekt in Zusammenarbeit mit den Stakeholdern erstellt.</beschreibung>
+               <beschreibung>Diese Codeliste gibt an, ob es sich um eine Nachprüfung freiwilliger oder verpflichtender Art handelt. Link zur Website: https://www.xrepository.de/details/urn:xschule-digital:xschule:codeliste:nachpruefung</beschreibung>
                <herausgebernameLang>XSchule</herausgebernameLang>
                <herausgebernameKurz>XSchule</herausgebernameKurz>
             </codeliste>
-            <versionCodeliste>
-               <version>1.0</version>
-               <versionCodelistenHandbuch>1.2</versionCodelistenHandbuch>
-            </versionCodeliste>
-            <codelistenspalten>
-               <code>
-                  <datentyp>string</datentyp>
-                  <codeSpalte>true</codeSpalte>
-                  <verwendung>required</verwendung>
-                  <empfohleneCodeSpalte>true</empfohleneCodeSpalte>
-               </code>
-               <description-de-DE>
-                  <spaltennameLang>Art der Nachprüfung</spaltennameLang>
-                  <datentyp>string</datentyp>
-                  <sprache>de-DE</sprache>
-                  <codeSpalte>false</codeSpalte>
-                  <verwendung>required</verwendung>
-                  <empfohleneCodeSpalte>false</empfohleneCodeSpalte>
-               </description-de-DE>
-            </codelistenspalten>
-            <genutzteCodeSpalte>code</genutzteCodeSpalte>
          </xs:appinfo>
       </xs:annotation>
       <xs:complexContent>
          <xs:restriction base="xoev-code:Code">
             <xs:sequence>
-               <xs:element name="code" form="unqualified" type="xsc:Nachpruefung-Codes"/>
+               <xs:element name="code" type="xs:token" form="unqualified"/>
             </xs:sequence>
             <xs:attribute name="listURI"
                           type="xs:anyURI"
                           use="optional"
                           fixed="urn:xschule-digital:xschule:codeliste:nachpruefung"/>
-            <xs:attribute name="listVersionID"
-                          type="xs:normalizedString"
-                          use="optional"
-                          fixed="1.0"/>
+            <xs:attribute name="listVersionID" type="xs:normalizedString" use="required"/>
          </xs:restriction>
       </xs:complexContent>
    </xs:complexType>
@@ -950,46 +595,22 @@
                <nameKurz>Nachweisperiode</nameKurz>
                <nameTechnisch>Nachweisperiode-Codes</nameTechnisch>
                <kennung>urn:xschule-digital:xschule:codeliste:nachweisperiode</kennung>
-               <beschreibung>Die Nachweisperiode gibt an, um welchen Zeitraum es sich handelt, ergänzt um "Wert nicht in Liste". Die Liste wurde vom XSchule-Projekt in Zusammenarbeit mit den Stakeholdern erstellt.</beschreibung>
+               <beschreibung>Diese Codeliste beinhaltet die Nachweisperiode, die angibt, um welchen Zeitraum es sich handelt. Link zur Website: https://www.xrepository.de/details/urn:xschule-digital:xschule:codeliste:nachweisperiode</beschreibung>
                <herausgebernameLang>XSchule</herausgebernameLang>
                <herausgebernameKurz>XSchule</herausgebernameKurz>
             </codeliste>
-            <versionCodeliste>
-               <version>1.0</version>
-               <versionCodelistenHandbuch>1.2</versionCodelistenHandbuch>
-            </versionCodeliste>
-            <codelistenspalten>
-               <code>
-                  <datentyp>string</datentyp>
-                  <codeSpalte>true</codeSpalte>
-                  <verwendung>required</verwendung>
-                  <empfohleneCodeSpalte>true</empfohleneCodeSpalte>
-               </code>
-               <description-de-DE>
-                  <spaltennameLang>Art der Nachweisperiode</spaltennameLang>
-                  <datentyp>string</datentyp>
-                  <sprache>de-DE</sprache>
-                  <codeSpalte>false</codeSpalte>
-                  <verwendung>required</verwendung>
-                  <empfohleneCodeSpalte>false</empfohleneCodeSpalte>
-               </description-de-DE>
-            </codelistenspalten>
-            <genutzteCodeSpalte>code</genutzteCodeSpalte>
          </xs:appinfo>
       </xs:annotation>
       <xs:complexContent>
          <xs:restriction base="xoev-code:Code">
             <xs:sequence>
-               <xs:element name="code" form="unqualified" type="xsc:Nachweisperiode-Codes"/>
+               <xs:element name="code" type="xs:token" form="unqualified"/>
             </xs:sequence>
             <xs:attribute name="listURI"
                           type="xs:anyURI"
                           use="optional"
                           fixed="urn:xschule-digital:xschule:codeliste:nachweisperiode"/>
-            <xs:attribute name="listVersionID"
-                          type="xs:normalizedString"
-                          use="optional"
-                          fixed="1.0"/>
+            <xs:attribute name="listVersionID" type="xs:normalizedString" use="required"/>
          </xs:restriction>
       </xs:complexContent>
    </xs:complexType>
@@ -1001,48 +622,22 @@
                <nameKurz>Teilnahme gemeinsamer Unterricht</nameKurz>
                <nameTechnisch>TeilnahmeGemeinsamerUnterricht-Codes</nameTechnisch>
                <kennung>urn:xschule-digital:xschule:codeliste:teilnahmegemeinsamerunterricht</kennung>
-               <beschreibung>Diese Codeliste gibt an, um welche Art der Teilnahme am gemeinsamen Unterricht es sich handelt, ergänzt um "Wert nicht bekannt", "Wert nicht in Liste" sowie "Wert aus rechtlichen Gründen nicht übermittelt". Weitere Informationen zu Formen des gemeinsamen Unterrichts: https://www.einfach-teilhaben.de/DE/AS/Themen/Schule/FoerderungSchule/GemeinsamerUnterricht/gemeinsamerunterricht_node.html#doc11179432bodyText1</beschreibung>
+               <beschreibung>Diese Codeliste gibt an, um welche Art der Teilnahme am gemeinsamen Unterricht es sich handelt. Link zur Website: https://www.xrepository.de/details/urn:xschule-digital:xschule:codeliste:teilnahmegemeinsamerunterricht</beschreibung>
                <herausgebernameLang>XSchule</herausgebernameLang>
                <herausgebernameKurz>XSchule</herausgebernameKurz>
             </codeliste>
-            <versionCodeliste>
-               <version>1.0</version>
-               <versionCodelistenHandbuch>1.2</versionCodelistenHandbuch>
-            </versionCodeliste>
-            <codelistenspalten>
-               <code>
-                  <datentyp>string</datentyp>
-                  <codeSpalte>true</codeSpalte>
-                  <verwendung>required</verwendung>
-                  <empfohleneCodeSpalte>true</empfohleneCodeSpalte>
-               </code>
-               <description-de-DE>
-                  <spaltennameLang>Beschreibung</spaltennameLang>
-                  <datentyp>string</datentyp>
-                  <sprache>de-DE</sprache>
-                  <codeSpalte>false</codeSpalte>
-                  <verwendung>required</verwendung>
-                  <empfohleneCodeSpalte>false</empfohleneCodeSpalte>
-               </description-de-DE>
-            </codelistenspalten>
-            <genutzteCodeSpalte>code</genutzteCodeSpalte>
          </xs:appinfo>
       </xs:annotation>
       <xs:complexContent>
          <xs:restriction base="xoev-code:Code">
             <xs:sequence>
-               <xs:element name="code"
-                           form="unqualified"
-                           type="xsc:TeilnahmeGemeinsamerUnterricht-Codes"/>
+               <xs:element name="code" type="xs:token" form="unqualified"/>
             </xs:sequence>
             <xs:attribute name="listURI"
                           type="xs:anyURI"
                           use="optional"
                           fixed="urn:xschule-digital:xschule:codeliste:teilnahmegemeinsamerunterricht"/>
-            <xs:attribute name="listVersionID"
-                          type="xs:normalizedString"
-                          use="optional"
-                          fixed="1.0"/>
+            <xs:attribute name="listVersionID" type="xs:normalizedString" use="required"/>
          </xs:restriction>
       </xs:complexContent>
    </xs:complexType>
@@ -1054,46 +649,22 @@
                <nameKurz>Verpflichtungsgrad</nameKurz>
                <nameTechnisch>Verpflichtungsgrad-Codes</nameTechnisch>
                <kennung>urn:xschule-digital:xschule:codeliste:verpflichtungsgrad</kennung>
-               <beschreibung>Die Codeliste basiert auf dem Kerndatensatz (KDS) der Länder für schulstatistische Individualdaten in der Version 4.0. Sie enthält die möglichen Verpflichtungsgrade besuchter Unterrichte, erweitert um "Wert nicht in Liste" und landesspezifische Bedarfe der XSchule-Stakeholder. Die Teilnahme an einer Arbeitsgemeinschaft muss als strukturierte Bemerkung (Seite ) modelliert werden.</beschreibung>
+               <beschreibung>Diese Codeliste beinhaltet die möglichen Verpflichtungsgrade besuchter Unterrichte. Link zur Website: https://www.xrepository.de/details/urn:xschule-digital:xschule:codeliste:verpflichtungsgrad</beschreibung>
                <herausgebernameLang>XSchule</herausgebernameLang>
                <herausgebernameKurz>XSchule</herausgebernameKurz>
             </codeliste>
-            <versionCodeliste>
-               <version>1.0</version>
-               <versionCodelistenHandbuch>1.2</versionCodelistenHandbuch>
-            </versionCodeliste>
-            <codelistenspalten>
-               <code>
-                  <datentyp>string</datentyp>
-                  <codeSpalte>true</codeSpalte>
-                  <verwendung>required</verwendung>
-                  <empfohleneCodeSpalte>true</empfohleneCodeSpalte>
-               </code>
-               <description-de-DE>
-                  <spaltennameLang>Verpflichtungsgrad</spaltennameLang>
-                  <datentyp>string</datentyp>
-                  <sprache>de-DE</sprache>
-                  <codeSpalte>false</codeSpalte>
-                  <verwendung>required</verwendung>
-                  <empfohleneCodeSpalte>false</empfohleneCodeSpalte>
-               </description-de-DE>
-            </codelistenspalten>
-            <genutzteCodeSpalte>code</genutzteCodeSpalte>
          </xs:appinfo>
       </xs:annotation>
       <xs:complexContent>
          <xs:restriction base="xoev-code:Code">
             <xs:sequence>
-               <xs:element name="code" form="unqualified" type="xsc:Verpflichtungsgrad-Codes"/>
+               <xs:element name="code" type="xs:token" form="unqualified"/>
             </xs:sequence>
             <xs:attribute name="listURI"
                           type="xs:anyURI"
                           use="optional"
                           fixed="urn:xschule-digital:xschule:codeliste:verpflichtungsgrad"/>
-            <xs:attribute name="listVersionID"
-                          type="xs:normalizedString"
-                          use="optional"
-                          fixed="1.0"/>
+            <xs:attribute name="listVersionID" type="xs:normalizedString" use="required"/>
          </xs:restriction>
       </xs:complexContent>
    </xs:complexType>
@@ -1105,46 +676,22 @@
                <nameKurz>Versetzungstyp</nameKurz>
                <nameTechnisch>Versetzungstyp-Codes</nameTechnisch>
                <kennung>urn:xschule-digital:xschule:codeliste:versetzungstyp</kennung>
-               <beschreibung>Mit dieser Codeliste können Detailangaben zur Versetzung von einem Schuljahrgang in einen anderen gemacht werden, ergänzt um "Wert nicht bekannt", "Wert nicht in Liste" sowie "Wert aus rechtlichen Gründen nicht übermittelt". Die Liste wurde vom XSchule-Projekt in Zusammenarbeit mit den Stakeholdern erstellt.</beschreibung>
+               <beschreibung>Diese Codeliste beinhaltet die Detailangaben zur Versetzung von einem Schuljahrgang in einen anderen. Link zur Website: https://www.xrepository.de/details/urn:xschule-digital:xschule:codeliste:versetzungstyp</beschreibung>
                <herausgebernameLang>XSchule</herausgebernameLang>
                <herausgebernameKurz>XSchule</herausgebernameKurz>
             </codeliste>
-            <versionCodeliste>
-               <version>2025-11-13</version>
-               <versionCodelistenHandbuch>1.2</versionCodelistenHandbuch>
-            </versionCodeliste>
-            <codelistenspalten>
-               <code>
-                  <datentyp>string</datentyp>
-                  <codeSpalte>true</codeSpalte>
-                  <verwendung>required</verwendung>
-                  <empfohleneCodeSpalte>true</empfohleneCodeSpalte>
-               </code>
-               <description-de-DE>
-                  <spaltennameLang>Versetzungstyp</spaltennameLang>
-                  <datentyp>string</datentyp>
-                  <sprache>de-DE</sprache>
-                  <codeSpalte>false</codeSpalte>
-                  <verwendung>required</verwendung>
-                  <empfohleneCodeSpalte>false</empfohleneCodeSpalte>
-               </description-de-DE>
-            </codelistenspalten>
-            <genutzteCodeSpalte>code</genutzteCodeSpalte>
          </xs:appinfo>
       </xs:annotation>
       <xs:complexContent>
          <xs:restriction base="xoev-code:Code">
             <xs:sequence>
-               <xs:element name="code" form="unqualified" type="xsc:Versetzungstyp-Codes"/>
+               <xs:element name="code" type="xs:token" form="unqualified"/>
             </xs:sequence>
             <xs:attribute name="listURI"
                           type="xs:anyURI"
                           use="optional"
                           fixed="urn:xschule-digital:xschule:codeliste:versetzungstyp"/>
-            <xs:attribute name="listVersionID"
-                          type="xs:normalizedString"
-                          use="optional"
-                          fixed="2025-11-13"/>
+            <xs:attribute name="listVersionID" type="xs:normalizedString" use="required"/>
          </xs:restriction>
       </xs:complexContent>
    </xs:complexType>
@@ -1156,52 +703,28 @@
                <nameKurz>Zeugnisart</nameKurz>
                <nameTechnisch>Zeugnisart-Codes</nameTechnisch>
                <kennung>urn:xschule-digital:xschule:codeliste:zeugnisart</kennung>
-               <beschreibung>Diese Codeliste beinhaltet Arten von Zeugnissen, die mit XSchule modelliert werden können. Die Liste wurde vom XSchule-Projekt erstellt.</beschreibung>
+               <beschreibung>Diese Codeliste beinhaltet Arten von Zeugnissen, die mit XSchule modelliert werden können. Link zur Website: https://www.xrepository.de/details/urn:xschule-digital:xschule:codeliste:zeugnisart</beschreibung>
                <herausgebernameLang>XSchule</herausgebernameLang>
                <herausgebernameKurz>XSchule</herausgebernameKurz>
             </codeliste>
-            <versionCodeliste>
-               <version>1.0</version>
-               <versionCodelistenHandbuch>1.2</versionCodelistenHandbuch>
-            </versionCodeliste>
-            <codelistenspalten>
-               <code>
-                  <datentyp>string</datentyp>
-                  <codeSpalte>true</codeSpalte>
-                  <verwendung>required</verwendung>
-                  <empfohleneCodeSpalte>true</empfohleneCodeSpalte>
-               </code>
-               <description-de-DE>
-                  <spaltennameLang>Zeugnisart</spaltennameLang>
-                  <datentyp>string</datentyp>
-                  <sprache>de-DE</sprache>
-                  <codeSpalte>false</codeSpalte>
-                  <verwendung>required</verwendung>
-                  <empfohleneCodeSpalte>false</empfohleneCodeSpalte>
-               </description-de-DE>
-            </codelistenspalten>
-            <genutzteCodeSpalte>code</genutzteCodeSpalte>
          </xs:appinfo>
       </xs:annotation>
       <xs:complexContent>
          <xs:restriction base="xoev-code:Code">
             <xs:sequence>
-               <xs:element name="code" form="unqualified" type="xsc:Zeugnisart-Codes"/>
+               <xs:element name="code" type="xs:token" form="unqualified"/>
             </xs:sequence>
             <xs:attribute name="listURI"
                           type="xs:anyURI"
                           use="optional"
                           fixed="urn:xschule-digital:xschule:codeliste:zeugnisart"/>
-            <xs:attribute name="listVersionID"
-                          type="xs:normalizedString"
-                          use="optional"
-                          fixed="1.0"/>
+            <xs:attribute name="listVersionID" type="xs:normalizedString" use="required"/>
          </xs:restriction>
       </xs:complexContent>
    </xs:complexType>
    <xs:complexType name="Erweiterung">
       <xs:annotation>
-         <xs:documentation>Ersteller von Nachweisen haben die Möglichkeit, diese durch dieses generische Schlüssel/Wert-Element zu erweitern. Dadurch können zusätzliche Informationen in Form von benutzerdefinierten Schlüssel/Wert-Paaren hinzugefügt werden, ohne die bestehende Struktur zu beeinträchtigen. Dadurch wird die Anpassung an individuelle Anforderungen erleichtert und gleichzeitig die Interoperabilität der Nachweise weitestgehend gewährleistet. So vorgenommene Erweiterungen müssen im Kontext ihrer Verwendung abgesprochen und dokumentiert werden, damit sie von Empfängern des Nachweises verstanden werden können. Soll die Eigenschaft zusammen mit einer Werteliste verwendet werden, funktioniert sie wie ein Typ-4-Code-Datentyp. Dann müssen also die Eigenschaften listURI und listVersionID angeben werden.</xs:documentation>
+         <xs:documentation>Ersteller von Dokumenten haben die Möglichkeit, diese durch dieses generische Schlüssel/Wert-Element zu erweitern. Dadurch können zusätzliche Informationen in Form von benutzerdefinierten Schlüssel/Wert-Paaren hinzugefügt werden, ohne die bestehende Struktur zu beeinträchtigen. Dadurch wird die Anpassung an individuelle Anforderungen erleichtert und gleichzeitig die Interoperabilität der Dokumente weitestgehend gewährleistet. So vorgenommene Erweiterungen müssen im Kontext ihrer Verwendung abgesprochen und dokumentiert werden, damit sie von Empfängern des Dokuments verstanden werden können. Soll die Eigenschaft zusammen mit einer Werteliste verwendet werden, funktioniert sie wie ein Typ-4-Code-Datentyp. Dann müssen also die Eigenschaften listURI und listVersionID angeben werden.</xs:documentation>
       </xs:annotation>
       <xs:sequence>
          <xs:element name="eigenschaft" minOccurs="0" maxOccurs="unbounded">
@@ -1308,7 +831,7 @@
          </xs:element>
          <xs:element name="ger" minOccurs="0" maxOccurs="2" type="xbd:Code.CEFR">
             <xs:annotation>
-               <xs:documentation>Für moderne Fremdsprachen kann das Kompetenzlevel des Nachweisinhabers gemäß des Gemeinsamen europäischen Referenzrahmens für Sprachen (GER) - engl: Common European Reference Framework for Languages (CEFR) angegeben werden. Spezialfall Zwischenniveau (Übergänge, z.B. "B2/C1"): Das Niveau entspricht zum Teil dem oberen Bereich des unteren Niveaus (B2) und zum Teil dem unteren Bereich des oberen Niveaus (C1). Ein solches Zwischenniveau wird dadurch angegeben, dass das Element GER zweimal verwendet wird, beginnend mit dem niedrigeren Niveau.</xs:documentation>
+               <xs:documentation>Für moderne Fremdsprachen kann das Kompetenzlevel des Dokumentinhabers gemäß des Gemeinsamen europäischen Referenzrahmens für Sprachen (GER) - engl: Common European Reference Framework for Languages (CEFR) angegeben werden. Spezialfall Zwischenniveau (Übergänge, z.B. "B2/C1"): Das Niveau entspricht zum Teil dem oberen Bereich des unteren Niveaus (B2) und zum Teil dem unteren Bereich des oberen Niveaus (C1). Ein solches Zwischenniveau wird dadurch angegeben, dass das Element GER zweimal verwendet wird, beginnend mit dem niedrigeren Niveau.</xs:documentation>
             </xs:annotation>
          </xs:element>
          <xs:element name="erreichterAbschluss"
@@ -1332,6 +855,47 @@
          </xs:element>
       </xs:sequence>
    </xs:complexType>
+   <xs:complexType name="FremdspracheGenHZB">
+      <xs:annotation>
+         <xs:documentation>Die Klasse Fremdsprache fasst die Angaben zu den abgelegten Sprachen zusammen.</xs:documentation>
+      </xs:annotation>
+      <xs:sequence>
+         <xs:element name="sprache" type="xbd:Code.Language">
+            <xs:annotation>
+               <xs:documentation>Angabe der betrachteten Sprache. Dies erfolgt über die URI, die das Publications Office der EU in ihrer "Language Authority Table" veröffentlicht hat.</xs:documentation>
+            </xs:annotation>
+         </xs:element>
+         <xs:element name="abfolge" minOccurs="0">
+            <xs:annotation>
+               <xs:documentation>Mit der Abfolge der Fremdsprachen kann festgehalten werden, ob eine Fremdsprache als 1., 2. oder 3. Fremdsprache belegt wurde.</xs:documentation>
+            </xs:annotation>
+            <xs:complexType>
+               <xs:sequence>
+                  <xs:element name="code" type="xsc:Code.AbfolgeDerFremdsprachen">
+                     <xs:annotation>
+                        <xs:documentation>Wert aus der Codeliste.</xs:documentation>
+                     </xs:annotation>
+                  </xs:element>
+                  <xs:element name="nichtGelisteterWert" minOccurs="0" type="xs:string">
+                     <xs:annotation>
+                        <xs:documentation>Freitext-Angabe, wenn der Wert ~wert_nicht_in_liste ausgewählt wurde.</xs:documentation>
+                     </xs:annotation>
+                  </xs:element>
+               </xs:sequence>
+            </xs:complexType>
+         </xs:element>
+         <xs:element name="ger" minOccurs="0" maxOccurs="2" type="xbd:Code.CEFR">
+            <xs:annotation>
+               <xs:documentation>Für moderne Fremdsprachen kann das Kompetenzlevel des Dokumentinhabers gemäß des Gemeinsamen europäischen Referenzrahmens für Sprachen (GER) - engl: Common European Reference Framework for Languages (CEFR) angegeben werden. Spezialfall Zwischenniveau (Übergänge, z.B. "B2/C1"): Das Niveau entspricht zum Teil dem oberen Bereich des unteren Niveaus (B2) und zum Teil dem unteren Bereich des oberen Niveaus (C1). Ein solches Zwischenniveau wird dadurch angegeben, dass das Element GER zweimal verwendet wird, beginnend mit dem niedrigeren Niveau.</xs:documentation>
+            </xs:annotation>
+         </xs:element>
+         <xs:element name="belegteJahre" minOccurs="0" type="xs:decimal">
+            <xs:annotation>
+               <xs:documentation>In einigen fachlichen Kontexten kann es notwendig sein anzugeben, wie viele Jahre eine Fremdsprache bereits belegt wurde.</xs:documentation>
+            </xs:annotation>
+         </xs:element>
+      </xs:sequence>
+   </xs:complexType>
    <xs:complexType name="Geburt">
       <xs:annotation>
          <xs:documentation>Diese Klasse enthält geburtsbezogene Informationen.</xs:documentation>
@@ -1351,7 +915,7 @@
    </xs:complexType>
    <xs:complexType name="GeburtSchuelerAbiturzeugnis">
       <xs:annotation>
-         <xs:documentation>Diese Klasse enthät geburtsbezogene Informationen, die zur nachweisinhabenden Person im Abiturzeugnis relevant sind.</xs:documentation>
+         <xs:documentation>Diese Klasse enthät geburtsbezogene Informationen, die zur dokumentinhabenden Person im Abiturzeugnis relevant sind.</xs:documentation>
       </xs:annotation>
       <xs:sequence>
          <xs:element name="datum" type="xbd:TeilbekanntesDatum">
@@ -1431,15 +995,15 @@
                         </xs:sequence>
                      </xs:complexType>
                   </xs:element>
-                  <xs:element name="organisation">
+                  <xs:element name="juristischePerson">
                      <xs:annotation>
-                        <xs:documentation>Handelt es sich bei dem gesetzlichen Vertreter um eine Organisation, müssen einige wenige zusätzliche Angaben gemacht werden.</xs:documentation>
+                        <xs:documentation>Handelt es sich bei dem gesetzlichen Vertreter um eine juristische Person, müssen einige wenige zusätzliche Angaben gemacht werden.</xs:documentation>
                      </xs:annotation>
                      <xs:complexType>
                         <xs:sequence>
                            <xs:element name="name" type="xsc:NameOrganisation">
                               <xs:annotation>
-                                 <xs:documentation>Mit diesem Element werden die Namensinformationen der Organisation übermittel, die der gesetzliche Vertreter ist.</xs:documentation>
+                                 <xs:documentation>Mit diesem Element werden die Namensinformationen der juristischen Person übermittelt, die der gesetzliche Vertreter ist.</xs:documentation>
                               </xs:annotation>
                            </xs:element>
                            <xs:element name="ansprechpartner"
@@ -1455,6 +1019,42 @@
                   </xs:element>
                </xs:choice>
             </xs:complexType>
+         </xs:element>
+      </xs:sequence>
+   </xs:complexType>
+   <xs:complexType name="HerausgebendeStelle">
+      <xs:annotation>
+         <xs:documentation>Diese Klasse enthält Informationen über eine Schule.</xs:documentation>
+      </xs:annotation>
+      <xs:sequence>
+         <xs:element name="name" type="xsc:NameOrganisation">
+            <xs:annotation>
+               <xs:documentation>Angaben zum offiziellen Namen einer Organisation.</xs:documentation>
+            </xs:annotation>
+         </xs:element>
+         <xs:element name="kommunikation"
+                     minOccurs="0"
+                     maxOccurs="unbounded"
+                     type="xsc:Kommunikation">
+            <xs:annotation>
+               <xs:documentation>"Kommunikation" fasst Angaben zur Erreichbarkeit über elektronische Kommunikationskanäle (z.B. Telefon, Fax, E-Mail) zusammen.</xs:documentation>
+            </xs:annotation>
+         </xs:element>
+         <xs:element name="identifikation"
+                     minOccurs="0"
+                     maxOccurs="unbounded"
+                     type="xsc:Identifikation">
+            <xs:annotation>
+               <xs:documentation>Eindeutige Identifikation einer Organisation im Bildungswesen.</xs:documentation>
+            </xs:annotation>
+         </xs:element>
+         <xs:element name="anschrift"
+                     minOccurs="0"
+                     maxOccurs="unbounded"
+                     type="xsc:Anschrift">
+            <xs:annotation>
+               <xs:documentation>Angaben zur Anschrift der Organisation. Bei Bedarf kann über den Typ der Anschrift auf deren Verwendung als Postanschrift, Niederlassungsanschrift oder Gründungsanschrift verwiesen werden.</xs:documentation>
+            </xs:annotation>
          </xs:element>
       </xs:sequence>
    </xs:complexType>
@@ -1507,6 +1107,44 @@
          <xs:element name="krankheit" type="xsc:Code.Krankheit">
             <xs:annotation>
                <xs:documentation>Liste von Krankheiten, zu denen ein Impfschutz erhoben wird.</xs:documentation>
+            </xs:annotation>
+         </xs:element>
+      </xs:sequence>
+   </xs:complexType>
+   <xs:complexType name="Inhaber">
+      <xs:annotation>
+         <xs:documentation>Diese Klasse enthält Informationen über eine natürliche Person, die Inhaber eines Dokuments ist.</xs:documentation>
+      </xs:annotation>
+      <xs:sequence>
+         <xs:element name="nameNatuerlichePerson" type="xsc:NameNatuerlichePerson">
+            <xs:annotation>
+               <xs:documentation>Hier werden Informationen zu den Namen einer natürlichen Person zusammengefasst.</xs:documentation>
+            </xs:annotation>
+         </xs:element>
+         <xs:element name="geburt" type="xsc:Geburt">
+            <xs:annotation>
+               <xs:documentation>Hier werden Angaben zur Geburt einer natürlichen Person gemacht. Mindestens Monat und Jahr sind erforderlich.</xs:documentation>
+            </xs:annotation>
+         </xs:element>
+         <xs:element name="staatsangehoerigkeit"
+                     minOccurs="0"
+                     maxOccurs="unbounded"
+                     type="xbd:Code.Staatsangehoerigkeit">
+            <xs:annotation>
+               <xs:documentation>Hier werden Angaben gemacht, welche Staatsangehörigkeit die natürliche Person besitzt.</xs:documentation>
+            </xs:annotation>
+         </xs:element>
+         <xs:element name="anschrift" minOccurs="0" type="xsc:Anschrift">
+            <xs:annotation>
+               <xs:documentation>Hier werden Angaben zur Anschrift einer natürlichen Person gemacht.</xs:documentation>
+            </xs:annotation>
+         </xs:element>
+         <xs:element name="identifikationsnummer"
+                     minOccurs="0"
+                     maxOccurs="unbounded"
+                     type="xsc:Identifikation">
+            <xs:annotation>
+               <xs:documentation>Persönliche Identifikationsnummer einer natürlichen Person, die sie kontextbezogen von allen anderen Personen eindeutig unterscheidet. Eine natürliche Person kann mehrere Identifikationsnummern haben.</xs:documentation>
             </xs:annotation>
          </xs:element>
       </xs:sequence>
@@ -1573,6 +1211,36 @@
          <xs:element name="zusatz" minOccurs="0" type="din91379:datatypeC">
             <xs:annotation>
                <xs:documentation>Im "zusatz" können zusätzliche freie Angaben zur Erreichbarkeit über einen Kommunikationskanal gemacht werden. Beispiel: erreichbar tagsüber zwischen 9 und 16 Uhr</xs:documentation>
+            </xs:annotation>
+         </xs:element>
+      </xs:sequence>
+   </xs:complexType>
+   <xs:complexType name="LeistungGenHZB">
+      <xs:annotation>
+         <xs:documentation>Angaben, um einen Schulkurs sowie gegebenenfalls die damit verbundenen erbrachten Leistungen zu beschreiben.</xs:documentation>
+      </xs:annotation>
+      <xs:sequence>
+         <xs:element name="bezeichnung" minOccurs="0" type="xbd:String.Localized">
+            <xs:annotation>
+               <xs:documentation>Dieses Feld enhält den Namen / Titel / Bezeichnung des Schulkurses, z.B. "Deutsch" oder "Lineare Algebra II".</xs:documentation>
+            </xs:annotation>
+         </xs:element>
+         <xs:element name="fach"
+                     minOccurs="0"
+                     maxOccurs="unbounded"
+                     type="xsc:Code.Fach">
+            <xs:annotation>
+               <xs:documentation>Codelisten-Einträge, die den Schulkurs im fachlichen Kontext der Verwendung klar identifizieren.</xs:documentation>
+            </xs:annotation>
+         </xs:element>
+         <xs:element name="beschreibung" minOccurs="0" type="xbd:String.Localized">
+            <xs:annotation>
+               <xs:documentation>Dieses Feld enhält die Beschreibung eines Schulkurses.</xs:documentation>
+            </xs:annotation>
+         </xs:element>
+         <xs:element name="note" minOccurs="0" type="xbd:Benotung">
+            <xs:annotation>
+               <xs:documentation>Dieses Feld dient der Angabe einer Note / einer Bewertung für einen Schulkurs.</xs:documentation>
             </xs:annotation>
          </xs:element>
       </xs:sequence>
@@ -1827,6 +1495,19 @@
                <xs:documentation>Hier werden Angaben zur Anschrift einer natürlichen Person gemacht.</xs:documentation>
             </xs:annotation>
          </xs:element>
+         <xs:element name="staatsangehoerigkeit"
+                     minOccurs="0"
+                     maxOccurs="unbounded"
+                     type="xbd:Code.Staatsangehoerigkeit">
+            <xs:annotation>
+               <xs:documentation>Die "staatsangehoerigkeit" einer natürlichen Person gibt an, welchem Staat die Person angehört. Die Staatsangehörigkeit ist das rechtliche Band zwischen dem Staat und dem Staatsangehörigen und bestimmt Rechte wie Pflichten zwischen Staat und Staatsangehörigem.</xs:documentation>
+            </xs:annotation>
+         </xs:element>
+         <xs:element name="geschlecht" minOccurs="0" type="xbd:Code.Geschlecht">
+            <xs:annotation>
+               <xs:documentation>Die Komponente "geschlecht" repräsentiert die Angaben zum Geschlecht einer natürlichen Person.</xs:documentation>
+            </xs:annotation>
+         </xs:element>
          <xs:element name="identifikationsnummer"
                      minOccurs="0"
                      maxOccurs="unbounded"
@@ -1868,7 +1549,7 @@
    </xs:complexType>
    <xs:complexType name="SchuelerAbiturzeugnis">
       <xs:annotation>
-         <xs:documentation>Diese Klasse enthält Angaben, die zur nachweisinhabenden Person im Abiturzeugnis relevant sind.</xs:documentation>
+         <xs:documentation>Diese Klasse enthält Angaben, die zur dokumentinhabenden Person im Abiturzeugnis relevant sind.</xs:documentation>
       </xs:annotation>
       <xs:sequence>
          <xs:element name="nameNatuerlichePerson" type="xsc:NameNatuerlichePerson">
@@ -2133,7 +1814,7 @@
                      maxOccurs="unbounded"
                      type="xsc:Identifikation">
             <xs:annotation>
-               <xs:documentation>eindeutige Identifikation einer Organisation im Bildungswesen</xs:documentation>
+               <xs:documentation>Eindeutige Identifikation einer Organisation im Bildungswesen.</xs:documentation>
             </xs:annotation>
          </xs:element>
          <xs:element name="anschrift"
@@ -2389,12 +2070,17 @@
                <xs:documentation>Hier können Angaben zum zuletzt besuchten Schuljahrgang gemacht werden.</xs:documentation>
             </xs:annotation>
          </xs:element>
-         <xs:element name="wahpflichtkurs"
+         <xs:element name="wahlpflichtkurs"
                      minOccurs="0"
                      maxOccurs="unbounded"
                      type="xsc:Schulkurs">
             <xs:annotation>
                <xs:documentation>Hier können die Angaben zur Kurswahl im Wahlpflichtbereich gemacht werden.</xs:documentation>
+            </xs:annotation>
+         </xs:element>
+         <xs:element name="klasse" minOccurs="0" type="xbd:String.Localized">
+            <xs:annotation>
+               <xs:documentation>Dieses Feld gibt die Klasse an, in der der junge Mensch die vorige Schule besucht hat. Beispiel: 7C</xs:documentation>
             </xs:annotation>
          </xs:element>
          <xs:element name="fehlzeiten" minOccurs="0" type="xsc:Fehlzeiten">
@@ -2846,1993 +2532,4 @@
          </xs:element>
       </xs:sequence>
    </xs:complexType>
-   <xs:simpleType name="AbfolgeDerFremdsprachen-Codes">
-      <xs:annotation>
-         <xs:appinfo>
-            <codeliste>
-               <nameLang>Abfolge der Fremdsprachen</nameLang>
-               <nameKurz>Abfolge der Fremdsprachen</nameKurz>
-               <nameTechnisch>AbfolgeDerFremdsprachen-Codes</nameTechnisch>
-               <kennung>urn:xschule-digital:xschule:codeliste:abfolgederfremdsprachen</kennung>
-               <beschreibung>Diese Codeliste enthält Einträge, um angeben zu können, ob eine Fremdsprache als 1., 2. oder 3. Fremdsprache belegt wurde, ergänzt um "Wert nicht bekannt", "Wert nicht in Liste" sowie "Wert aus rechtlichen Gründen nicht übermittelt". Die Liste wurde vom XSchule-Projekt in Zusammenarbeit mit den Stakeholdern erstellt.</beschreibung>
-               <herausgebernameLang>XSchule</herausgebernameLang>
-               <herausgebernameKurz>XSchule</herausgebernameKurz>
-            </codeliste>
-            <versionCodeliste>
-               <version>1.0</version>
-               <versionCodelistenHandbuch>1.2</versionCodelistenHandbuch>
-            </versionCodeliste>
-            <codelistenspalten>
-               <code>
-                  <datentyp>string</datentyp>
-                  <codeSpalte>true</codeSpalte>
-                  <verwendung>required</verwendung>
-                  <empfohleneCodeSpalte>true</empfohleneCodeSpalte>
-               </code>
-               <description-de-DE>
-                  <spaltennameLang>Reihenfolge</spaltennameLang>
-                  <datentyp>string</datentyp>
-                  <sprache>de-DE</sprache>
-                  <codeSpalte>false</codeSpalte>
-                  <verwendung>required</verwendung>
-                  <empfohleneCodeSpalte>false</empfohleneCodeSpalte>
-               </description-de-DE>
-            </codelistenspalten>
-         </xs:appinfo>
-      </xs:annotation>
-      <xs:restriction base="xs:token">
-         <xs:enumeration value="http://xschule.digital/def/xschule/1.0/code/abfolgederfremdsprachen/1_fremdsprache">
-            <xs:annotation>
-               <xs:appinfo>
-                  <description-de-DE>1. Fremdsprache</description-de-DE>
-               </xs:appinfo>
-            </xs:annotation>
-         </xs:enumeration>
-         <xs:enumeration value="http://xschule.digital/def/xschule/1.0/code/abfolgederfremdsprachen/2_fremdsprache">
-            <xs:annotation>
-               <xs:appinfo>
-                  <description-de-DE>2. Fremdsprache</description-de-DE>
-               </xs:appinfo>
-            </xs:annotation>
-         </xs:enumeration>
-         <xs:enumeration value="http://xschule.digital/def/xschule/1.0/code/abfolgederfremdsprachen/3_fremdsprache">
-            <xs:annotation>
-               <xs:appinfo>
-                  <description-de-DE>3. Fremdsprache</description-de-DE>
-               </xs:appinfo>
-            </xs:annotation>
-         </xs:enumeration>
-         <xs:enumeration value="http://xschule.digital/def/xschule/1.0/code/abfolgederfremdsprachen/~wert_nicht_bekannt">
-            <xs:annotation>
-               <xs:appinfo>
-                  <description-de-DE>Wert nicht bekannt</description-de-DE>
-               </xs:appinfo>
-            </xs:annotation>
-         </xs:enumeration>
-         <xs:enumeration value="http://xschule.digital/def/xschule/1.0/code/abfolgederfremdsprachen/~wert_nicht_in_liste">
-            <xs:annotation>
-               <xs:appinfo>
-                  <description-de-DE>Wert nicht in Liste</description-de-DE>
-               </xs:appinfo>
-            </xs:annotation>
-         </xs:enumeration>
-         <xs:enumeration value="http://xschule.digital/def/xschule/1.0/code/abfolgederfremdsprachen/~wert_nicht_uebermittelbar_rechtliche_gruende">
-            <xs:annotation>
-               <xs:appinfo>
-                  <description-de-DE>Wert liegt grundsätzlich vor, darf aber aus rechtlichen Gründen nicht übermittelt werden</description-de-DE>
-               </xs:appinfo>
-            </xs:annotation>
-         </xs:enumeration>
-      </xs:restriction>
-   </xs:simpleType>
-   <xs:simpleType name="ArtDerHZB-Codes">
-      <xs:annotation>
-         <xs:appinfo>
-            <codeliste>
-               <nameLang>Art der Hochschulzugangsberechtigung</nameLang>
-               <nameKurz>Art der HZB</nameKurz>
-               <nameTechnisch>ArtDerHZB-Codes</nameTechnisch>
-               <kennung>urn:xschule-digital:destatis:codeliste:artderhzb</kennung>
-               <beschreibung>Diese Codeliste enthält Herkunft (Schulart/Prüfung) und Grad von Hochschulzugangsberechtigungen. Sie basiert auf den Schlüsselverzeichnissen für die Studenten- und Prüfungsstatistik, Promovierendenstatistik und Gasthörerstatistik, die jährlich von Destatis herausgegeben werden. Hinweis: Die Codeliste wird initial als Typ-1-Codeliste durch XSchule veröffentlicht. Mittelfristig wird angestrebt, dass auf eine direkt durch Destatis veröffentlichte Version verwiesen werden kann. Dann soll es auch möglich sein, auf eine andere als die neueste Version zu verweisen. Erhebungsinformationen zur Studierendenstatistik: https://www.statistik-nord.de/zahlen-fakten/bildung-rechtspflege/erhebungsinformationen-hochschulstatistiken/studierendenstatistik Quelle WS 2023/2024 und SS 2024 (PDF): https://www.statistik-nord.de/fileadmin/Dokumente/Erhebungen/Hochschulstatistiken/1_Studenten_2_Pr%C3%BCfungen/Schluesselverzeichnis_WS_2023.pdf</beschreibung>
-               <herausgebernameLang>Statistisches Bundesamt</herausgebernameLang>
-               <herausgebernameKurz>Destatis</herausgebernameKurz>
-            </codeliste>
-            <versionCodeliste>
-               <version>1.0</version>
-               <versionCodelistenHandbuch>1.2</versionCodelistenHandbuch>
-            </versionCodeliste>
-            <codelistenspalten>
-               <code>
-                  <datentyp>string</datentyp>
-                  <codeSpalte>true</codeSpalte>
-                  <verwendung>required</verwendung>
-                  <empfohleneCodeSpalte>true</empfohleneCodeSpalte>
-               </code>
-               <description-de-DE>
-                  <spaltennameLang>Schulart / Prüfung</spaltennameLang>
-                  <datentyp>string</datentyp>
-                  <sprache>de-DE</sprache>
-                  <codeSpalte>false</codeSpalte>
-                  <verwendung>optional</verwendung>
-                  <empfohleneCodeSpalte>false</empfohleneCodeSpalte>
-               </description-de-DE>
-               <mapping-grad>
-                  <spaltennameLang>Grad der HZB</spaltennameLang>
-                  <datentyp>string</datentyp>
-                  <codeSpalte>false</codeSpalte>
-                  <verwendung>optional</verwendung>
-                  <empfohleneCodeSpalte>false</empfohleneCodeSpalte>
-               </mapping-grad>
-            </codelistenspalten>
-         </xs:appinfo>
-      </xs:annotation>
-      <xs:restriction base="xs:token">
-         <xs:enumeration value="http://xschule.digital/def/destatis/1.0/code/artderhzb/17">
-            <xs:annotation>
-               <xs:appinfo>
-                  <description-de-DE>Erwerb der HZB an einer deutschen Schule im Ausland</description-de-DE>
-                  <mapping-grad>aHR</mapping-grad>
-               </xs:appinfo>
-            </xs:annotation>
-         </xs:enumeration>
-         <xs:enumeration value="http://xschule.digital/def/destatis/1.0/code/artderhzb/18">
-            <xs:annotation>
-               <xs:appinfo>
-                  <description-de-DE>Fachgymnasium</description-de-DE>
-                  <mapping-grad>aHR</mapping-grad>
-               </xs:appinfo>
-            </xs:annotation>
-         </xs:enumeration>
-         <xs:enumeration value="http://xschule.digital/def/destatis/1.0/code/artderhzb/21">
-            <xs:annotation>
-               <xs:appinfo>
-                  <description-de-DE>Berufsoberschule, Fachakademie</description-de-DE>
-                  <mapping-grad>aHR</mapping-grad>
-               </xs:appinfo>
-            </xs:annotation>
-         </xs:enumeration>
-         <xs:enumeration value="http://xschule.digital/def/destatis/1.0/code/artderhzb/27">
-            <xs:annotation>
-               <xs:appinfo>
-                  <description-de-DE>Abendgymnasium/Kolleg</description-de-DE>
-                  <mapping-grad>aHR</mapping-grad>
-               </xs:appinfo>
-            </xs:annotation>
-         </xs:enumeration>
-         <xs:enumeration value="http://xschule.digital/def/destatis/1.0/code/artderhzb/28">
-            <xs:annotation>
-               <xs:appinfo>
-                  <description-de-DE>Fachoberschule</description-de-DE>
-                  <mapping-grad>aHR</mapping-grad>
-               </xs:appinfo>
-            </xs:annotation>
-         </xs:enumeration>
-         <xs:enumeration value="http://xschule.digital/def/destatis/1.0/code/artderhzb/3">
-            <xs:annotation>
-               <xs:appinfo>
-                  <description-de-DE>Gymnasium</description-de-DE>
-                  <mapping-grad>aHR</mapping-grad>
-               </xs:appinfo>
-            </xs:annotation>
-         </xs:enumeration>
-         <xs:enumeration value="http://xschule.digital/def/destatis/1.0/code/artderhzb/31">
-            <xs:annotation>
-               <xs:appinfo>
-                  <description-de-DE>Studienkolleg</description-de-DE>
-                  <mapping-grad>aHR</mapping-grad>
-               </xs:appinfo>
-            </xs:annotation>
-         </xs:enumeration>
-         <xs:enumeration value="http://xschule.digital/def/destatis/1.0/code/artderhzb/33">
-            <xs:annotation>
-               <xs:appinfo>
-                  <description-de-DE>Begabten-/Eignungsprüfung</description-de-DE>
-                  <mapping-grad>aHR</mapping-grad>
-               </xs:appinfo>
-            </xs:annotation>
-         </xs:enumeration>
-         <xs:enumeration value="http://xschule.digital/def/destatis/1.0/code/artderhzb/34">
-            <xs:annotation>
-               <xs:appinfo>
-                  <description-de-DE>Beruflich Qualifizierte</description-de-DE>
-                  <mapping-grad>aHR</mapping-grad>
-               </xs:appinfo>
-            </xs:annotation>
-         </xs:enumeration>
-         <xs:enumeration value="http://xschule.digital/def/destatis/1.0/code/artderhzb/37">
-            <xs:annotation>
-               <xs:appinfo>
-                  <description-de-DE>Sonstige Studienberechtigung</description-de-DE>
-                  <mapping-grad>aHR</mapping-grad>
-               </xs:appinfo>
-            </xs:annotation>
-         </xs:enumeration>
-         <xs:enumeration value="http://xschule.digital/def/destatis/1.0/code/artderhzb/39">
-            <xs:annotation>
-               <xs:appinfo>
-                  <description-de-DE>Sonstiger Erwerb der HZB im Ausland</description-de-DE>
-                  <mapping-grad>aHR</mapping-grad>
-               </xs:appinfo>
-            </xs:annotation>
-         </xs:enumeration>
-         <xs:enumeration value="http://xschule.digital/def/destatis/1.0/code/artderhzb/43">
-            <xs:annotation>
-               <xs:appinfo>
-                  <description-de-DE>Fachgymnasium</description-de-DE>
-                  <mapping-grad>fgHR</mapping-grad>
-               </xs:appinfo>
-            </xs:annotation>
-         </xs:enumeration>
-         <xs:enumeration value="http://xschule.digital/def/destatis/1.0/code/artderhzb/44">
-            <xs:annotation>
-               <xs:appinfo>
-                  <description-de-DE>Berufsoberschule, Fachakademie</description-de-DE>
-                  <mapping-grad>fgHR</mapping-grad>
-               </xs:appinfo>
-            </xs:annotation>
-         </xs:enumeration>
-         <xs:enumeration value="http://xschule.digital/def/destatis/1.0/code/artderhzb/47">
-            <xs:annotation>
-               <xs:appinfo>
-                  <description-de-DE>Erwerb der HZB an einer deutschen Schule im Ausland</description-de-DE>
-                  <mapping-grad>fgHR</mapping-grad>
-               </xs:appinfo>
-            </xs:annotation>
-         </xs:enumeration>
-         <xs:enumeration value="http://xschule.digital/def/destatis/1.0/code/artderhzb/48">
-            <xs:annotation>
-               <xs:appinfo>
-                  <description-de-DE>Fachoberschule</description-de-DE>
-                  <mapping-grad>fgHR</mapping-grad>
-               </xs:appinfo>
-            </xs:annotation>
-         </xs:enumeration>
-         <xs:enumeration value="http://xschule.digital/def/destatis/1.0/code/artderhzb/51">
-            <xs:annotation>
-               <xs:appinfo>
-                  <description-de-DE>Studienkolleg</description-de-DE>
-                  <mapping-grad>fgHR</mapping-grad>
-               </xs:appinfo>
-            </xs:annotation>
-         </xs:enumeration>
-         <xs:enumeration value="http://xschule.digital/def/destatis/1.0/code/artderhzb/52">
-            <xs:annotation>
-               <xs:appinfo>
-                  <description-de-DE>Begabten-/Eignungsprüfung</description-de-DE>
-                  <mapping-grad>fgHR</mapping-grad>
-               </xs:appinfo>
-            </xs:annotation>
-         </xs:enumeration>
-         <xs:enumeration value="http://xschule.digital/def/destatis/1.0/code/artderhzb/53">
-            <xs:annotation>
-               <xs:appinfo>
-                  <description-de-DE>Beruflich Qualifizierte</description-de-DE>
-                  <mapping-grad>fgHR</mapping-grad>
-               </xs:appinfo>
-            </xs:annotation>
-         </xs:enumeration>
-         <xs:enumeration value="http://xschule.digital/def/destatis/1.0/code/artderhzb/55">
-            <xs:annotation>
-               <xs:appinfo>
-                  <description-de-DE>Sonstige Studienberechtigung</description-de-DE>
-                  <mapping-grad>fgHR</mapping-grad>
-               </xs:appinfo>
-            </xs:annotation>
-         </xs:enumeration>
-         <xs:enumeration value="http://xschule.digital/def/destatis/1.0/code/artderhzb/59">
-            <xs:annotation>
-               <xs:appinfo>
-                  <description-de-DE>Sonstiger Erwerb der HZB im Ausland</description-de-DE>
-                  <mapping-grad>fgHR</mapping-grad>
-               </xs:appinfo>
-            </xs:annotation>
-         </xs:enumeration>
-         <xs:enumeration value="http://xschule.digital/def/destatis/1.0/code/artderhzb/6">
-            <xs:annotation>
-               <xs:appinfo>
-                  <description-de-DE>Gesamtschule</description-de-DE>
-                  <mapping-grad>aHR</mapping-grad>
-               </xs:appinfo>
-            </xs:annotation>
-         </xs:enumeration>
-         <xs:enumeration value="http://xschule.digital/def/destatis/1.0/code/artderhzb/60">
-            <xs:annotation>
-               <xs:appinfo>
-                  <description-de-DE>Gymnasium</description-de-DE>
-                  <mapping-grad>FHR</mapping-grad>
-               </xs:appinfo>
-            </xs:annotation>
-         </xs:enumeration>
-         <xs:enumeration value="http://xschule.digital/def/destatis/1.0/code/artderhzb/62">
-            <xs:annotation>
-               <xs:appinfo>
-                  <description-de-DE>Gesamtschule</description-de-DE>
-                  <mapping-grad>FHR</mapping-grad>
-               </xs:appinfo>
-            </xs:annotation>
-         </xs:enumeration>
-         <xs:enumeration value="http://xschule.digital/def/destatis/1.0/code/artderhzb/64">
-            <xs:annotation>
-               <xs:appinfo>
-                  <description-de-DE>Fachgymnasium</description-de-DE>
-                  <mapping-grad>FHR</mapping-grad>
-               </xs:appinfo>
-            </xs:annotation>
-         </xs:enumeration>
-         <xs:enumeration value="http://xschule.digital/def/destatis/1.0/code/artderhzb/65">
-            <xs:annotation>
-               <xs:appinfo>
-                  <description-de-DE>Berufsoberschule, Fachakademie</description-de-DE>
-                  <mapping-grad>FHR</mapping-grad>
-               </xs:appinfo>
-            </xs:annotation>
-         </xs:enumeration>
-         <xs:enumeration value="http://xschule.digital/def/destatis/1.0/code/artderhzb/66">
-            <xs:annotation>
-               <xs:appinfo>
-                  <description-de-DE>Fachoberschule</description-de-DE>
-                  <mapping-grad>FHR</mapping-grad>
-               </xs:appinfo>
-            </xs:annotation>
-         </xs:enumeration>
-         <xs:enumeration value="http://xschule.digital/def/destatis/1.0/code/artderhzb/67">
-            <xs:annotation>
-               <xs:appinfo>
-                  <description-de-DE>Erwerb der HZB an einer deutschen Schule im Ausland</description-de-DE>
-                  <mapping-grad>FHR</mapping-grad>
-               </xs:appinfo>
-            </xs:annotation>
-         </xs:enumeration>
-         <xs:enumeration value="http://xschule.digital/def/destatis/1.0/code/artderhzb/70">
-            <xs:annotation>
-               <xs:appinfo>
-                  <description-de-DE>Abendgymnasium/Kolleg</description-de-DE>
-                  <mapping-grad>FHR</mapping-grad>
-               </xs:appinfo>
-            </xs:annotation>
-         </xs:enumeration>
-         <xs:enumeration value="http://xschule.digital/def/destatis/1.0/code/artderhzb/71">
-            <xs:annotation>
-               <xs:appinfo>
-                  <description-de-DE>Beruflich Qualifizierte</description-de-DE>
-                  <mapping-grad>FHR</mapping-grad>
-               </xs:appinfo>
-            </xs:annotation>
-         </xs:enumeration>
-         <xs:enumeration value="http://xschule.digital/def/destatis/1.0/code/artderhzb/72">
-            <xs:annotation>
-               <xs:appinfo>
-                  <description-de-DE>Berufsfachschule</description-de-DE>
-                  <mapping-grad>FHR</mapping-grad>
-               </xs:appinfo>
-            </xs:annotation>
-         </xs:enumeration>
-         <xs:enumeration value="http://xschule.digital/def/destatis/1.0/code/artderhzb/73">
-            <xs:annotation>
-               <xs:appinfo>
-                  <description-de-DE>Fachschule</description-de-DE>
-                  <mapping-grad>FHR</mapping-grad>
-               </xs:appinfo>
-            </xs:annotation>
-         </xs:enumeration>
-         <xs:enumeration value="http://xschule.digital/def/destatis/1.0/code/artderhzb/76">
-            <xs:annotation>
-               <xs:appinfo>
-                  <description-de-DE>Studienkolleg</description-de-DE>
-                  <mapping-grad>FHR</mapping-grad>
-               </xs:appinfo>
-            </xs:annotation>
-         </xs:enumeration>
-         <xs:enumeration value="http://xschule.digital/def/destatis/1.0/code/artderhzb/77">
-            <xs:annotation>
-               <xs:appinfo>
-                  <description-de-DE>Begabten-/Eignungsprüfung</description-de-DE>
-                  <mapping-grad>FHR</mapping-grad>
-               </xs:appinfo>
-            </xs:annotation>
-         </xs:enumeration>
-         <xs:enumeration value="http://xschule.digital/def/destatis/1.0/code/artderhzb/78">
-            <xs:annotation>
-               <xs:appinfo>
-                  <description-de-DE>Sonstige Studienberechtigung</description-de-DE>
-                  <mapping-grad>FHR</mapping-grad>
-               </xs:appinfo>
-            </xs:annotation>
-         </xs:enumeration>
-         <xs:enumeration value="http://xschule.digital/def/destatis/1.0/code/artderhzb/79">
-            <xs:annotation>
-               <xs:appinfo>
-                  <description-de-DE>Sonstiger Erwerb der HZB im Ausland</description-de-DE>
-                  <mapping-grad>FHR</mapping-grad>
-               </xs:appinfo>
-            </xs:annotation>
-         </xs:enumeration>
-      </xs:restriction>
-   </xs:simpleType>
-   <xs:simpleType name="ArtDerSchulaufnahme-Codes">
-      <xs:annotation>
-         <xs:appinfo>
-            <codeliste>
-               <nameLang>Art der Schulaufnahme</nameLang>
-               <nameKurz>Art der Schulaufnahme</nameKurz>
-               <nameTechnisch>ArtDerSchulaufnahme-Codes</nameTechnisch>
-               <kennung>urn:xschule-digital:xschule:codeliste:artderschulaufnahme</kennung>
-               <beschreibung>Die Art der Schulaufnahme gibt an, wie ein junger Mensch in die Schule aufgenommen wurde, ergänzt um "Wert nicht bekannt", "Wert nicht in Liste" sowie "Wert aus rechtlichen Gründen nicht übermittelt". Die Liste wurde vom XSchule-Projekt in Zusammenarbeit mit den Stakeholdern erstellt.</beschreibung>
-               <herausgebernameLang>XSchule</herausgebernameLang>
-               <herausgebernameKurz>XSchule</herausgebernameKurz>
-            </codeliste>
-            <versionCodeliste>
-               <version>2025-02-25</version>
-               <versionCodelistenHandbuch>1.2</versionCodelistenHandbuch>
-            </versionCodeliste>
-            <codelistenspalten>
-               <code>
-                  <datentyp>string</datentyp>
-                  <codeSpalte>true</codeSpalte>
-                  <verwendung>required</verwendung>
-                  <empfohleneCodeSpalte>true</empfohleneCodeSpalte>
-               </code>
-               <description-de-DE>
-                  <spaltennameLang>Art der Schulaufnahme</spaltennameLang>
-                  <datentyp>string</datentyp>
-                  <sprache>de-DE</sprache>
-                  <codeSpalte>false</codeSpalte>
-                  <verwendung>required</verwendung>
-                  <empfohleneCodeSpalte>false</empfohleneCodeSpalte>
-               </description-de-DE>
-            </codelistenspalten>
-         </xs:appinfo>
-      </xs:annotation>
-      <xs:restriction base="xs:token">
-         <xs:enumeration value="http://xschule.digital/def/xschule/2025-02-25/code/artderschulaufnahme/einschulung_mit_inklusion">
-            <xs:annotation>
-               <xs:appinfo>
-                  <description-de-DE>Einschulung mit Inklusion</description-de-DE>
-               </xs:appinfo>
-            </xs:annotation>
-         </xs:enumeration>
-         <xs:enumeration value="http://xschule.digital/def/xschule/2025-02-25/code/artderschulaufnahme/einschulung_nach_zurueckstellung">
-            <xs:annotation>
-               <xs:appinfo>
-                  <description-de-DE>Einschulung nach Zurückstellung</description-de-DE>
-               </xs:appinfo>
-            </xs:annotation>
-         </xs:enumeration>
-         <xs:enumeration value="http://xschule.digital/def/xschule/2025-02-25/code/artderschulaufnahme/einschulung_schule_freier_traegerschaft">
-            <xs:annotation>
-               <xs:appinfo>
-                  <description-de-DE>Einschulung Schule freier Trägerschaft</description-de-DE>
-               </xs:appinfo>
-            </xs:annotation>
-         </xs:enumeration>
-         <xs:enumeration value="http://xschule.digital/def/xschule/2025-02-25/code/artderschulaufnahme/flexible_einschulung">
-            <xs:annotation>
-               <xs:appinfo>
-                  <description-de-DE>flexible Einschulung</description-de-DE>
-               </xs:appinfo>
-            </xs:annotation>
-         </xs:enumeration>
-         <xs:enumeration value="http://xschule.digital/def/xschule/2025-02-25/code/artderschulaufnahme/regeleinschulung">
-            <xs:annotation>
-               <xs:appinfo>
-                  <description-de-DE>Regeleinschulung</description-de-DE>
-               </xs:appinfo>
-            </xs:annotation>
-         </xs:enumeration>
-         <xs:enumeration value="http://xschule.digital/def/xschule/2025-02-25/code/artderschulaufnahme/schulwechsel_ausserhalb_schulbezirk">
-            <xs:annotation>
-               <xs:appinfo>
-                  <description-de-DE>Schulwechsel (außerhalb Schulbezirk)</description-de-DE>
-               </xs:appinfo>
-            </xs:annotation>
-         </xs:enumeration>
-         <xs:enumeration value="http://xschule.digital/def/xschule/2025-02-25/code/artderschulaufnahme/vorzeitige_einschulung">
-            <xs:annotation>
-               <xs:appinfo>
-                  <description-de-DE>vorzeitige Einschulung</description-de-DE>
-               </xs:appinfo>
-            </xs:annotation>
-         </xs:enumeration>
-         <xs:enumeration value="http://xschule.digital/def/xschule/2025-02-25/code/artderschulaufnahme/zurueckstellung_erfolgt">
-            <xs:annotation>
-               <xs:appinfo>
-                  <description-de-DE>Zurückstellung erfolgt</description-de-DE>
-               </xs:appinfo>
-            </xs:annotation>
-         </xs:enumeration>
-         <xs:enumeration value="http://xschule.digital/def/xschule/2025-02-25/code/artderschulaufnahme/zurueckstellung_gewuenscht">
-            <xs:annotation>
-               <xs:appinfo>
-                  <description-de-DE>Zurückstellung gewünscht</description-de-DE>
-               </xs:appinfo>
-            </xs:annotation>
-         </xs:enumeration>
-         <xs:enumeration value="http://xschule.digital/def/xschule/2025-02-25/code/artderschulaufnahme/~wert_nicht_bekannt">
-            <xs:annotation>
-               <xs:appinfo>
-                  <description-de-DE>Wert nicht bekannt</description-de-DE>
-               </xs:appinfo>
-            </xs:annotation>
-         </xs:enumeration>
-         <xs:enumeration value="http://xschule.digital/def/xschule/2025-02-25/code/artderschulaufnahme/~wert_nicht_in_liste">
-            <xs:annotation>
-               <xs:appinfo>
-                  <description-de-DE>Wert nicht in Liste</description-de-DE>
-               </xs:appinfo>
-            </xs:annotation>
-         </xs:enumeration>
-         <xs:enumeration value="http://xschule.digital/def/xschule/2025-02-25/code/artderschulaufnahme/~wert_nicht_uebermittelbar_rechtliche_gruende">
-            <xs:annotation>
-               <xs:appinfo>
-                  <description-de-DE>Wert liegt grundsätzlich vor, darf aber aus rechtlichen Gründen nicht übermittelt werden</description-de-DE>
-               </xs:appinfo>
-            </xs:annotation>
-         </xs:enumeration>
-      </xs:restriction>
-   </xs:simpleType>
-   <xs:simpleType name="ArtDerUnterrichtsteilnahme-Codes">
-      <xs:annotation>
-         <xs:appinfo>
-            <codeliste>
-               <nameLang>ArtDerUnterrichtsteilnahme</nameLang>
-               <nameKurz>Art der Unterrichtsteilnahme</nameKurz>
-               <nameTechnisch>ArtDerUnterrichtsteilnahme-Codes</nameTechnisch>
-               <kennung>urn:xschule-digital:xschule:codeliste:artderunterrichtsteilnahme</kennung>
-               <beschreibung>Diese Codeliste beinhaltet verschiedene Arten der Teilnahme am Unterricht, wie sie im Rahmen des Schulwechsels relevant sind, ergänzt um "Wert nicht in Liste". Die Liste wurde vom XSchule-Projekt in Zusammenarbeit mit den Stakeholdern erstellt.</beschreibung>
-               <herausgebernameLang>XSchule</herausgebernameLang>
-               <herausgebernameKurz>XSchule</herausgebernameKurz>
-            </codeliste>
-            <versionCodeliste>
-               <version>1.0</version>
-               <versionCodelistenHandbuch>1.2</versionCodelistenHandbuch>
-            </versionCodeliste>
-            <codelistenspalten>
-               <code>
-                  <datentyp>string</datentyp>
-                  <codeSpalte>true</codeSpalte>
-                  <verwendung>required</verwendung>
-                  <empfohleneCodeSpalte>true</empfohleneCodeSpalte>
-               </code>
-               <description-de-DE>
-                  <spaltennameLang>Art der Unterrichtsteilnahme</spaltennameLang>
-                  <datentyp>string</datentyp>
-                  <sprache>de-DE</sprache>
-                  <codeSpalte>false</codeSpalte>
-                  <verwendung>required</verwendung>
-                  <empfohleneCodeSpalte>false</empfohleneCodeSpalte>
-               </description-de-DE>
-            </codelistenspalten>
-         </xs:appinfo>
-      </xs:annotation>
-      <xs:restriction base="xs:token">
-         <xs:enumeration value="http://xschule.digital/def/xschule/1.0/code/artderunterrichtsteilnahme/freigestellt">
-            <xs:annotation>
-               <xs:appinfo>
-                  <description-de-DE>freigestellt</description-de-DE>
-               </xs:appinfo>
-            </xs:annotation>
-         </xs:enumeration>
-         <xs:enumeration value="http://xschule.digital/def/xschule/1.0/code/artderunterrichtsteilnahme/freiwillig">
-            <xs:annotation>
-               <xs:appinfo>
-                  <description-de-DE>freiwillig</description-de-DE>
-               </xs:appinfo>
-            </xs:annotation>
-         </xs:enumeration>
-         <xs:enumeration value="http://xschule.digital/def/xschule/1.0/code/artderunterrichtsteilnahme/verpflichtend">
-            <xs:annotation>
-               <xs:appinfo>
-                  <description-de-DE>verpflichtend</description-de-DE>
-               </xs:appinfo>
-            </xs:annotation>
-         </xs:enumeration>
-         <xs:enumeration value="http://xschule.digital/def/xschule/1.0/code/artderunterrichtsteilnahme/~wert_nicht_in_liste">
-            <xs:annotation>
-               <xs:appinfo>
-                  <description-de-DE>Wert nicht in Liste</description-de-DE>
-               </xs:appinfo>
-            </xs:annotation>
-         </xs:enumeration>
-      </xs:restriction>
-   </xs:simpleType>
-   <xs:simpleType name="ArtWeitererSprachkenntnisse-Codes">
-      <xs:annotation>
-         <xs:appinfo>
-            <codeliste>
-               <nameLang>Art weiterer Sprachkenntnisse</nameLang>
-               <nameKurz>Art weiterer Sprachkenntnisse</nameKurz>
-               <nameTechnisch>ArtWeitererSprachkenntnisse-Codes</nameTechnisch>
-               <kennung>urn:xschule-digital:xschule:codeliste:artweiterersprachkenntnisse</kennung>
-               <beschreibung>Diese Codeliste ermöglicht die Angabe von zusätzlichen, standardisierten Sprachkenntnissen. Sie basiert auf der "Vereinbarung über das Latinum und das Graecum" (Beschluss der Kultusministerkonferenz vom 22.09.2005), erweitert um landesspezifische Bedarfe der XSchule-Stakeholder. Beschluss der Kultusministerkonferenz (PDF): https://www.kmk.org/fileadmin/Dateien/pdf/PresseUndAktuelles/Beschluesse_​Veroeffentlichungen/allg_Schulwesen/Latinum_Graecum.pdf</beschreibung>
-               <herausgebernameLang>XSchule</herausgebernameLang>
-               <herausgebernameKurz>XSchule</herausgebernameKurz>
-            </codeliste>
-            <versionCodeliste>
-               <version>1.0</version>
-               <versionCodelistenHandbuch>1.2</versionCodelistenHandbuch>
-            </versionCodeliste>
-            <codelistenspalten>
-               <code>
-                  <datentyp>string</datentyp>
-                  <codeSpalte>true</codeSpalte>
-                  <verwendung>required</verwendung>
-                  <empfohleneCodeSpalte>true</empfohleneCodeSpalte>
-               </code>
-               <description-de-DE>
-                  <spaltennameLang>Art weiterer Sprachkenntnisse</spaltennameLang>
-                  <datentyp>string</datentyp>
-                  <sprache>de-DE</sprache>
-                  <codeSpalte>false</codeSpalte>
-                  <verwendung>required</verwendung>
-                  <empfohleneCodeSpalte>false</empfohleneCodeSpalte>
-               </description-de-DE>
-            </codelistenspalten>
-         </xs:appinfo>
-         <xs:documentation>Diese Liste gibt die Art der zusätzlichen Sprachprüfung im Abitur an.</xs:documentation>
-      </xs:annotation>
-      <xs:restriction base="xs:token">
-         <xs:enumeration value="http://xschule.digital/def/xschule/1.0/code/artweiterersprachkenntnisse/graecum">
-            <xs:annotation>
-               <xs:appinfo>
-                  <description-de-DE>Graecum</description-de-DE>
-               </xs:appinfo>
-            </xs:annotation>
-         </xs:enumeration>
-         <xs:enumeration value="http://xschule.digital/def/xschule/1.0/code/artweiterersprachkenntnisse/hebraicum_alt_und_neusprachlich">
-            <xs:annotation>
-               <xs:appinfo>
-                  <description-de-DE>Alt- und Neusprachliches Hebraicum</description-de-DE>
-               </xs:appinfo>
-            </xs:annotation>
-         </xs:enumeration>
-         <xs:enumeration value="http://xschule.digital/def/xschule/1.0/code/artweiterersprachkenntnisse/hebraicum_altsprachlich">
-            <xs:annotation>
-               <xs:appinfo>
-                  <description-de-DE>Altsprachliches Hebraicum</description-de-DE>
-               </xs:appinfo>
-            </xs:annotation>
-         </xs:enumeration>
-         <xs:enumeration value="http://xschule.digital/def/xschule/1.0/code/artweiterersprachkenntnisse/latinum">
-            <xs:annotation>
-               <xs:appinfo>
-                  <description-de-DE>Latinum</description-de-DE>
-               </xs:appinfo>
-            </xs:annotation>
-         </xs:enumeration>
-         <xs:enumeration value="http://xschule.digital/def/xschule/1.0/code/artweiterersprachkenntnisse/latinum_gross">
-            <xs:annotation>
-               <xs:appinfo>
-                  <description-de-DE>Großes Latinum</description-de-DE>
-               </xs:appinfo>
-            </xs:annotation>
-         </xs:enumeration>
-         <xs:enumeration value="http://xschule.digital/def/xschule/1.0/code/artweiterersprachkenntnisse/latinum_klein">
-            <xs:annotation>
-               <xs:appinfo>
-                  <description-de-DE>Kleines Latinum</description-de-DE>
-               </xs:appinfo>
-            </xs:annotation>
-         </xs:enumeration>
-      </xs:restriction>
-   </xs:simpleType>
-   <xs:simpleType name="Aufgabenfeld-Codes">
-      <xs:annotation>
-         <xs:appinfo>
-            <codeliste>
-               <nameLang>Aufgabenfeld</nameLang>
-               <nameKurz>Aufgabenfeld</nameKurz>
-               <nameTechnisch>Aufgabenfeld-Codes</nameTechnisch>
-               <kennung>urn:xschule-digital:kmk:codeliste:aufgabenfeld</kennung>
-               <beschreibung>Diese Codeliste basiert auf den einheitlichen Aufgabenfeldern der Allgemeinen Hochschulreife, die von der KMK festgelegt wurden, ergänzt um "Wert nicht in Liste". Beschluss der KMK von 1972 (PDF): https://www.kmk.org/fileadmin/veroeffentlichungen_beschluesse/1972/1972_07_07-VB-gymnasiale-Oberstufe-Abiturpruefung.pdf Beschluss der KMK von 1974 (PDF): https://www.kmk.org/fileadmin/veroeffentlichungen_beschluesse/?1974/1974_01_08-Zeugnis-Allg-Hochschulreife.pdf</beschreibung>
-               <herausgebernameLang>Kultusministerkonferenz</herausgebernameLang>
-               <herausgebernameKurz>KMK</herausgebernameKurz>
-            </codeliste>
-            <versionCodeliste>
-               <version>1.0</version>
-               <versionCodelistenHandbuch>1.2</versionCodelistenHandbuch>
-            </versionCodeliste>
-            <codelistenspalten>
-               <code>
-                  <datentyp>string</datentyp>
-                  <codeSpalte>true</codeSpalte>
-                  <verwendung>required</verwendung>
-                  <empfohleneCodeSpalte>true</empfohleneCodeSpalte>
-               </code>
-               <description-de-DE>
-                  <spaltennameLang>Aufgabenfeld</spaltennameLang>
-                  <datentyp>string</datentyp>
-                  <sprache>de-DE</sprache>
-                  <codeSpalte>false</codeSpalte>
-                  <verwendung>required</verwendung>
-                  <empfohleneCodeSpalte>false</empfohleneCodeSpalte>
-               </description-de-DE>
-            </codelistenspalten>
-         </xs:appinfo>
-      </xs:annotation>
-      <xs:restriction base="xs:token">
-         <xs:enumeration value="http://xschule.digital/def/kmk/1.0/code/aufgabenfeld/ges">
-            <xs:annotation>
-               <xs:appinfo>
-                  <description-de-DE>gesellschaftswissenschaftliches Aufgabenfeld</description-de-DE>
-               </xs:appinfo>
-            </xs:annotation>
-         </xs:enumeration>
-         <xs:enumeration value="http://xschule.digital/def/kmk/1.0/code/aufgabenfeld/mnt">
-            <xs:annotation>
-               <xs:appinfo>
-                  <description-de-DE>mathematisch-naturwissenschaftlich-technisches Aufgabenfeld</description-de-DE>
-               </xs:appinfo>
-            </xs:annotation>
-         </xs:enumeration>
-         <xs:enumeration value="http://xschule.digital/def/kmk/1.0/code/aufgabenfeld/ohne_zuordnung">
-            <xs:annotation>
-               <xs:appinfo>
-                  <description-de-DE>ohne Zuordnung</description-de-DE>
-               </xs:appinfo>
-            </xs:annotation>
-         </xs:enumeration>
-         <xs:enumeration value="http://xschule.digital/def/kmk/1.0/code/aufgabenfeld/slk">
-            <xs:annotation>
-               <xs:appinfo>
-                  <description-de-DE>sprachlich-literarisch-künstlerisches Aufgabenfeld</description-de-DE>
-               </xs:appinfo>
-            </xs:annotation>
-         </xs:enumeration>
-         <xs:enumeration value="http://xschule.digital/def/kmk/1.0/code/aufgabenfeld/~wert_nicht_in_liste">
-            <xs:annotation>
-               <xs:appinfo>
-                  <description-de-DE>Wert nicht in Liste</description-de-DE>
-               </xs:appinfo>
-            </xs:annotation>
-         </xs:enumeration>
-      </xs:restriction>
-   </xs:simpleType>
-   <xs:simpleType name="Halbjahr-Codes">
-      <xs:annotation>
-         <xs:appinfo>
-            <codeliste>
-               <nameLang>Halbjahr</nameLang>
-               <nameKurz>Halbjahr</nameKurz>
-               <nameTechnisch>Halbjahr-Codes</nameTechnisch>
-               <kennung>urn:xschule-digital:xschule:codeliste:halbjahr</kennung>
-               <beschreibung>Die Codeliste bildet typische Zeiträume im schulischen Kontext ab, insbesondere die möglichen Schulhalbjahre. Die Liste wurde vom XSchule-Projekt in Zusammenarbeit mit den Stakeholdern erstellt.</beschreibung>
-               <herausgebernameLang>XSchule</herausgebernameLang>
-               <herausgebernameKurz>XSchule</herausgebernameKurz>
-            </codeliste>
-            <versionCodeliste>
-               <version>1.0</version>
-               <versionCodelistenHandbuch>1.2</versionCodelistenHandbuch>
-            </versionCodeliste>
-            <codelistenspalten>
-               <code>
-                  <datentyp>string</datentyp>
-                  <codeSpalte>true</codeSpalte>
-                  <verwendung>required</verwendung>
-                  <empfohleneCodeSpalte>true</empfohleneCodeSpalte>
-               </code>
-               <description-de-DE>
-                  <spaltennameLang>Zeitraum</spaltennameLang>
-                  <datentyp>string</datentyp>
-                  <sprache>de-DE</sprache>
-                  <codeSpalte>false</codeSpalte>
-                  <verwendung>required</verwendung>
-                  <empfohleneCodeSpalte>false</empfohleneCodeSpalte>
-               </description-de-DE>
-            </codelistenspalten>
-         </xs:appinfo>
-      </xs:annotation>
-      <xs:restriction base="xs:token">
-         <xs:enumeration value="http://xschule.digital/def/xschule/1.0/code/halbjahr/1_halbjahr">
-            <xs:annotation>
-               <xs:appinfo>
-                  <description-de-DE>1. Halbjahr</description-de-DE>
-               </xs:appinfo>
-            </xs:annotation>
-         </xs:enumeration>
-         <xs:enumeration value="http://xschule.digital/def/xschule/1.0/code/halbjahr/2_halbjahr">
-            <xs:annotation>
-               <xs:appinfo>
-                  <description-de-DE>2. Halbjahr</description-de-DE>
-               </xs:appinfo>
-            </xs:annotation>
-         </xs:enumeration>
-         <xs:enumeration value="http://xschule.digital/def/xschule/1.0/code/halbjahr/ganzes_jahr">
-            <xs:annotation>
-               <xs:appinfo>
-                  <description-de-DE>Ganzes Jahr</description-de-DE>
-               </xs:appinfo>
-            </xs:annotation>
-         </xs:enumeration>
-      </xs:restriction>
-   </xs:simpleType>
-   <xs:simpleType name="Impfschutz-Codes">
-      <xs:annotation>
-         <xs:appinfo>
-            <codeliste>
-               <nameLang>Impfschutz</nameLang>
-               <nameKurz>Impfschutz</nameKurz>
-               <nameTechnisch>Impfschutz-Codes</nameTechnisch>
-               <kennung>urn:xschule-digital:xschule:codeliste:impfschutz</kennung>
-               <beschreibung>Diese Codeliste soll es ermöglichen, möglichst datensparsam den Stand des gesetzlich geforderten Nachweises einer Immunität zu übermitteln, ohne auf medizinische Details einzugehen. Sie wurde ergänzt um "Wert nicht bekannt", "Wert nicht in Liste" sowie "Wert aus rechtlichen Gründen nicht übermittelt". Die Liste wurde vom XSchule-Projekt in Zusammenarbeit mit den Stakeholdern erstellt.</beschreibung>
-               <herausgebernameLang>XSchule</herausgebernameLang>
-               <herausgebernameKurz>XSchule</herausgebernameKurz>
-            </codeliste>
-            <versionCodeliste>
-               <version>1.0</version>
-               <versionCodelistenHandbuch>1.2</versionCodelistenHandbuch>
-            </versionCodeliste>
-            <codelistenspalten>
-               <code>
-                  <datentyp>string</datentyp>
-                  <codeSpalte>true</codeSpalte>
-                  <verwendung>required</verwendung>
-                  <empfohleneCodeSpalte>true</empfohleneCodeSpalte>
-               </code>
-               <description-de-DE>
-                  <spaltennameLang>Impfschutz</spaltennameLang>
-                  <datentyp>string</datentyp>
-                  <sprache>de-DE</sprache>
-                  <codeSpalte>false</codeSpalte>
-                  <verwendung>required</verwendung>
-                  <empfohleneCodeSpalte>false</empfohleneCodeSpalte>
-               </description-de-DE>
-            </codelistenspalten>
-         </xs:appinfo>
-      </xs:annotation>
-      <xs:restriction base="xs:token">
-         <xs:enumeration value="http://xschule.digital/def/xschule/1.0/code/impfschutz/nicht_vorhanden">
-            <xs:annotation>
-               <xs:appinfo>
-                  <description-de-DE>nicht vorhanden</description-de-DE>
-               </xs:appinfo>
-            </xs:annotation>
-         </xs:enumeration>
-         <xs:enumeration value="http://xschule.digital/def/xschule/1.0/code/impfschutz/vorhanden">
-            <xs:annotation>
-               <xs:appinfo>
-                  <description-de-DE>vorhanden</description-de-DE>
-               </xs:appinfo>
-            </xs:annotation>
-         </xs:enumeration>
-         <xs:enumeration value="http://xschule.digital/def/xschule/1.0/code/impfschutz/~wert_nicht_bekannt">
-            <xs:annotation>
-               <xs:appinfo>
-                  <description-de-DE>Wert nicht bekannt</description-de-DE>
-               </xs:appinfo>
-            </xs:annotation>
-         </xs:enumeration>
-         <xs:enumeration value="http://xschule.digital/def/xschule/1.0/code/impfschutz/~wert_nicht_in_liste">
-            <xs:annotation>
-               <xs:appinfo>
-                  <description-de-DE>Wert nicht in Liste</description-de-DE>
-               </xs:appinfo>
-            </xs:annotation>
-         </xs:enumeration>
-         <xs:enumeration value="http://xschule.digital/def/xschule/1.0/code/impfschutz/~wert_nicht_uebermittelbar_rechtliche_gruende">
-            <xs:annotation>
-               <xs:appinfo>
-                  <description-de-DE>Wert liegt grundsätzlich vor, darf aber aus rechtlichen Gründen nicht übermittelt werden</description-de-DE>
-               </xs:appinfo>
-            </xs:annotation>
-         </xs:enumeration>
-      </xs:restriction>
-   </xs:simpleType>
-   <xs:simpleType name="Jahrgangsstufe-Codes">
-      <xs:annotation>
-         <xs:appinfo>
-            <codeliste>
-               <nameLang>Jahrgangsstufe</nameLang>
-               <nameKurz>Jahrgangsstufe</nameKurz>
-               <nameTechnisch>Jahrgangsstufe-Codes</nameTechnisch>
-               <kennung>urn:xschule-digital:xschule:codeliste:jahrgangsstufe</kennung>
-               <beschreibung>Die Codeliste basiert auf dem Kerndatensatz (KDS) der Länder für schulstatistische Individualdaten in der Version 4.0. Sie enthält die Synthese aller möglichen Ausprägungen der Merkmale "Klassenstufe" (laufende Nummer 2.3), "Klassen-/Jahrgangsstufe/Schuljahrgang des Schülers/der Schülerin" (laufende Nummer 4.9) und "Schulische Herkunft: Im Vorjahr besuchte Jahrgangs-/Klassenstufe (laufende Nummer 4.18)". Stakeholder-Feedback hat dazu geführt, dass die Codeliste den Begriff "Jahrgangsstufe" statt "Klassenstufe" verwendet. Zudem wurden die Werte "Jahrgangsstufe 11-13" und "Qualifikationsphase 3 und 4" ergänzt.</beschreibung>
-               <herausgebernameLang>XSchule</herausgebernameLang>
-               <herausgebernameKurz>XSchule</herausgebernameKurz>
-            </codeliste>
-            <versionCodeliste>
-               <version>1.0</version>
-               <versionCodelistenHandbuch>1.2</versionCodelistenHandbuch>
-            </versionCodeliste>
-            <codelistenspalten>
-               <code>
-                  <datentyp>string</datentyp>
-                  <codeSpalte>true</codeSpalte>
-                  <verwendung>required</verwendung>
-                  <empfohleneCodeSpalte>true</empfohleneCodeSpalte>
-               </code>
-               <description-de-DE>
-                  <spaltennameLang>Jahrgangsstufe</spaltennameLang>
-                  <datentyp>string</datentyp>
-                  <sprache>de-DE</sprache>
-                  <codeSpalte>false</codeSpalte>
-                  <verwendung>required</verwendung>
-                  <empfohleneCodeSpalte>false</empfohleneCodeSpalte>
-               </description-de-DE>
-            </codelistenspalten>
-         </xs:appinfo>
-      </xs:annotation>
-      <xs:restriction base="xs:token">
-         <xs:enumeration value="http://xschule.digital/def/xschule/1.0/code/jahrgangsstufe/1_jahr">
-            <xs:annotation>
-               <xs:appinfo>
-                  <description-de-DE>1. Jahr (z.B. für BBS bzw. 2. Bildungsweg)</description-de-DE>
-               </xs:appinfo>
-            </xs:annotation>
-         </xs:enumeration>
-         <xs:enumeration value="http://xschule.digital/def/xschule/1.0/code/jahrgangsstufe/2_jahr">
-            <xs:annotation>
-               <xs:appinfo>
-                  <description-de-DE>2. Jahr (z.B. für BBS bzw. 2. Bildungsweg)</description-de-DE>
-               </xs:appinfo>
-            </xs:annotation>
-         </xs:enumeration>
-         <xs:enumeration value="http://xschule.digital/def/xschule/1.0/code/jahrgangsstufe/3_jahr">
-            <xs:annotation>
-               <xs:appinfo>
-                  <description-de-DE>3. Jahr (z.B. für BBS bzw. 2. Bildungsweg)</description-de-DE>
-               </xs:appinfo>
-            </xs:annotation>
-         </xs:enumeration>
-         <xs:enumeration value="http://xschule.digital/def/xschule/1.0/code/jahrgangsstufe/4_jahr">
-            <xs:annotation>
-               <xs:appinfo>
-                  <description-de-DE>4. Jahr (z.B. für BBS bzw. 2. Bildungsweg)</description-de-DE>
-               </xs:appinfo>
-            </xs:annotation>
-         </xs:enumeration>
-         <xs:enumeration value="http://xschule.digital/def/xschule/1.0/code/jahrgangsstufe/aufbau_vorsemester">
-            <xs:annotation>
-               <xs:appinfo>
-                  <description-de-DE>Aufbau-/Vorsemester (z.B. für BBS bzw. 2. Bildungsweg)</description-de-DE>
-               </xs:appinfo>
-            </xs:annotation>
-         </xs:enumeration>
-         <xs:enumeration value="http://xschule.digital/def/xschule/1.0/code/jahrgangsstufe/berufsbildungsstufe">
-            <xs:annotation>
-               <xs:appinfo>
-                  <description-de-DE>Berufsbildungsstufe</description-de-DE>
-               </xs:appinfo>
-            </xs:annotation>
-         </xs:enumeration>
-         <xs:enumeration value="http://xschule.digital/def/xschule/1.0/code/jahrgangsstufe/einfuehrungsphase">
-            <xs:annotation>
-               <xs:appinfo>
-                  <description-de-DE>Einführungsphase</description-de-DE>
-               </xs:appinfo>
-            </xs:annotation>
-         </xs:enumeration>
-         <xs:enumeration value="http://xschule.digital/def/xschule/1.0/code/jahrgangsstufe/jahrgangsstufe_0">
-            <xs:annotation>
-               <xs:appinfo>
-                  <description-de-DE>Jahrgangsstufe 0</description-de-DE>
-               </xs:appinfo>
-            </xs:annotation>
-         </xs:enumeration>
-         <xs:enumeration value="http://xschule.digital/def/xschule/1.0/code/jahrgangsstufe/jahrgangsstufe_1">
-            <xs:annotation>
-               <xs:appinfo>
-                  <description-de-DE>Jahrgangsstufe 1</description-de-DE>
-               </xs:appinfo>
-            </xs:annotation>
-         </xs:enumeration>
-         <xs:enumeration value="http://xschule.digital/def/xschule/1.0/code/jahrgangsstufe/jahrgangsstufe_10">
-            <xs:annotation>
-               <xs:appinfo>
-                  <description-de-DE>Jahrgangsstufe 10</description-de-DE>
-               </xs:appinfo>
-            </xs:annotation>
-         </xs:enumeration>
-         <xs:enumeration value="http://xschule.digital/def/xschule/1.0/code/jahrgangsstufe/jahrgangsstufe_11">
-            <xs:annotation>
-               <xs:appinfo>
-                  <description-de-DE>Jahrgangsstufe 11</description-de-DE>
-               </xs:appinfo>
-            </xs:annotation>
-         </xs:enumeration>
-         <xs:enumeration value="http://xschule.digital/def/xschule/1.0/code/jahrgangsstufe/jahrgangsstufe_12">
-            <xs:annotation>
-               <xs:appinfo>
-                  <description-de-DE>Jahrgangsstufe 12</description-de-DE>
-               </xs:appinfo>
-            </xs:annotation>
-         </xs:enumeration>
-         <xs:enumeration value="http://xschule.digital/def/xschule/1.0/code/jahrgangsstufe/jahrgangsstufe_13">
-            <xs:annotation>
-               <xs:appinfo>
-                  <description-de-DE>Jahrgangsstufe 13</description-de-DE>
-               </xs:appinfo>
-            </xs:annotation>
-         </xs:enumeration>
-         <xs:enumeration value="http://xschule.digital/def/xschule/1.0/code/jahrgangsstufe/jahrgangsstufe_2">
-            <xs:annotation>
-               <xs:appinfo>
-                  <description-de-DE>Jahrgangsstufe 2</description-de-DE>
-               </xs:appinfo>
-            </xs:annotation>
-         </xs:enumeration>
-         <xs:enumeration value="http://xschule.digital/def/xschule/1.0/code/jahrgangsstufe/jahrgangsstufe_3">
-            <xs:annotation>
-               <xs:appinfo>
-                  <description-de-DE>Jahrgangsstufe 3</description-de-DE>
-               </xs:appinfo>
-            </xs:annotation>
-         </xs:enumeration>
-         <xs:enumeration value="http://xschule.digital/def/xschule/1.0/code/jahrgangsstufe/jahrgangsstufe_4">
-            <xs:annotation>
-               <xs:appinfo>
-                  <description-de-DE>Jahrgangsstufe 4</description-de-DE>
-               </xs:appinfo>
-            </xs:annotation>
-         </xs:enumeration>
-         <xs:enumeration value="http://xschule.digital/def/xschule/1.0/code/jahrgangsstufe/jahrgangsstufe_5">
-            <xs:annotation>
-               <xs:appinfo>
-                  <description-de-DE>Jahrgangsstufe 5</description-de-DE>
-               </xs:appinfo>
-            </xs:annotation>
-         </xs:enumeration>
-         <xs:enumeration value="http://xschule.digital/def/xschule/1.0/code/jahrgangsstufe/jahrgangsstufe_6">
-            <xs:annotation>
-               <xs:appinfo>
-                  <description-de-DE>Jahrgangsstufe 6</description-de-DE>
-               </xs:appinfo>
-            </xs:annotation>
-         </xs:enumeration>
-         <xs:enumeration value="http://xschule.digital/def/xschule/1.0/code/jahrgangsstufe/jahrgangsstufe_7">
-            <xs:annotation>
-               <xs:appinfo>
-                  <description-de-DE>Jahrgangsstufe 7</description-de-DE>
-               </xs:appinfo>
-            </xs:annotation>
-         </xs:enumeration>
-         <xs:enumeration value="http://xschule.digital/def/xschule/1.0/code/jahrgangsstufe/jahrgangsstufe_8">
-            <xs:annotation>
-               <xs:appinfo>
-                  <description-de-DE>Jahrgangsstufe 8</description-de-DE>
-               </xs:appinfo>
-            </xs:annotation>
-         </xs:enumeration>
-         <xs:enumeration value="http://xschule.digital/def/xschule/1.0/code/jahrgangsstufe/jahrgangsstufe_9">
-            <xs:annotation>
-               <xs:appinfo>
-                  <description-de-DE>Jahrgangsstufe 9</description-de-DE>
-               </xs:appinfo>
-            </xs:annotation>
-         </xs:enumeration>
-         <xs:enumeration value="http://xschule.digital/def/xschule/1.0/code/jahrgangsstufe/nicht_zugeordnet">
-            <xs:annotation>
-               <xs:appinfo>
-                  <description-de-DE>keiner Jahrgangsstufe zugeordnet</description-de-DE>
-               </xs:appinfo>
-            </xs:annotation>
-         </xs:enumeration>
-         <xs:enumeration value="http://xschule.digital/def/xschule/1.0/code/jahrgangsstufe/primarstufe">
-            <xs:annotation>
-               <xs:appinfo>
-                  <description-de-DE>Primarstufe Förderschulen</description-de-DE>
-               </xs:appinfo>
-            </xs:annotation>
-         </xs:enumeration>
-         <xs:enumeration value="http://xschule.digital/def/xschule/1.0/code/jahrgangsstufe/qualifikationsphase_1">
-            <xs:annotation>
-               <xs:appinfo>
-                  <description-de-DE>Qualifikationsphase 1</description-de-DE>
-               </xs:appinfo>
-            </xs:annotation>
-         </xs:enumeration>
-         <xs:enumeration value="http://xschule.digital/def/xschule/1.0/code/jahrgangsstufe/qualifikationsphase_2">
-            <xs:annotation>
-               <xs:appinfo>
-                  <description-de-DE>Qualifikationsphase 2</description-de-DE>
-               </xs:appinfo>
-            </xs:annotation>
-         </xs:enumeration>
-         <xs:enumeration value="http://xschule.digital/def/xschule/1.0/code/jahrgangsstufe/qualifikationsphase_3">
-            <xs:annotation>
-               <xs:appinfo>
-                  <description-de-DE>Qualifikationsphase 3</description-de-DE>
-               </xs:appinfo>
-            </xs:annotation>
-         </xs:enumeration>
-         <xs:enumeration value="http://xschule.digital/def/xschule/1.0/code/jahrgangsstufe/qualifikationsphase_4">
-            <xs:annotation>
-               <xs:appinfo>
-                  <description-de-DE>Qualifikationsphase 4</description-de-DE>
-               </xs:appinfo>
-            </xs:annotation>
-         </xs:enumeration>
-         <xs:enumeration value="http://xschule.digital/def/xschule/1.0/code/jahrgangsstufe/sammelklasse_umow">
-            <xs:annotation>
-               <xs:appinfo>
-                  <description-de-DE>Sammelklasse UMOW</description-de-DE>
-               </xs:appinfo>
-            </xs:annotation>
-         </xs:enumeration>
-         <xs:enumeration value="http://xschule.digital/def/xschule/1.0/code/jahrgangsstufe/schulkindergarten">
-            <xs:annotation>
-               <xs:appinfo>
-                  <description-de-DE>Schulkindergarten</description-de-DE>
-               </xs:appinfo>
-            </xs:annotation>
-         </xs:enumeration>
-         <xs:enumeration value="http://xschule.digital/def/xschule/1.0/code/jahrgangsstufe/sekundarstufe_i">
-            <xs:annotation>
-               <xs:appinfo>
-                  <description-de-DE>Sekundarstufe I</description-de-DE>
-               </xs:appinfo>
-            </xs:annotation>
-         </xs:enumeration>
-         <xs:enumeration value="http://xschule.digital/def/xschule/1.0/code/jahrgangsstufe/ubergreifend_klasse">
-            <xs:annotation>
-               <xs:appinfo>
-                  <description-de-DE>Jahrgangsübergreifende Klasse (z.B. für BBS bzw. 2. Bildungsweg)</description-de-DE>
-               </xs:appinfo>
-            </xs:annotation>
-         </xs:enumeration>
-         <xs:enumeration value="http://xschule.digital/def/xschule/1.0/code/jahrgangsstufe/uebergreifend_primar">
-            <xs:annotation>
-               <xs:appinfo>
-                  <description-de-DE>Jahrgangsübergreifende Primarstufe</description-de-DE>
-               </xs:appinfo>
-            </xs:annotation>
-         </xs:enumeration>
-         <xs:enumeration value="http://xschule.digital/def/xschule/1.0/code/jahrgangsstufe/uebergreifend_primar_sekundar_i">
-            <xs:annotation>
-               <xs:appinfo>
-                  <description-de-DE>Jahrgangsübergreifende Primar- und Sekundarstufe I</description-de-DE>
-               </xs:appinfo>
-            </xs:annotation>
-         </xs:enumeration>
-         <xs:enumeration value="http://xschule.digital/def/xschule/1.0/code/jahrgangsstufe/uebergreifend_sekundar_i">
-            <xs:annotation>
-               <xs:appinfo>
-                  <description-de-DE>Jahrgangsübergreifende Sekundarstufe I</description-de-DE>
-               </xs:appinfo>
-            </xs:annotation>
-         </xs:enumeration>
-         <xs:enumeration value="http://xschule.digital/def/xschule/1.0/code/jahrgangsstufe/uebergreifend_sekundar_i_ii">
-            <xs:annotation>
-               <xs:appinfo>
-                  <description-de-DE>Jahrgangsübergreifende Sekundarstufe I und II</description-de-DE>
-               </xs:appinfo>
-            </xs:annotation>
-         </xs:enumeration>
-         <xs:enumeration value="http://xschule.digital/def/xschule/1.0/code/jahrgangsstufe/uebergreifend_sekundar_ii">
-            <xs:annotation>
-               <xs:appinfo>
-                  <description-de-DE>Jahrgangsübergreifende Sekundarstufe II</description-de-DE>
-               </xs:appinfo>
-            </xs:annotation>
-         </xs:enumeration>
-         <xs:enumeration value="http://xschule.digital/def/xschule/1.0/code/jahrgangsstufe/vorklasse">
-            <xs:annotation>
-               <xs:appinfo>
-                  <description-de-DE>Vorklasse</description-de-DE>
-               </xs:appinfo>
-            </xs:annotation>
-         </xs:enumeration>
-      </xs:restriction>
-   </xs:simpleType>
-   <xs:simpleType name="Krankheit-Codes">
-      <xs:annotation>
-         <xs:appinfo>
-            <codeliste>
-               <nameLang>Krankheit</nameLang>
-               <nameKurz>Krankheit</nameKurz>
-               <nameTechnisch>Krankheit-Codes</nameTechnisch>
-               <kennung>urn:xschule-digital:xschule:codeliste:krankheit</kennung>
-               <beschreibung>Liste von Krankheiten, zu denen Informationen erhoben werden können. Diese Liste wurde vom XSchule-Projekt in Zusammenarbeit mit den Stakeholdern erstellt.</beschreibung>
-               <herausgebernameLang>XSchule</herausgebernameLang>
-               <herausgebernameKurz>XSchule</herausgebernameKurz>
-            </codeliste>
-            <versionCodeliste>
-               <version>1.0</version>
-               <versionCodelistenHandbuch>1.2</versionCodelistenHandbuch>
-            </versionCodeliste>
-            <codelistenspalten>
-               <code>
-                  <datentyp>string</datentyp>
-                  <codeSpalte>true</codeSpalte>
-                  <verwendung>required</verwendung>
-                  <empfohleneCodeSpalte>true</empfohleneCodeSpalte>
-               </code>
-               <description-de-DE>
-                  <spaltennameLang>Krankheit</spaltennameLang>
-                  <datentyp>string</datentyp>
-                  <sprache>de-DE</sprache>
-                  <codeSpalte>false</codeSpalte>
-                  <verwendung>required</verwendung>
-                  <empfohleneCodeSpalte>false</empfohleneCodeSpalte>
-               </description-de-DE>
-            </codelistenspalten>
-         </xs:appinfo>
-      </xs:annotation>
-      <xs:restriction base="xs:token">
-         <xs:enumeration value="http://xschule.digital/def/xschule/1.0/code/krankheit/masern">
-            <xs:annotation>
-               <xs:appinfo>
-                  <description-de-DE>Masern</description-de-DE>
-               </xs:appinfo>
-            </xs:annotation>
-         </xs:enumeration>
-      </xs:restriction>
-   </xs:simpleType>
-   <xs:simpleType name="Kursstatus-Codes">
-      <xs:annotation>
-         <xs:appinfo>
-            <codeliste>
-               <nameLang>Kursstatus</nameLang>
-               <nameKurz>Kursstatus</nameKurz>
-               <nameTechnisch>Kursstatus-Codes</nameTechnisch>
-               <kennung>urn:xschule-digital:xschule:codeliste:kursstatus</kennung>
-               <beschreibung>Diese Codeliste enthält mögliche Ausprägungen für den Status eines Kurses aus der Sicht der lernenden Person, ergänzt um "Wert nicht bekannt". Die Liste wurde vom XSchule-Projekt in Zusammenarbeit mit den Stakeholdern erstellt.</beschreibung>
-               <herausgebernameLang>XSchule</herausgebernameLang>
-               <herausgebernameKurz>XSchule</herausgebernameKurz>
-            </codeliste>
-            <versionCodeliste>
-               <version>1.0</version>
-               <versionCodelistenHandbuch>1.2</versionCodelistenHandbuch>
-            </versionCodeliste>
-            <codelistenspalten>
-               <code>
-                  <datentyp>string</datentyp>
-                  <codeSpalte>true</codeSpalte>
-                  <verwendung>required</verwendung>
-                  <empfohleneCodeSpalte>true</empfohleneCodeSpalte>
-               </code>
-               <description-de-DE>
-                  <spaltennameLang>Status</spaltennameLang>
-                  <datentyp>string</datentyp>
-                  <sprache>de-DE</sprache>
-                  <codeSpalte>false</codeSpalte>
-                  <verwendung>optional</verwendung>
-                  <empfohleneCodeSpalte>false</empfohleneCodeSpalte>
-               </description-de-DE>
-               <description-en-GB>
-                  <spaltennameLang>Status</spaltennameLang>
-                  <datentyp>string</datentyp>
-                  <sprache>en-GB</sprache>
-                  <codeSpalte>false</codeSpalte>
-                  <verwendung>optional</verwendung>
-                  <empfohleneCodeSpalte>false</empfohleneCodeSpalte>
-               </description-en-GB>
-            </codelistenspalten>
-         </xs:appinfo>
-      </xs:annotation>
-      <xs:restriction base="xs:token">
-         <xs:enumeration value="http://xschule.digital/def/xschule/1.0/code/kursstatus/befreit">
-            <xs:annotation>
-               <xs:appinfo>
-                  <description-de-DE>befreit</description-de-DE>
-                  <description-en-GB>exempted</description-en-GB>
-               </xs:appinfo>
-            </xs:annotation>
-         </xs:enumeration>
-         <xs:enumeration value="http://xschule.digital/def/xschule/1.0/code/kursstatus/bestanden">
-            <xs:annotation>
-               <xs:appinfo>
-                  <description-de-DE>bestanden</description-de-DE>
-                  <description-en-GB>passed</description-en-GB>
-               </xs:appinfo>
-            </xs:annotation>
-         </xs:enumeration>
-         <xs:enumeration value="http://xschule.digital/def/xschule/1.0/code/kursstatus/erfolgreich_teilgenommen">
-            <xs:annotation>
-               <xs:appinfo>
-                  <description-de-DE>erfolgreich teilgenommen</description-de-DE>
-                  <description-en-GB>participation successful</description-en-GB>
-               </xs:appinfo>
-            </xs:annotation>
-         </xs:enumeration>
-         <xs:enumeration value="http://xschule.digital/def/xschule/1.0/code/kursstatus/nicht_bestanden">
-            <xs:annotation>
-               <xs:appinfo>
-                  <description-de-DE>nicht bestanden</description-de-DE>
-                  <description-en-GB>failed</description-en-GB>
-               </xs:appinfo>
-            </xs:annotation>
-         </xs:enumeration>
-         <xs:enumeration value="http://xschule.digital/def/xschule/1.0/code/kursstatus/~wert_nicht_bekannt">
-            <xs:annotation>
-               <xs:appinfo>
-                  <description-de-DE>Wert nicht bekannt</description-de-DE>
-                  <description-en-GB>value not known</description-en-GB>
-               </xs:appinfo>
-            </xs:annotation>
-         </xs:enumeration>
-      </xs:restriction>
-   </xs:simpleType>
-   <xs:simpleType name="Laufbahnempfehlung-Codes">
-      <xs:annotation>
-         <xs:appinfo>
-            <codeliste>
-               <nameLang>Laufbahnempfehlung</nameLang>
-               <nameKurz>Laufbahnempfehlung</nameKurz>
-               <nameTechnisch>Laufbahnempfehlung-Codes</nameTechnisch>
-               <kennung>urn:xschule-digital:xschule:codeliste:laufbahnempfehlung</kennung>
-               <beschreibung>Mit dieser Codeliste werden die Laufbahnempfehlungen für die Sekundarstufe I angegeben, ergänzt um "Wert nicht bekannt" und "Wert nicht in Liste". Die Liste wurde vom XSchule-Projekt in Zusammenarbeit mit den Stakeholdern erstellt.</beschreibung>
-               <herausgebernameLang>XSchule</herausgebernameLang>
-               <herausgebernameKurz>XSchule</herausgebernameKurz>
-            </codeliste>
-            <versionCodeliste>
-               <version>1.0</version>
-               <versionCodelistenHandbuch>1.2</versionCodelistenHandbuch>
-            </versionCodeliste>
-            <codelistenspalten>
-               <code>
-                  <datentyp>string</datentyp>
-                  <codeSpalte>true</codeSpalte>
-                  <verwendung>required</verwendung>
-                  <empfohleneCodeSpalte>true</empfohleneCodeSpalte>
-               </code>
-               <description-de-DE>
-                  <spaltennameLang>Laufbahnempfehlung</spaltennameLang>
-                  <datentyp>string</datentyp>
-                  <sprache>de-DE</sprache>
-                  <codeSpalte>false</codeSpalte>
-                  <verwendung>required</verwendung>
-                  <empfohleneCodeSpalte>false</empfohleneCodeSpalte>
-               </description-de-DE>
-            </codelistenspalten>
-         </xs:appinfo>
-      </xs:annotation>
-      <xs:restriction base="xs:token">
-         <xs:enumeration value="http://xschule.digital/def/xschule/1.0/code/laufbahnempfehlung/beobachtungsstufe_gymnasium">
-            <xs:annotation>
-               <xs:appinfo>
-                  <description-de-DE>Beobachtungsstufe des Gymnasiums</description-de-DE>
-               </xs:appinfo>
-            </xs:annotation>
-         </xs:enumeration>
-         <xs:enumeration value="http://xschule.digital/def/xschule/1.0/code/laufbahnempfehlung/eingeschraenkte_wahl">
-            <xs:annotation>
-               <xs:appinfo>
-                  <description-de-DE>Hauptschule oder Realschule</description-de-DE>
-               </xs:appinfo>
-            </xs:annotation>
-         </xs:enumeration>
-         <xs:enumeration value="http://xschule.digital/def/xschule/1.0/code/laufbahnempfehlung/freie_wahl">
-            <xs:annotation>
-               <xs:appinfo>
-                  <description-de-DE>Hauptschule oder Realschule oder Gymnasium</description-de-DE>
-               </xs:appinfo>
-            </xs:annotation>
-         </xs:enumeration>
-         <xs:enumeration value="http://xschule.digital/def/xschule/1.0/code/laufbahnempfehlung/gesamtschule">
-            <xs:annotation>
-               <xs:appinfo>
-                  <description-de-DE>Gesamtschule</description-de-DE>
-               </xs:appinfo>
-            </xs:annotation>
-         </xs:enumeration>
-         <xs:enumeration value="http://xschule.digital/def/xschule/1.0/code/laufbahnempfehlung/gymnasium">
-            <xs:annotation>
-               <xs:appinfo>
-                  <description-de-DE>Gymnasium</description-de-DE>
-               </xs:appinfo>
-            </xs:annotation>
-         </xs:enumeration>
-         <xs:enumeration value="http://xschule.digital/def/xschule/1.0/code/laufbahnempfehlung/hauptschule">
-            <xs:annotation>
-               <xs:appinfo>
-                  <description-de-DE>Hauptschule</description-de-DE>
-               </xs:appinfo>
-            </xs:annotation>
-         </xs:enumeration>
-         <xs:enumeration value="http://xschule.digital/def/xschule/1.0/code/laufbahnempfehlung/mittelschule">
-            <xs:annotation>
-               <xs:appinfo>
-                  <description-de-DE>Mittelschule</description-de-DE>
-               </xs:appinfo>
-            </xs:annotation>
-         </xs:enumeration>
-         <xs:enumeration value="http://xschule.digital/def/xschule/1.0/code/laufbahnempfehlung/oberschule">
-            <xs:annotation>
-               <xs:appinfo>
-                  <description-de-DE>Oberschule</description-de-DE>
-               </xs:appinfo>
-            </xs:annotation>
-         </xs:enumeration>
-         <xs:enumeration value="http://xschule.digital/def/xschule/1.0/code/laufbahnempfehlung/orientierungsstufe">
-            <xs:annotation>
-               <xs:appinfo>
-                  <description-de-DE>Orientierungsstufe</description-de-DE>
-               </xs:appinfo>
-            </xs:annotation>
-         </xs:enumeration>
-         <xs:enumeration value="http://xschule.digital/def/xschule/1.0/code/laufbahnempfehlung/realschule">
-            <xs:annotation>
-               <xs:appinfo>
-                  <description-de-DE>Realschule</description-de-DE>
-               </xs:appinfo>
-            </xs:annotation>
-         </xs:enumeration>
-         <xs:enumeration value="http://xschule.digital/def/xschule/1.0/code/laufbahnempfehlung/regionale_schule">
-            <xs:annotation>
-               <xs:appinfo>
-                  <description-de-DE>Regionale Schule</description-de-DE>
-               </xs:appinfo>
-            </xs:annotation>
-         </xs:enumeration>
-         <xs:enumeration value="http://xschule.digital/def/xschule/1.0/code/laufbahnempfehlung/wirtschaftsschule">
-            <xs:annotation>
-               <xs:appinfo>
-                  <description-de-DE>Wirtschaftsschule</description-de-DE>
-               </xs:appinfo>
-            </xs:annotation>
-         </xs:enumeration>
-         <xs:enumeration value="http://xschule.digital/def/xschule/1.0/code/laufbahnempfehlung/~wert_nicht_bekannt">
-            <xs:annotation>
-               <xs:appinfo>
-                  <description-de-DE>Wert nicht bekannt</description-de-DE>
-               </xs:appinfo>
-            </xs:annotation>
-         </xs:enumeration>
-         <xs:enumeration value="http://xschule.digital/def/xschule/1.0/code/laufbahnempfehlung/~wert_nicht_in_liste">
-            <xs:annotation>
-               <xs:appinfo>
-                  <description-de-DE>Wert nicht in Liste</description-de-DE>
-               </xs:appinfo>
-            </xs:annotation>
-         </xs:enumeration>
-      </xs:restriction>
-   </xs:simpleType>
-   <xs:simpleType name="Nachpruefung-Codes">
-      <xs:annotation>
-         <xs:appinfo>
-            <codeliste>
-               <nameLang>Nachprüfung</nameLang>
-               <nameKurz>Nachprüfung</nameKurz>
-               <nameTechnisch>Nachpruefung-Codes</nameTechnisch>
-               <kennung>urn:xschule-digital:xschule:codeliste:nachpruefung</kennung>
-               <beschreibung>Die Codeliste gibt an, ob es sich um eine Nachprüfung freiwilliger oder verpflichtender Art handelt, ergänzt um "Wert nicht bekannt" und "Wert nicht in Liste". Die Liste wurde vom XSchule-Projekt in Zusammenarbeit mit den Stakeholdern erstellt.</beschreibung>
-               <herausgebernameLang>XSchule</herausgebernameLang>
-               <herausgebernameKurz>XSchule</herausgebernameKurz>
-            </codeliste>
-            <versionCodeliste>
-               <version>1.0</version>
-               <versionCodelistenHandbuch>1.2</versionCodelistenHandbuch>
-            </versionCodeliste>
-            <codelistenspalten>
-               <code>
-                  <datentyp>string</datentyp>
-                  <codeSpalte>true</codeSpalte>
-                  <verwendung>required</verwendung>
-                  <empfohleneCodeSpalte>true</empfohleneCodeSpalte>
-               </code>
-               <description-de-DE>
-                  <spaltennameLang>Art der Nachprüfung</spaltennameLang>
-                  <datentyp>string</datentyp>
-                  <sprache>de-DE</sprache>
-                  <codeSpalte>false</codeSpalte>
-                  <verwendung>required</verwendung>
-                  <empfohleneCodeSpalte>false</empfohleneCodeSpalte>
-               </description-de-DE>
-            </codelistenspalten>
-         </xs:appinfo>
-      </xs:annotation>
-      <xs:restriction base="xs:token">
-         <xs:enumeration value="http://xschule.digital/def/xschule/1.0/code/nachpruefung/freiwillige_nachpruefung">
-            <xs:annotation>
-               <xs:appinfo>
-                  <description-de-DE>freiwillige Nachprüfung</description-de-DE>
-               </xs:appinfo>
-            </xs:annotation>
-         </xs:enumeration>
-         <xs:enumeration value="http://xschule.digital/def/xschule/1.0/code/nachpruefung/verpflichtende_nachpruefung">
-            <xs:annotation>
-               <xs:appinfo>
-                  <description-de-DE>verpflichtende Nachprüfung</description-de-DE>
-               </xs:appinfo>
-            </xs:annotation>
-         </xs:enumeration>
-         <xs:enumeration value="http://xschule.digital/def/xschule/1.0/code/nachpruefung/~wert_nicht_bekannt">
-            <xs:annotation>
-               <xs:appinfo>
-                  <description-de-DE>Wert nicht bekannt</description-de-DE>
-               </xs:appinfo>
-            </xs:annotation>
-         </xs:enumeration>
-         <xs:enumeration value="http://xschule.digital/def/xschule/1.0/code/nachpruefung/~wert_nicht_in_liste">
-            <xs:annotation>
-               <xs:appinfo>
-                  <description-de-DE>Wert nicht in Liste</description-de-DE>
-               </xs:appinfo>
-            </xs:annotation>
-         </xs:enumeration>
-      </xs:restriction>
-   </xs:simpleType>
-   <xs:simpleType name="Nachweisperiode-Codes">
-      <xs:annotation>
-         <xs:appinfo>
-            <codeliste>
-               <nameLang>Nachweisperiode</nameLang>
-               <nameKurz>Nachweisperiode</nameKurz>
-               <nameTechnisch>Nachweisperiode-Codes</nameTechnisch>
-               <kennung>urn:xschule-digital:xschule:codeliste:nachweisperiode</kennung>
-               <beschreibung>Die Nachweisperiode gibt an, um welchen Zeitraum es sich handelt, ergänzt um "Wert nicht in Liste". Die Liste wurde vom XSchule-Projekt in Zusammenarbeit mit den Stakeholdern erstellt.</beschreibung>
-               <herausgebernameLang>XSchule</herausgebernameLang>
-               <herausgebernameKurz>XSchule</herausgebernameKurz>
-            </codeliste>
-            <versionCodeliste>
-               <version>1.0</version>
-               <versionCodelistenHandbuch>1.2</versionCodelistenHandbuch>
-            </versionCodeliste>
-            <codelistenspalten>
-               <code>
-                  <datentyp>string</datentyp>
-                  <codeSpalte>true</codeSpalte>
-                  <verwendung>required</verwendung>
-                  <empfohleneCodeSpalte>true</empfohleneCodeSpalte>
-               </code>
-               <description-de-DE>
-                  <spaltennameLang>Art der Nachweisperiode</spaltennameLang>
-                  <datentyp>string</datentyp>
-                  <sprache>de-DE</sprache>
-                  <codeSpalte>false</codeSpalte>
-                  <verwendung>required</verwendung>
-                  <empfohleneCodeSpalte>false</empfohleneCodeSpalte>
-               </description-de-DE>
-            </codelistenspalten>
-         </xs:appinfo>
-      </xs:annotation>
-      <xs:restriction base="xs:token">
-         <xs:enumeration value="http://xschule.digital/def/xschule/1.0/code/nachweisperiode/halbjahr">
-            <xs:annotation>
-               <xs:appinfo>
-                  <description-de-DE>Halbjahr</description-de-DE>
-               </xs:appinfo>
-            </xs:annotation>
-         </xs:enumeration>
-         <xs:enumeration value="http://xschule.digital/def/xschule/1.0/code/nachweisperiode/jahr">
-            <xs:annotation>
-               <xs:appinfo>
-                  <description-de-DE>Jahr</description-de-DE>
-               </xs:appinfo>
-            </xs:annotation>
-         </xs:enumeration>
-         <xs:enumeration value="http://xschule.digital/def/xschule/1.0/code/nachweisperiode/semester">
-            <xs:annotation>
-               <xs:appinfo>
-                  <description-de-DE>Semester</description-de-DE>
-               </xs:appinfo>
-            </xs:annotation>
-         </xs:enumeration>
-         <xs:enumeration value="http://xschule.digital/def/xschule/1.0/code/nachweisperiode/trimester">
-            <xs:annotation>
-               <xs:appinfo>
-                  <description-de-DE>Trimester</description-de-DE>
-               </xs:appinfo>
-            </xs:annotation>
-         </xs:enumeration>
-         <xs:enumeration value="http://xschule.digital/def/xschule/1.0/code/nachweisperiode/~wert_nicht_in_liste">
-            <xs:annotation>
-               <xs:appinfo>
-                  <description-de-DE>Wert nicht in Liste</description-de-DE>
-               </xs:appinfo>
-            </xs:annotation>
-         </xs:enumeration>
-      </xs:restriction>
-   </xs:simpleType>
-   <xs:simpleType name="TeilnahmeGemeinsamerUnterricht-Codes">
-      <xs:annotation>
-         <xs:appinfo>
-            <codeliste>
-               <nameLang>Teilnahme gemeinsamer Unterricht</nameLang>
-               <nameKurz>Teilnahme gemeinsamer Unterricht</nameKurz>
-               <nameTechnisch>TeilnahmeGemeinsamerUnterricht-Codes</nameTechnisch>
-               <kennung>urn:xschule-digital:xschule:codeliste:teilnahmegemeinsamerunterricht</kennung>
-               <beschreibung>Diese Codeliste gibt an, um welche Art der Teilnahme am gemeinsamen Unterricht es sich handelt, ergänzt um "Wert nicht bekannt", "Wert nicht in Liste" sowie "Wert aus rechtlichen Gründen nicht übermittelt". Weitere Informationen zu Formen des gemeinsamen Unterrichts: https://www.einfach-teilhaben.de/DE/AS/Themen/Schule/FoerderungSchule/GemeinsamerUnterricht/gemeinsamerunterricht_node.html#doc11179432bodyText1</beschreibung>
-               <herausgebernameLang>XSchule</herausgebernameLang>
-               <herausgebernameKurz>XSchule</herausgebernameKurz>
-            </codeliste>
-            <versionCodeliste>
-               <version>1.0</version>
-               <versionCodelistenHandbuch>1.2</versionCodelistenHandbuch>
-            </versionCodeliste>
-            <codelistenspalten>
-               <code>
-                  <datentyp>string</datentyp>
-                  <codeSpalte>true</codeSpalte>
-                  <verwendung>required</verwendung>
-                  <empfohleneCodeSpalte>true</empfohleneCodeSpalte>
-               </code>
-               <description-de-DE>
-                  <spaltennameLang>Beschreibung</spaltennameLang>
-                  <datentyp>string</datentyp>
-                  <sprache>de-DE</sprache>
-                  <codeSpalte>false</codeSpalte>
-                  <verwendung>required</verwendung>
-                  <empfohleneCodeSpalte>false</empfohleneCodeSpalte>
-               </description-de-DE>
-            </codelistenspalten>
-         </xs:appinfo>
-      </xs:annotation>
-      <xs:restriction base="xs:token">
-         <xs:enumeration value="http://xschule.digital/def/xschule/1.0/code/teilnahmegemeinsamerunterricht/zieldifferent">
-            <xs:annotation>
-               <xs:appinfo>
-                  <description-de-DE>Zieldifferent</description-de-DE>
-               </xs:appinfo>
-            </xs:annotation>
-         </xs:enumeration>
-         <xs:enumeration value="http://xschule.digital/def/xschule/1.0/code/teilnahmegemeinsamerunterricht/zielgleich">
-            <xs:annotation>
-               <xs:appinfo>
-                  <description-de-DE>Zielgleich</description-de-DE>
-               </xs:appinfo>
-            </xs:annotation>
-         </xs:enumeration>
-         <xs:enumeration value="http://xschule.digital/def/xschule/1.0/code/teilnahmegemeinsamerunterricht/~wert_nicht_bekannt">
-            <xs:annotation>
-               <xs:appinfo>
-                  <description-de-DE>Wert nicht bekannt</description-de-DE>
-               </xs:appinfo>
-            </xs:annotation>
-         </xs:enumeration>
-         <xs:enumeration value="http://xschule.digital/def/xschule/1.0/code/teilnahmegemeinsamerunterricht/~wert_nicht_in_liste">
-            <xs:annotation>
-               <xs:appinfo>
-                  <description-de-DE>Wert nicht in Liste</description-de-DE>
-               </xs:appinfo>
-            </xs:annotation>
-         </xs:enumeration>
-         <xs:enumeration value="http://xschule.digital/def/xschule/1.0/code/teilnahmegemeinsamerunterricht/~wert_nicht_uebermittelbar_rechtliche_gruende">
-            <xs:annotation>
-               <xs:appinfo>
-                  <description-de-DE>Wert liegt grundsätzlich vor, darf aber aus rechtlichen Gründen nicht übermittelt werden</description-de-DE>
-               </xs:appinfo>
-            </xs:annotation>
-         </xs:enumeration>
-      </xs:restriction>
-   </xs:simpleType>
-   <xs:simpleType name="Verpflichtungsgrad-Codes">
-      <xs:annotation>
-         <xs:appinfo>
-            <codeliste>
-               <nameLang>Verpflichtungsgrad</nameLang>
-               <nameKurz>Verpflichtungsgrad</nameKurz>
-               <nameTechnisch>Verpflichtungsgrad-Codes</nameTechnisch>
-               <kennung>urn:xschule-digital:xschule:codeliste:verpflichtungsgrad</kennung>
-               <beschreibung>Die Codeliste basiert auf dem Kerndatensatz (KDS) der Länder für schulstatistische Individualdaten in der Version 4.0. Sie enthält die möglichen Verpflichtungsgrade besuchter Unterrichte, erweitert um "Wert nicht in Liste" und landesspezifische Bedarfe der XSchule-Stakeholder. Die Teilnahme an einer Arbeitsgemeinschaft muss als strukturierte Bemerkung (Seite ) modelliert werden.</beschreibung>
-               <herausgebernameLang>XSchule</herausgebernameLang>
-               <herausgebernameKurz>XSchule</herausgebernameKurz>
-            </codeliste>
-            <versionCodeliste>
-               <version>1.0</version>
-               <versionCodelistenHandbuch>1.2</versionCodelistenHandbuch>
-            </versionCodeliste>
-            <codelistenspalten>
-               <code>
-                  <datentyp>string</datentyp>
-                  <codeSpalte>true</codeSpalte>
-                  <verwendung>required</verwendung>
-                  <empfohleneCodeSpalte>true</empfohleneCodeSpalte>
-               </code>
-               <description-de-DE>
-                  <spaltennameLang>Verpflichtungsgrad</spaltennameLang>
-                  <datentyp>string</datentyp>
-                  <sprache>de-DE</sprache>
-                  <codeSpalte>false</codeSpalte>
-                  <verwendung>required</verwendung>
-                  <empfohleneCodeSpalte>false</empfohleneCodeSpalte>
-               </description-de-DE>
-            </codelistenspalten>
-         </xs:appinfo>
-      </xs:annotation>
-      <xs:restriction base="xs:token">
-         <xs:enumeration value="http://xschule.digital/def/xschule/1.0/code/verpflichtungsgrad/ausserunterrichtliches_angebot">
-            <xs:annotation>
-               <xs:appinfo>
-                  <description-de-DE>außerunterrichtliches Angebot</description-de-DE>
-               </xs:appinfo>
-            </xs:annotation>
-         </xs:enumeration>
-         <xs:enumeration value="http://xschule.digital/def/xschule/1.0/code/verpflichtungsgrad/foerderunterricht">
-            <xs:annotation>
-               <xs:appinfo>
-                  <description-de-DE>Förderunterricht</description-de-DE>
-               </xs:appinfo>
-            </xs:annotation>
-         </xs:enumeration>
-         <xs:enumeration value="http://xschule.digital/def/xschule/1.0/code/verpflichtungsgrad/freiwilliger_unterricht">
-            <xs:annotation>
-               <xs:appinfo>
-                  <description-de-DE>freiwilliger Unterricht</description-de-DE>
-               </xs:appinfo>
-            </xs:annotation>
-         </xs:enumeration>
-         <xs:enumeration value="http://xschule.digital/def/xschule/1.0/code/verpflichtungsgrad/freiwilliges_zusatzangebot">
-            <xs:annotation>
-               <xs:appinfo>
-                  <description-de-DE>freiwilliges Zusatzangebot</description-de-DE>
-               </xs:appinfo>
-            </xs:annotation>
-         </xs:enumeration>
-         <xs:enumeration value="http://xschule.digital/def/xschule/1.0/code/verpflichtungsgrad/kompensationsunterricht">
-            <xs:annotation>
-               <xs:appinfo>
-                  <description-de-DE>Kompensationsunterricht</description-de-DE>
-               </xs:appinfo>
-            </xs:annotation>
-         </xs:enumeration>
-         <xs:enumeration value="http://xschule.digital/def/xschule/1.0/code/verpflichtungsgrad/pflichtunterricht">
-            <xs:annotation>
-               <xs:appinfo>
-                  <description-de-DE>Pflichtunterricht</description-de-DE>
-               </xs:appinfo>
-            </xs:annotation>
-         </xs:enumeration>
-         <xs:enumeration value="http://xschule.digital/def/xschule/1.0/code/verpflichtungsgrad/wahlpflichtunterricht">
-            <xs:annotation>
-               <xs:appinfo>
-                  <description-de-DE>Wahlpflichtunterricht</description-de-DE>
-               </xs:appinfo>
-            </xs:annotation>
-         </xs:enumeration>
-         <xs:enumeration value="http://xschule.digital/def/xschule/1.0/code/verpflichtungsgrad/wahlunterricht">
-            <xs:annotation>
-               <xs:appinfo>
-                  <description-de-DE>Wahlunterricht</description-de-DE>
-               </xs:appinfo>
-            </xs:annotation>
-         </xs:enumeration>
-         <xs:enumeration value="http://xschule.digital/def/xschule/1.0/code/verpflichtungsgrad/zusatzunterricht">
-            <xs:annotation>
-               <xs:appinfo>
-                  <description-de-DE>Zusatzunterricht</description-de-DE>
-               </xs:appinfo>
-            </xs:annotation>
-         </xs:enumeration>
-         <xs:enumeration value="http://xschule.digital/def/xschule/1.0/code/verpflichtungsgrad/~wert_nicht_in_liste">
-            <xs:annotation>
-               <xs:appinfo>
-                  <description-de-DE>Wert nicht in Liste</description-de-DE>
-               </xs:appinfo>
-            </xs:annotation>
-         </xs:enumeration>
-      </xs:restriction>
-   </xs:simpleType>
-   <xs:simpleType name="Versetzungstyp-Codes">
-      <xs:annotation>
-         <xs:appinfo>
-            <codeliste>
-               <nameLang>Versetzungs- oder Ausnahmetatbestandstyp</nameLang>
-               <nameKurz>Versetzungstyp</nameKurz>
-               <nameTechnisch>Versetzungstyp-Codes</nameTechnisch>
-               <kennung>urn:xschule-digital:xschule:codeliste:versetzungstyp</kennung>
-               <beschreibung>Mit dieser Codeliste können Detailangaben zur Versetzung von einem Schuljahrgang in einen anderen gemacht werden, ergänzt um "Wert nicht bekannt", "Wert nicht in Liste" sowie "Wert aus rechtlichen Gründen nicht übermittelt". Die Liste wurde vom XSchule-Projekt in Zusammenarbeit mit den Stakeholdern erstellt.</beschreibung>
-               <herausgebernameLang>XSchule</herausgebernameLang>
-               <herausgebernameKurz>XSchule</herausgebernameKurz>
-            </codeliste>
-            <versionCodeliste>
-               <version>2025-11-13</version>
-               <versionCodelistenHandbuch>1.2</versionCodelistenHandbuch>
-            </versionCodeliste>
-            <codelistenspalten>
-               <code>
-                  <datentyp>string</datentyp>
-                  <codeSpalte>true</codeSpalte>
-                  <verwendung>required</verwendung>
-                  <empfohleneCodeSpalte>true</empfohleneCodeSpalte>
-               </code>
-               <description-de-DE>
-                  <spaltennameLang>Versetzungstyp</spaltennameLang>
-                  <datentyp>string</datentyp>
-                  <sprache>de-DE</sprache>
-                  <codeSpalte>false</codeSpalte>
-                  <verwendung>required</verwendung>
-                  <empfohleneCodeSpalte>false</empfohleneCodeSpalte>
-               </description-de-DE>
-            </codelistenspalten>
-         </xs:appinfo>
-      </xs:annotation>
-      <xs:restriction base="xs:token">
-         <xs:enumeration value="http://xschule.digital/def/xschule/2025-11-13/code/versetzungstyp/aufruecken">
-            <xs:annotation>
-               <xs:appinfo>
-                  <description-de-DE>Aufrücken</description-de-DE>
-               </xs:appinfo>
-            </xs:annotation>
-         </xs:enumeration>
-         <xs:enumeration value="http://xschule.digital/def/xschule/2025-11-13/code/versetzungstyp/freiwillige_wiederholung_rueckversetzung">
-            <xs:annotation>
-               <xs:appinfo>
-                  <description-de-DE>freiwillige Wiederholung (Rückversetzung)</description-de-DE>
-               </xs:appinfo>
-            </xs:annotation>
-         </xs:enumeration>
-         <xs:enumeration value="http://xschule.digital/def/xschule/2025-11-13/code/versetzungstyp/keine_versetzung">
-            <xs:annotation>
-               <xs:appinfo>
-                  <description-de-DE>keine Versetzung</description-de-DE>
-               </xs:appinfo>
-            </xs:annotation>
-         </xs:enumeration>
-         <xs:enumeration value="http://xschule.digital/def/xschule/2025-11-13/code/versetzungstyp/keine_versetzung_und_keine_nachpruefung_mehr">
-            <xs:annotation>
-               <xs:appinfo>
-                  <description-de-DE>Keine Versetzung und keine Nachprüfung mehr</description-de-DE>
-               </xs:appinfo>
-            </xs:annotation>
-         </xs:enumeration>
-         <xs:enumeration value="http://xschule.digital/def/xschule/2025-11-13/code/versetzungstyp/naechsthoeherer_schuljargang_ohne_versetzung">
-            <xs:annotation>
-               <xs:appinfo>
-                  <description-de-DE>Besuch des nächsthöheren Schuljahrgangs ohne Versetzung</description-de-DE>
-               </xs:appinfo>
-            </xs:annotation>
-         </xs:enumeration>
-         <xs:enumeration value="http://xschule.digital/def/xschule/2025-11-13/code/versetzungstyp/naechsthoeherer_schuljargang_ohne_versetzung_mit_notenschutz">
-            <xs:annotation>
-               <xs:appinfo>
-                  <description-de-DE>Besuch des nächsthöheren Schuljahrgangs ohne Versetzung mit Notenschutz</description-de-DE>
-               </xs:appinfo>
-            </xs:annotation>
-         </xs:enumeration>
-         <xs:enumeration value="http://xschule.digital/def/xschule/2025-11-13/code/versetzungstyp/naechsthoeherer_schuljargang_ohne_versetzung_ohne_notenschutz">
-            <xs:annotation>
-               <xs:appinfo>
-                  <description-de-DE>Besuch des nächsthöheren Schuljahrgangs ohne Versetzung ohne Notenschutz</description-de-DE>
-               </xs:appinfo>
-            </xs:annotation>
-         </xs:enumeration>
-         <xs:enumeration value="http://xschule.digital/def/xschule/2025-11-13/code/versetzungstyp/schulformwechsel_ohne_versetzung">
-            <xs:annotation>
-               <xs:appinfo>
-                  <description-de-DE>Schulformwechsel ohne Versetzung</description-de-DE>
-               </xs:appinfo>
-            </xs:annotation>
-         </xs:enumeration>
-         <xs:enumeration value="http://xschule.digital/def/xschule/2025-11-13/code/versetzungstyp/versetzung">
-            <xs:annotation>
-               <xs:appinfo>
-                  <description-de-DE>Versetzung</description-de-DE>
-               </xs:appinfo>
-            </xs:annotation>
-         </xs:enumeration>
-         <xs:enumeration value="http://xschule.digital/def/xschule/2025-11-13/code/versetzungstyp/versetzung_auf_probe">
-            <xs:annotation>
-               <xs:appinfo>
-                  <description-de-DE>Versetzung auf Probe</description-de-DE>
-               </xs:appinfo>
-            </xs:annotation>
-         </xs:enumeration>
-         <xs:enumeration value="http://xschule.digital/def/xschule/2025-11-13/code/versetzungstyp/versetzung_durch_konferenzbeschluss">
-            <xs:annotation>
-               <xs:appinfo>
-                  <description-de-DE>Versetzung durch Konferenzbeschluss</description-de-DE>
-               </xs:appinfo>
-            </xs:annotation>
-         </xs:enumeration>
-         <xs:enumeration value="http://xschule.digital/def/xschule/2025-11-13/code/versetzungstyp/versetzung_mit_nachpruefung">
-            <xs:annotation>
-               <xs:appinfo>
-                  <description-de-DE>Versetzung mit Nachprüfung</description-de-DE>
-               </xs:appinfo>
-            </xs:annotation>
-         </xs:enumeration>
-         <xs:enumeration value="http://xschule.digital/def/xschule/2025-11-13/code/versetzungstyp/versetzung_mit_notenschutz">
-            <xs:annotation>
-               <xs:appinfo>
-                  <description-de-DE>Versetzung mit Notenschutz</description-de-DE>
-               </xs:appinfo>
-            </xs:annotation>
-         </xs:enumeration>
-         <xs:enumeration value="http://xschule.digital/def/xschule/2025-11-13/code/versetzungstyp/versetzung_mit_schulformwechsel">
-            <xs:annotation>
-               <xs:appinfo>
-                  <description-de-DE>Versetzung mit Schulformwechsel</description-de-DE>
-               </xs:appinfo>
-            </xs:annotation>
-         </xs:enumeration>
-         <xs:enumeration value="http://xschule.digital/def/xschule/2025-11-13/code/versetzungstyp/versetzung_mit_ueberspringen_einer_klasse">
-            <xs:annotation>
-               <xs:appinfo>
-                  <description-de-DE>Versetzung mit Überspringen einer Klasse</description-de-DE>
-               </xs:appinfo>
-            </xs:annotation>
-         </xs:enumeration>
-         <xs:enumeration value="http://xschule.digital/def/xschule/2025-11-13/code/versetzungstyp/~wert_nicht_bekannt">
-            <xs:annotation>
-               <xs:appinfo>
-                  <description-de-DE>Wert nicht bekannt</description-de-DE>
-               </xs:appinfo>
-            </xs:annotation>
-         </xs:enumeration>
-         <xs:enumeration value="http://xschule.digital/def/xschule/2025-11-13/code/versetzungstyp/~wert_nicht_in_liste">
-            <xs:annotation>
-               <xs:appinfo>
-                  <description-de-DE>Wert nicht in Liste</description-de-DE>
-               </xs:appinfo>
-            </xs:annotation>
-         </xs:enumeration>
-         <xs:enumeration value="http://xschule.digital/def/xschule/2025-11-13/code/versetzungstyp/~wert_nicht_uebermittelbar_rechtliche_gruende">
-            <xs:annotation>
-               <xs:appinfo>
-                  <description-de-DE>Wert liegt grundsätzlich vor, darf aber aus rechtlichen Gründen nicht übermittelt werden</description-de-DE>
-               </xs:appinfo>
-            </xs:annotation>
-         </xs:enumeration>
-      </xs:restriction>
-   </xs:simpleType>
-   <xs:simpleType name="Zeugnisart-Codes">
-      <xs:annotation>
-         <xs:appinfo>
-            <codeliste>
-               <nameLang>Zeugnisart</nameLang>
-               <nameKurz>Zeugnisart</nameKurz>
-               <nameTechnisch>Zeugnisart-Codes</nameTechnisch>
-               <kennung>urn:xschule-digital:xschule:codeliste:zeugnisart</kennung>
-               <beschreibung>Diese Codeliste beinhaltet Arten von Zeugnissen, die mit XSchule modelliert werden können. Die Liste wurde vom XSchule-Projekt erstellt.</beschreibung>
-               <herausgebernameLang>XSchule</herausgebernameLang>
-               <herausgebernameKurz>XSchule</herausgebernameKurz>
-            </codeliste>
-            <versionCodeliste>
-               <version>1.0</version>
-               <versionCodelistenHandbuch>1.2</versionCodelistenHandbuch>
-            </versionCodeliste>
-            <codelistenspalten>
-               <code>
-                  <datentyp>string</datentyp>
-                  <codeSpalte>true</codeSpalte>
-                  <verwendung>required</verwendung>
-                  <empfohleneCodeSpalte>true</empfohleneCodeSpalte>
-               </code>
-               <description-de-DE>
-                  <spaltennameLang>Zeugnisart</spaltennameLang>
-                  <datentyp>string</datentyp>
-                  <sprache>de-DE</sprache>
-                  <codeSpalte>false</codeSpalte>
-                  <verwendung>required</verwendung>
-                  <empfohleneCodeSpalte>false</empfohleneCodeSpalte>
-               </description-de-DE>
-            </codelistenspalten>
-         </xs:appinfo>
-      </xs:annotation>
-      <xs:restriction base="xs:token">
-         <xs:enumeration value="http://xschule.digital/def/xschule/1.0/code/zeugnisart/abgangszeugnis">
-            <xs:annotation>
-               <xs:appinfo>
-                  <description-de-DE>Abgangszeugnis</description-de-DE>
-               </xs:appinfo>
-            </xs:annotation>
-         </xs:enumeration>
-         <xs:enumeration value="http://xschule.digital/def/xschule/1.0/code/zeugnisart/abschlusszeugnis">
-            <xs:annotation>
-               <xs:appinfo>
-                  <description-de-DE>Abschlusszeugnis</description-de-DE>
-               </xs:appinfo>
-            </xs:annotation>
-         </xs:enumeration>
-         <xs:enumeration value="http://xschule.digital/def/xschule/1.0/code/zeugnisart/halbsjahreszeugnis">
-            <xs:annotation>
-               <xs:appinfo>
-                  <description-de-DE>Halbjahreszeugnis</description-de-DE>
-               </xs:appinfo>
-            </xs:annotation>
-         </xs:enumeration>
-         <xs:enumeration value="http://xschule.digital/def/xschule/1.0/code/zeugnisart/jahreszeugnis">
-            <xs:annotation>
-               <xs:appinfo>
-                  <description-de-DE>Jahreszeugnis</description-de-DE>
-               </xs:appinfo>
-            </xs:annotation>
-         </xs:enumeration>
-         <xs:enumeration value="http://xschule.digital/def/xschule/1.0/code/zeugnisart/vorlaeufiges_zeugnis">
-            <xs:annotation>
-               <xs:appinfo>
-                  <description-de-DE>Vorläufiges Zeugnis</description-de-DE>
-               </xs:appinfo>
-            </xs:annotation>
-         </xs:enumeration>
-         <xs:enumeration value="http://xschule.digital/def/xschule/1.0/code/zeugnisart/zwischenzeugnis">
-            <xs:annotation>
-               <xs:appinfo>
-                  <description-de-DE>Zwischenzeugnis</description-de-DE>
-               </xs:appinfo>
-            </xs:annotation>
-         </xs:enumeration>
-      </xs:restriction>
-   </xs:simpleType>
 </xs:schema>

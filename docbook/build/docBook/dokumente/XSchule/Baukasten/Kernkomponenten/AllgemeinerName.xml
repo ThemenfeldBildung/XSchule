@@ -64,7 +64,7 @@
                </entry>
             </row>
             <row>
-               <entry namest="indent0" nameend="page"><para>Die Komponente "name" ist der  eigentliche Familien- oder Vorname als Zeichenkette.</para> 
+               <entry namest="indent0" nameend="page"><para>Die Komponente "name" ist eine Namensangabe, wie z. B. der Vor- oder Nachname als Zeichenkette.</para> 
 
 <para>Nachnamen, z.B.  mit Adelstiteln bzw. ausländische Nachnamen werden als ein Name übermittelt und nicht in verschiedene Bestandteile aufgeteilt.</para> 
 
@@ -86,31 +86,25 @@
                <entry/>
             </row>
             <row>
-               <entry namest="indent0" nameend="page"><para>Diese Komponente beinhaltet eine Feststellung (wahr oder falsch), ob zu Recht kein Name angegeben wurde. Ueber das Setzen auf TRUE, wird angezeigt, dass zurecht kein Name angegeben wurde. Diese Komponente sollte nur bei der Verwendung der Komponente "AllgemeinerName" als Vorname oder Familienname verwendet werden.</para> </entry>
+               <entry namest="indent0" nameend="page"><para>Diese Komponente beinhaltet eine Feststellung (wahr oder falsch), ob zu Recht kein Name angegeben wurde. Über das Setzen auf TRUE, wird angezeigt, dass zurecht kein Name angegeben wurde. Diese Komponente sollte nur bei der Verwendung der Komponente "AllgemeinerName" als Vorname oder Familienname verwendet werden.</para> </entry>
             </row>
             <row>
                <entry namest="indent0" nameend="child">
                   <emphasis role="bold">alternativeRepraesentation</emphasis>
                </entry>
                <entry>
-                  <emphasis role="codebf">AlternativeRepraesentation</emphasis>
+                  <emphasis role="codebf">xs:string</emphasis>
                </entry>
                <entry>
                   <emphasis role="bold">0..n</emphasis>
                </entry>
-               <entry>
-                  <xref linkend="XSchule.Baukasten.Kernkomponenten.AlternativeRepraesentation"
-                        role="AbschnittNummer"/>
-               </entry>
-               <entry>
-                  <xref linkend="XSchule.Baukasten.Kernkomponenten.AlternativeRepraesentation"
-                        role="Seitenzahl"/>
-               </entry>
+               <entry/>
+               <entry/>
             </row>
             <row>
-               <entry namest="indent0" nameend="page"><para>Die Komponente "alternativeRepraesentation" beinhaltet Bestandteile aus dem Objekt AllgemeinerName in einer Form, die einer festgelegten Konvention folgt. Die im Element AlternativeRepraesentation übermittelten Informationen müssen redundant zu den anderen Elementen der Komponente "AllgemeinerName" sein, sie dürfen diese nicht ersetzen.</para>
+               <entry namest="indent0" nameend="page"><para>Die Komponente "alternativeRepraesentation" beinhaltet Bestandteile aus dem Objekt AllgemeinerName in einer Form, die einer festgelegten Konvention folgt. Die alternative Repräsentation erlaubt die Übermittlung von Zeichen, die datatypeC nicht erlaubt und damit eine Übermittlung des nicht trankribierten Namens, z.B. mit Schriftzeichen, die von der deutschen Verwaltung nicht verarbeitet werden können.</para>
 
-<para>Anmerkung: Die alternative Repräsentation soll u.a. für die redundante Übermittlung eines Nachnamens genutzt werden, um die Bestandteile "Präfix" und "namensgebenden Bestandteil" eines Nachnamens zusätzlich getrennt zu übermitteln. Der hierfür zu nutzende Algorithmus könnte z.B. lauten: "namensgebender Bestandteil, Präfix". Der Name  "Graf Lambsdorf" wird also alternativ als "Lambsdorf, Graf" übertragen.</para></entry>
+</entry>
             </row>
          </tbody>
       </tgroup>

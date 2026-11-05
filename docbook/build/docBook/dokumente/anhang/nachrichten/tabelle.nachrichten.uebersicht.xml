@@ -19,68 +19,158 @@
          </row>
          <row>
             <entry align="center" namest="c1" nameend="c5">
-               <emphasis role="bold">Schema-Datei: xschule-nachweise.xsd</emphasis>
+               <emphasis role="bold">Schema-Datei: xschule-dokumente.xsd</emphasis>
             </entry>
          </row>
          <row>
             <entry align="left">
-               <para>schueler.wechsel.0001</para>
+               <para>abiturzeugnis</para>
             </entry>
-            <entry><para>Diese Nachricht dient der Anmeldung eines jungen Menschen an einer anderen Schule. Dabei werden sowohl Daten der vorigen wie auch Daten der zukünftigen Schule sowie Informationen zum jungen Mensch und den Sorgeberechtigten übermittelt.</para></entry>
-            <entry align="center">
-               <xref role="Seite" linkend="XSchule.Nachweise.schueler.wechsel.0001"/>
-            </entry>
-         </row>
-         <row>
-            <entry align="left">
-               <para>schueler.abiturzeugnis.0002</para>
-            </entry>
-            <entry><para>Diese Nachricht bildet das Abiturzeugnis ab. Es enthält Informationen zur Art des Zeugnisses, der besuchten Schule, dem jungen Menschen, der Art der Hochschulberechtigung sowie Informationen zu den einzelnen besuchten Kursen sowie Ergebnissen der Abitur-Prüfungen.</para>
-<para>Der Nachrichtentyp ist nur für Abitur-Abschlusszeugnisse geeignet. Zwischenstände, Jahreszeugnisse und andere "Vorstufen" sollen als <xref linkend="XSchule.Nachweise.schueler.zeugnis.0003" role="Titel"/> modelliert werden.</para>
+            <entry><para>Bei diesem Dokument handelt es um das Abitur-Abschlusszeugnis. Zwischenstände, Jahreszeugnisse und andere "Vorstufen" sollen als <xref linkend="XSchule.Dokumente.zeugnis" role="Titel"/> modelliert werden.</para>
 
 <para>
-  Der Nachweis <code>schueler.abiturzeugnis.0002</code> stellt eine technische Erweiterung der Klasse <link xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="https://xbildung.de/def/xbildung/current/spec/spezifikation.pdf#XBildung.Baukasten.Dokument">Dokument</link>
- dar. Sie enthält folgende Eigenschaften:<code>sprache</code>, <code>gueltigkeitsdatum</code>, <code>titel</code>, <code>ausstellung</code> und <code>nonce</code>. Für die Erstellung dieses Nachweises gelten folgende Regeln:</para>
+ Das Dokument <code>abiturzeugnis</code> ist eine Erweiterung des XBildungs-Basistyps <link xmlns:xlink="http://www.w3.org/1999/xlink" linkend="externe.modelle">Dokument</link>. Zur stärkeren Standardisierung des Dokuments gelten für die Kindelemente des Basistyps Dokument folgende Vorgaben:</para>
 
-<para><itemizedlist spacing="compact" mark="-">
-<listitem><para>Die Eigenschaft <code>sprache</code> <emphasis>MUSS</emphasis>, üblicherweise mit folgendem Code, verwendet werden: <code>https://publications.europa.eu/resource/authority/language/DEU</code></para></listitem>
-<listitem><para>Die Eigenschaft <code>titel</code> <emphasis>SOLL</emphasis> verwendet werden.</para></listitem>
-<listitem><para>Die Eigenschaft <code>ausstellung</code> <emphasis>KANN</emphasis> verwendet werden. Im Vordergrund steht jedoch die Eigenschaft <code>erwerb</code> aus <code>allgemeineAngaben</code>.</para></listitem>
-<listitem><para>Die Eigenschaften <code>gueltigkeitsdatum</code> und <code>nonce</code> sind <emphasis>KÖNNEN</emphasis> verwendet werden.</para></listitem>
-</itemizedlist>
+<para><informaltable>
+      <tgroup cols="4">
+         <colspec colname="child" colnum="1" colwidth="4*"/>
+         <colspec colname="description" colnum="2" colwidth="10*"/>
+         <colspec colname="type" colnum="3" colwidth="4*"/>
+         <colspec colname="cardinality" colnum="4" colwidth="2*"/>
+
+         <thead>
+            <row>
+               <entry>Kindelement</entry>
+               <entry>Beschreibung</entry>
+               <entry>Typ</entry>
+               <entry>Anz.</entry>
+            </row>
+         </thead>
+
+         <tbody>
+
+            <row>
+               <entry>
+                  <emphasis role="bold">sprache</emphasis>
+               </entry>
+               <entry> Die Eigenschaft MUSS verwendet werden, üblicherweise mit dem Sprachcode
+                     <uri>https://publications.europa.eu/resource/authority/language/DEU</uri>. </entry>
+               <entry>
+                  <emphasis role="codebf">Code.Language</emphasis>
+               </entry>
+               <entry>
+                  <emphasis role="bold">1</emphasis>
+               </entry>
+            </row>
+
+            <row>
+               <entry>
+                  <emphasis role="bold">titel</emphasis>
+               </entry>
+               <entry> Die Eigenschaft SOLL verwendet werden. </entry>
+               <entry>
+                  <emphasis role="codebf">String.Localized</emphasis>
+               </entry>
+               <entry>
+                  <emphasis role="bold">0..1</emphasis>
+               </entry>
+            </row>
+
+            <row>
+               <entry>
+                  <emphasis role="bold">ausstellung</emphasis>
+               </entry>
+               <entry> Die Eigenschaft KANN verwendet werden. Im Vordergrund steht jedoch die
+                  Eigenschaft <emphasis role="bold">erwerb</emphasis> aus <emphasis role="bold"
+                     >allgemeineAngaben</emphasis>.</entry>
+               <entry>
+                  <emphasis role="codebf">xs:date</emphasis> und <emphasis role="codebf">Ortsangabe</emphasis>
+               </entry>
+               <entry>
+                  <emphasis role="bold">0..n</emphasis>
+               </entry>
+            </row>
+
+            <row>
+               <entry>
+                  <emphasis role="bold">gueltigkeitsdatum</emphasis>
+               </entry>
+               <entry> Die Eigenschaft KANN verwendet werden. </entry>
+               <entry>
+                  <emphasis role="codebf">xs:date</emphasis>
+               </entry>
+               <entry>
+                  <emphasis role="bold">0..1</emphasis>
+               </entry>
+            </row>
+
+            <row>
+               <entry>
+                  <emphasis role="bold">nonce</emphasis>
+               </entry>
+               <entry> Die Eigenschaft KANN verwendet werden. </entry>
+               <entry>
+                  <emphasis role="codebf">xs:string</emphasis>
+               </entry>
+               <entry>
+                  <emphasis role="bold">0..1</emphasis>
+               </entry>
+            </row>
+
+         </tbody>
+      </tgroup>
+   </informaltable>
 </para></entry>
             <entry align="center">
-               <xref role="Seite" linkend="XSchule.Nachweise.schueler.abiturzeugnis.0002"/>
+               <xref role="Seite" linkend="XSchule.Dokumente.abiturzeugnis"/>
             </entry>
          </row>
          <row>
             <entry align="left">
-               <para>schueler.zeugnis.0003</para>
+               <para>abschlusszeugnis</para>
             </entry>
-            <entry><para>Diese Nachricht bildet ein "generisches" Zeugnis ab. Es wird davon ausgegangen, dass alle Angaben, die auf einem Realschulabschluss-Zeugnis gemacht werden müssen, mit diesem generischen Zeugnis abgedeckt werden.</para>
-<para>Die Nachricht enthält Informationen zur Art des Zeugnisses, der besuchten Schule, dem jungen Menschen, der Art des Abschlusses sowie Informationen zu den einzelnen besuchten Kursen und weiteren erbrachten Leistungen.</para></entry>
+            <entry><para>Dieses Dokument stellt ein "generisches Abschlusszeugnis" dar. Im Falle einer Hochschulzugangsberechtigung wird davon ausgegangen, dass die wichtigsten Angaben, die für eine Aufnahme an einer Hochschule benötigt werden, mit diesem generischen Dokument abgedeckt werden.</para>
+<para>Das Dokument enthält Informationen zur Art des Zeugnisses, der besuchten Schule, dem jungen Menschen, der Art des Abschlusses sowie Informationen zu den einzelnen besuchten Kursen und weiteren erbrachten Leistungen.</para></entry>
             <entry align="center">
-               <xref role="Seite" linkend="XSchule.Nachweise.schueler.zeugnis.0003"/>
+               <xref role="Seite" linkend="XSchule.Dokumente.abschlusszeugnis"/>
             </entry>
          </row>
          <row>
             <entry align="left">
-               <para>schueler.schulbescheinigung.0004</para>
+               <para>bvjzeugnis</para>
             </entry>
-            <entry><para>Eine Bescheinigung, die bestätigt, dass der angegebene junge Mensch zum genannten Zeitraum die entsprechende Schule besucht hat.</para></entry>
+            <entry><para>Dieses Dokument bildet ein Zeugnis eines berufsvorbereitenden Bildungsgangs ab, der mit dem Berufsvorbereitungsjahr vergleichbar ist.</para>
+<para>Das Dokument enthält Informationen zur Art des Zeugnisses, der besuchten Schule, dem jungen Menschen, der Art des Abschlusses sowie Informationen zu den einzelnen besuchten Kursen und weiteren erbrachten Leistungen.</para></entry>
             <entry align="center">
-               <xref role="Seite"
-                     linkend="XSchule.Nachweise.schueler.schulbescheinigung.0004"/>
+               <xref role="Seite" linkend="XSchule.Dokumente.bvjzeugnis"/>
             </entry>
          </row>
          <row>
             <entry align="left">
-               <para>schueler.bvjzeugnis.0005</para>
+               <para>schulbescheinigung</para>
             </entry>
-            <entry><para>Diese Nachricht bildet ein Zeugnis eines berufsvorbereitenden Bildungsgangs ab, der mit dem Berufsvorbereitungsjahr vergleichbar ist.</para>
-<para>Die Nachricht enthält Informationen zur Art des Zeugnisses, der besuchten Schule, dem jungen Menschen, der Art des Abschlusses sowie Informationen zu den einzelnen besuchten Kursen und weiteren erbrachten Leistungen.</para></entry>
+            <entry><para>Ein Dokument, welches bescheinigt, dass der angegebene junge Mensch zum genannten Zeitraum an einer Schule eingeschrieben ist und dort Schulbildung erhält.</para></entry>
             <entry align="center">
-               <xref role="Seite" linkend="XSchule.Nachweise.schueler.bvjzeugnis.0005"/>
+               <xref role="Seite" linkend="XSchule.Dokumente.schulbescheinigung"/>
+            </entry>
+         </row>
+         <row>
+            <entry align="left">
+               <para>schulwechsel</para>
+            </entry>
+            <entry><para>Dieses Dokument dient der Anmeldung eines jungen Menschen an einer anderen Schule. Dabei werden sowohl Daten der vorigen wie auch Daten der zukünftigen Schule sowie Informationen zum jungen Mensch und den Sorgeberechtigten übermittelt.</para></entry>
+            <entry align="center">
+               <xref role="Seite" linkend="XSchule.Dokumente.schulwechsel"/>
+            </entry>
+         </row>
+         <row>
+            <entry align="left">
+               <para>zeugnis</para>
+            </entry>
+            <entry><para>Dieses Dokument bildet ein "generisches" Zeugnis ab. Es wird davon ausgegangen, dass alle Angaben, die auf einem Realschulabschluss-Zeugnis gemacht werden müssen, mit diesem generischen Zeugnis abgedeckt werden.</para>
+<para>Das Dokument enthält Informationen zur Art des Zeugnisses, der besuchten Schule, dem jungen Menschen, der Art des Abschlusses sowie Informationen zu den einzelnen besuchten Kursen und weiteren erbrachten Leistungen.</para></entry>
+            <entry align="center">
+               <xref role="Seite" linkend="XSchule.Dokumente.zeugnis"/>
             </entry>
          </row>
       </tbody>

@@ -37,7 +37,7 @@
         <varlistentry>
             <term>Versionierung</term>
             <listitem>
-                <para>Die Version einer XML-Nachricht wird über den verwendeten Namespace
+                <para>Die Version eines XSchule-Dokuments wird über den verwendeten Namespace
                     festgelegt. Die Versionsnummer bereits in Version 1.0 oder höher vorliegender
                     XBildung-Teilvorhaben entspricht dabei immer der vorab veröffentlichten
                     Versionsnummer der XBildung-Spezifikation.</para>
@@ -51,7 +51,7 @@
                     XML-Schema abgebildet werden können (z.B. das Verbieten leerer Felder). Hierzu
                     werden mittels Schematron Geschäftsregeln festgelegt. Diese Geschäftsregeln
                     werden mittels Schematron- und XSLT-Dateien gemeinsam mit jedem Release zur
-                    Verfügung gestellt. Erhaltene Nachrichten können mittels frei lizensierbarer
+                    Verfügung gestellt. Erhaltene XML-Dokumente können mittels frei lizensierbarer
                     Programme (Microsoft XML Notepad; Saxon Home Edition) gegen diese XSLT-Dateien
                     validiert werden. Eine Validierung allein gegen das XML-Schema genügt nicht um
                     den gesamten logischen Umfang des Datenmodells abzubilden: XML-Schema und
@@ -76,6 +76,15 @@
                     bereitzustellen, die für eine interne Nutzung eines eingehenden Dokuments
                     ebenfalls benötigt werden.</para>
                 <para/>
+            </listitem>
+        </varlistentry>
+        <varlistentry>
+            <term>Nutzung von Codelisten</term>
+            <listitem>
+                <para>XSchule nutzt vorrangig Typ 2- und Typ 3-Codellisten. Welche Versionen der Typ 2-Codelisten zu
+                    verwenden sind, ist im entsprechenden Kapitel der tabellarischen Übersicht zu entnehmen. Bei den
+                    Typ 3 Codelisten ist immer die aktuellste Version aus dem XRepository zu verwenden, sofern der
+                    Anwendungsfall nicht die Nutzung einer anderen Version erfordert.</para>
             </listitem>
         </varlistentry>
         <!-- <varlistentry>

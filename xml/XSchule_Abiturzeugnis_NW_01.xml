@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<xsc:schueler.abiturzeugnis.0002 xmlns:xoev-code="http://xoev.de/schemata/code/1_0"
-    xmlns:xsc="http://xschule.digital/def/xschule/1.2/xsd"
+<xsc:abiturzeugnis xmlns:xoev-code="http://xoev.de/schemata/code/1_0"
+    xmlns:xsc="http://xschule.digital/def/xschule/1.3/xsd"
     xmlns:din91379="urn:xoev-de:kosit:xoev:datentyp:din-91379_2022-08"
     xmlns:ds="http://www.w3.org/2000/09/xmldsig#"
-    xmlns:xbd="http://xbildung.de/def/xbildung/1.2/xsd"
+    xmlns:xbd="http://xbildung.de/def/xbildung/1.3/xsd"
     xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
-    xsi:schemaLocation="http://xschule.digital/def/xschule/1.2/xsd http://xschule.digital/def/xschule/1.2/xsd/xschule.xsd">
+    xsi:schemaLocation="http://xschule.digital/def/xschule/1.3/xsd http://xschule.digital/def/xschule/1.3/xsd/xschule.xsd">
 
     <!--
         Datum: 06.11.2025
@@ -15,14 +15,17 @@
     -->
 
     <xbd:titel>Zeugnis der allgemeinen Hochschulreife</xbd:titel>
-    <xbd:gueltigkeitsdatum>2019-07-05</xbd:gueltigkeitsdatum>
+    <xbd:gueltigkeit>
+        <xbd:beginn>2019-07-05</xbd:beginn>
+    </xbd:gueltigkeit>
     <xbd:sprache>
         <code>https://publications.europa.eu/resource/authority/language/DEU</code>
     </xbd:sprache>
 
     <xsc:allgemeineAngaben>
-        <xsc:artDesZeugnisses>
-            <code>http://xschule.digital/def/xschule/1.0/code/zeugnisart/abschlusszeugnis</code>
+        <xsc:artDesZeugnisses listVersionID="2027-01-01">
+            <!-- https://www.xrepository.de/details/urn:xschule-digital:xschule:codeliste:zeugnisart -->
+            <code>http://xschule.digital/def/code/xschule/zeugnisart/abschlusszeugnis</code>
         </xsc:artDesZeugnisses>
         <xsc:bundesland listVersionID="2010-04-01">
             <!-- https://www.xrepository.de/details/urn:de:bund:destatis:bevoelkerungsstatistik:schluessel:bundesland -->
@@ -32,19 +35,21 @@
         <xsc:niveauEQR>
             <code>http://data.europa.eu/snb/eqf/4</code>
         </xsc:niveauEQR>
-        <xsc:artDerHZB>
-            <code>http://xschule.digital/def/destatis/1.0/code/artderhzb/3</code>
+        <xsc:artDerHZB listVersionID="2027-01-01">
+            <!-- https://www.xrepository.de/details/urn:xschule-digital:destatis:codeliste:artderhzb -->
+            <code>http://xschule.digital/def/code/destatis/artderhzb/3</code>
         </xsc:artDerHZB>
         <xsc:artDesSchulabschlusses>
-            <xsc:code>
-                <code>http://xbildung.de/def/destatis/2025-10-28/code/artdesschulabschlusses/allgemeine_hochschulreife</code>
+            <!-- https://www.xrepository.de/details/urn:xbildung-de:destatis:codeliste:artdesschulabschlusses -->
+            <xsc:code listVersionID="2027-01-01">
+                <code>http://xbildung.de/def/code/destatis/artdesschulabschlusses/allgemeine_hochschulreife</code>
             </xsc:code>
         </xsc:artDesSchulabschlusses>
         <xsc:erwerb>
             <xsc:datum>2019-07-05</xsc:datum>
-            <xsc:ort>
+            <xsc:ortsangabe>
                 <xsc:ort>Lemgo</xsc:ort>
-            </xsc:ort>
+            </xsc:ortsangabe>
             <xsc:verwaltungspolitischeKodierung>
                 <xsc:kreis listVersionID="2025-03-31">
                     <!-- https://www.xrepository.de/details/urn:de:bund:destatis:bevoelkerungsstatistik:schluessel:kreis -->
@@ -101,12 +106,14 @@
                 <name>Deutschland</name>
             </xsc:staat>
         </xsc:anschrift>
-        <xsc:artDerTraegerschaft>
-            <code>http://xbildung.de/def/xbildung/1.0/code/artdertraegerschaft/kommune</code>
+        <xsc:artDerTraegerschaft listVersionID="2027-01-01">
+            <!-- https://www.xrepository.de/details/urn:xbildung-de:xbildung:codeliste:artdertraegerschaft -->
+            <code>http://xbildung.de/def/code/xbildung/artdertraegerschaft/kommune</code>
         </xsc:artDerTraegerschaft>
         <xsc:schulform>
-            <xsc:code>
-                <code>http://xbildung.de/def/kmk/1.0/code/artderschule/gymnasium</code>
+            <xsc:code listVersionID="2027-01-01">
+                <!-- https://www.xrepository.de/details/urn:xbildung-de:kmk:codeliste:artderschule -->
+                <code>http://xbildung.de/def/code/kmk/artderschule/gymnasium</code>
             </xsc:code>
         </xsc:schulform>
     </xsc:schule>
@@ -134,30 +141,77 @@
     <xsc:block-i>
         <xsc:kurs>
             <xsc:bezeichnung>Deutsch (LK/eA)</xsc:bezeichnung>
-            <xsc:fach listURI="urn:xschule-digital:xschule:codeliste:abiturfachdigital" listVersionID="2026">
-                <code>http://xschule.digital/def/xschule/2026/code/abiturfachdigital/200</code>
+            <xsc:fach listURI="urn:xschule-digital:xschule:codeliste:abiturfachdigital" listVersionID="2027">
+                <!-- https://www.xrepository.de/details/urn:xschule-digital:xschule:codeliste:abiturfachdigital -->
+                <code>http://xschule.digital/def/code/xschule/abiturfachdigital/200</code>
                 <!-- Deutsch -->
             </xsc:fach>
             <xsc:aufgabenfeld>
-                <xsc:code>
-                    <code>http://xschule.digital/def/kmk/1.0/code/aufgabenfeld/slk</code>
+                <xsc:code listVersionID="2027-01-01">
+                    <!-- https://www.xrepository.de/details/urn:xschule-digital:kmk:codeliste:aufgabenfeld -->
+                    <code>http://xschule.digital/def/code/kmk/aufgabenfeld/slk</code>
                 </xsc:code>
             </xsc:aufgabenfeld>
             <xsc:anforderungsniveau
                 listURI="urn:xschule-digital:xschule:codeliste:anforderungsniveau"
-                listVersionID="1.0">
-                <code>http://xschule.digital/def/xschule/1.0/code/anforderungsniveau/erhoehtes_anforderungsniveau</code>
+                listVersionID="2027-01-01">
+                <!-- https://www.xrepository.de/details/urn:xschule-digital:xschule:codeliste:anforderungsniveau -->
+                <code>http://xschule.digital/def/code/xschule/anforderungsniveau/erhoehtes_anforderungsniveau</code>
             </xsc:anforderungsniveau>
             <xsc:verpflichtungsgrad>
-                <xsc:code>
-                    <code>http://xschule.digital/def/xschule/1.0/code/verpflichtungsgrad/pflichtunterricht</code>
+                <xsc:code listVersionID="2027-01-01">
+                    <!-- https://www.xrepository.de/details/urn:xschule-digital:xschule:codeliste:verpflichtungsgrad -->
+                    <code>http://xschule.digital/def/code/xschule/verpflichtungsgrad/pflichtunterricht</code>
                 </xsc:code>
             </xsc:verpflichtungsgrad>
-            <xsc:jahrgangsstufe>
-                <code>http://xschule.digital/def/xschule/1.0/code/jahrgangsstufe/qualifikationsphase_1</code>
+            <xsc:jahrgangsstufe listVersionID="2027-01-01">
+                <!-- https://www.xrepository.de/details/urn:xschule-digital:xschule:codeliste:jahrgangsstufe -->
+                <code>http://xschule.digital/def/code/xschule/jahrgangsstufe/qualifikationsphase_1</code>
             </xsc:jahrgangsstufe>
-            <xsc:halbjahr>
-                <code>http://xschule.digital/def/xschule/1.0/code/halbjahr/1_halbjahr</code>
+            <xsc:halbjahr listVersionID="2027-01-01">
+                <!-- https://www.xrepository.de/details/urn:xschule-digital:xschule:codeliste:halbjahr -->
+                <code>http://xschule.digital/def/code/xschule/halbjahr/1_halbjahr</code>
+            </xsc:halbjahr>
+            <xsc:note>
+                <!-- https://www.xrepository.de/details/urn:xschule-digital:kmk:codeliste:bewertungsschema -->
+                <xbd:punkte>05</xbd:punkte>
+                <xbd:bewertungsschemaPunkte>
+                    <xbd:schemaURI>http://xbildung.de/def/xbildung/2025-02-04/code/bewertungsschema/de_kmk_abitur_00_05_15</xbd:schemaURI>
+                </xbd:bewertungsschemaPunkte>
+            </xsc:note>
+            <xsc:status listVersionID="2027-01-01">
+                <!-- https://www.xrepository.de/details/urn:xschule-digital:xschule:codeliste:kursstatus -->
+                <code>http://xschule.digital/def/code/xschule/kursstatus/bestanden</code>
+            </xsc:status>
+            <xsc:berechnungsgrundlage>true</xsc:berechnungsgrundlage>
+        </xsc:kurs>
+
+        <xsc:kurs>
+            <xsc:bezeichnung>Deutsch (LK/eA)</xsc:bezeichnung>
+            <xsc:fach listURI="urn:xschule-digital:xschule:codeliste:abiturfachdigital" listVersionID="2027">
+                <code>http://xschule.digital/def/code/kmk/abiturfach/200</code>
+                <!-- Deutsch -->
+            </xsc:fach>
+            <xsc:aufgabenfeld>
+                <xsc:code listVersionID="2027-01-01">
+                    <code>http://xschule.digital/def/code/kmk/aufgabenfeld/slk</code>
+                </xsc:code>
+            </xsc:aufgabenfeld>
+            <xsc:anforderungsniveau
+                listURI="urn:xschule-digital:xschule:codeliste:anforderungsniveau"
+                listVersionID="2027-01-01">
+                <code>http://xschule.digital/def/code/xschule/anforderungsniveau/erhoehtes_anforderungsniveau</code>
+            </xsc:anforderungsniveau>
+            <xsc:verpflichtungsgrad>
+                <xsc:code listVersionID="2027-01-01">
+                    <code>http://xschule.digital/def/code/xschule/verpflichtungsgrad/pflichtunterricht</code>
+                </xsc:code>
+            </xsc:verpflichtungsgrad>
+            <xsc:jahrgangsstufe listVersionID="2027-01-01">
+                <code>http://xschule.digital/def/code/xschule/jahrgangsstufe/qualifikationsphase_1</code>
+            </xsc:jahrgangsstufe>
+            <xsc:halbjahr listVersionID="2027-01-01">
+                <code>http://xschule.digital/def/code/xschule/halbjahr/2_halbjahr</code>
             </xsc:halbjahr>
             <xsc:note>
                 <xbd:punkte>05</xbd:punkte>
@@ -165,8 +219,8 @@
                     <xbd:schemaURI>http://xbildung.de/def/xbildung/2025-02-04/code/bewertungsschema/de_kmk_abitur_00_05_15</xbd:schemaURI>
                 </xbd:bewertungsschemaPunkte>
             </xsc:note>
-            <xsc:status>
-                <code>http://xschule.digital/def/xschule/1.0/code/kursstatus/bestanden</code>
+            <xsc:status listVersionID="2027-01-01">
+                <code>http://xschule.digital/def/code/xschule/kursstatus/bestanden</code>
             </xsc:status>
             <xsc:berechnungsgrundlage>true</xsc:berechnungsgrundlage>
         </xsc:kurs>
@@ -178,64 +232,25 @@
                 <!-- Deutsch -->
             </xsc:fach>
             <xsc:aufgabenfeld>
-                <xsc:code>
-                    <code>http://xschule.digital/def/kmk/1.0/code/aufgabenfeld/slk</code>
+                <xsc:code listVersionID="2027-01-01">
+                    <code>http://xschule.digital/def/code/kmk/aufgabenfeld/slk</code>
                 </xsc:code>
             </xsc:aufgabenfeld>
             <xsc:anforderungsniveau
                 listURI="urn:xschule-digital:xschule:codeliste:anforderungsniveau"
-                listVersionID="1.0">
-                <code>http://xschule.digital/def/xschule/1.0/code/anforderungsniveau/erhoehtes_anforderungsniveau</code>
+                listVersionID="2027-01-01">
+                <code>http://xschule.digital/def/code/xschule/anforderungsniveau/erhoehtes_anforderungsniveau</code>
             </xsc:anforderungsniveau>
             <xsc:verpflichtungsgrad>
-                <xsc:code>
-                    <code>http://xschule.digital/def/xschule/1.0/code/verpflichtungsgrad/pflichtunterricht</code>
+                <xsc:code listVersionID="2027-01-01">
+                    <code>http://xschule.digital/def/code/xschule/verpflichtungsgrad/pflichtunterricht</code>
                 </xsc:code>
             </xsc:verpflichtungsgrad>
-            <xsc:jahrgangsstufe>
-                <code>http://xschule.digital/def/xschule/1.0/code/jahrgangsstufe/qualifikationsphase_1</code>
+            <xsc:jahrgangsstufe listVersionID="2027-01-01">
+                <code>http://xschule.digital/def/code/xschule/jahrgangsstufe/qualifikationsphase_2</code>
             </xsc:jahrgangsstufe>
-            <xsc:halbjahr>
-                <code>http://xschule.digital/def/xschule/1.0/code/halbjahr/2_halbjahr</code>
-            </xsc:halbjahr>
-            <xsc:note>
-                <xbd:punkte>05</xbd:punkte>
-                <xbd:bewertungsschemaPunkte>
-                    <xbd:schemaURI>http://xbildung.de/def/xbildung/2025-02-04/code/bewertungsschema/de_kmk_abitur_00_05_15</xbd:schemaURI>
-                </xbd:bewertungsschemaPunkte>
-            </xsc:note>
-            <xsc:status>
-                <code>http://xschule.digital/def/xschule/1.0/code/kursstatus/bestanden</code>
-            </xsc:status>
-            <xsc:berechnungsgrundlage>true</xsc:berechnungsgrundlage>
-        </xsc:kurs>
-
-        <xsc:kurs>
-            <xsc:bezeichnung>Deutsch (LK/eA)</xsc:bezeichnung>
-            <xsc:fach listURI="urn:xschule-digital:xschule:codeliste:abiturfachdigital" listVersionID="2026">
-                <code>http://xschule.digital/def/xschule/2026/code/abiturfachdigital/200</code>
-                <!-- Deutsch -->
-            </xsc:fach>
-            <xsc:aufgabenfeld>
-                <xsc:code>
-                    <code>http://xschule.digital/def/kmk/1.0/code/aufgabenfeld/slk</code>
-                </xsc:code>
-            </xsc:aufgabenfeld>
-            <xsc:anforderungsniveau
-                listURI="urn:xschule-digital:xschule:codeliste:anforderungsniveau"
-                listVersionID="1.0">
-                <code>http://xschule.digital/def/xschule/1.0/code/anforderungsniveau/erhoehtes_anforderungsniveau</code>
-            </xsc:anforderungsniveau>
-            <xsc:verpflichtungsgrad>
-                <xsc:code>
-                    <code>http://xschule.digital/def/xschule/1.0/code/verpflichtungsgrad/pflichtunterricht</code>
-                </xsc:code>
-            </xsc:verpflichtungsgrad>
-            <xsc:jahrgangsstufe>
-                <code>http://xschule.digital/def/xschule/1.0/code/jahrgangsstufe/qualifikationsphase_2</code>
-            </xsc:jahrgangsstufe>
-            <xsc:halbjahr>
-                <code>http://xschule.digital/def/xschule/1.0/code/halbjahr/1_halbjahr</code>
+            <xsc:halbjahr listVersionID="2027-01-01">
+                <code>http://xschule.digital/def/code/xschule/halbjahr/1_halbjahr</code>
             </xsc:halbjahr>
             <xsc:note>
                 <xbd:punkte>07</xbd:punkte>
@@ -243,8 +258,8 @@
                     <xbd:schemaURI>http://xbildung.de/def/xbildung/2025-02-04/code/bewertungsschema/de_kmk_abitur_00_05_15</xbd:schemaURI>
                 </xbd:bewertungsschemaPunkte>
             </xsc:note>
-            <xsc:status>
-                <code>http://xschule.digital/def/xschule/1.0/code/kursstatus/bestanden</code>
+            <xsc:status listVersionID="2027-01-01">
+                <code>http://xschule.digital/def/code/xschule/kursstatus/bestanden</code>
             </xsc:status>
             <xsc:berechnungsgrundlage>true</xsc:berechnungsgrundlage>
         </xsc:kurs>
@@ -256,25 +271,25 @@
                 <!-- Deutsch -->
             </xsc:fach>
             <xsc:aufgabenfeld>
-                <xsc:code>
-                    <code>http://xschule.digital/def/kmk/1.0/code/aufgabenfeld/slk</code>
+                <xsc:code listVersionID="2027-01-01">
+                    <code>http://xschule.digital/def/code/kmk/aufgabenfeld/slk</code>
                 </xsc:code>
             </xsc:aufgabenfeld>
             <xsc:anforderungsniveau
                 listURI="urn:xschule-digital:xschule:codeliste:anforderungsniveau"
-                listVersionID="1.0">
+                listVersionID="2027-01-01">
                 <code>http://xschule.digital/def/xschule/1.0/code/anforderungsniveau/erhoehtes_anforderungsniveau</code>
             </xsc:anforderungsniveau>
             <xsc:verpflichtungsgrad>
-                <xsc:code>
-                    <code>http://xschule.digital/def/xschule/1.0/code/verpflichtungsgrad/pflichtunterricht</code>
+                <xsc:code listVersionID="2027-01-01">
+                    <code>http://xschule.digital/def/code/xschule/verpflichtungsgrad/pflichtunterricht</code>
                 </xsc:code>
             </xsc:verpflichtungsgrad>
-            <xsc:jahrgangsstufe>
-                <code>http://xschule.digital/def/xschule/1.0/code/jahrgangsstufe/qualifikationsphase_2</code>
+             <xsc:jahrgangsstufe listVersionID="2027-01-01">
+                <code>http://xschule.digital/def/code/xschule/jahrgangsstufe/qualifikationsphase_2</code>
             </xsc:jahrgangsstufe>
-            <xsc:halbjahr>
-                <code>http://xschule.digital/def/xschule/1.0/code/halbjahr/2_halbjahr</code>
+            <xsc:halbjahr listVersionID="2027-01-01">
+                <code>http://xschule.digital/def/code/xschule/halbjahr/2_halbjahr</code>
             </xsc:halbjahr>
             <xsc:note>
                 <xbd:punkte>05</xbd:punkte>
@@ -282,8 +297,8 @@
                     <xbd:schemaURI>http://xbildung.de/def/xbildung/2025-02-04/code/bewertungsschema/de_kmk_abitur_00_05_15</xbd:schemaURI>
                 </xbd:bewertungsschemaPunkte>
             </xsc:note>
-            <xsc:status>
-                <code>http://xschule.digital/def/xschule/1.0/code/kursstatus/bestanden</code>
+           <xsc:status listVersionID="2027-01-01">
+                <code>http://xschule.digital/def/code/xschule/kursstatus/bestanden</code>
             </xsc:status>
             <xsc:berechnungsgrundlage>true</xsc:berechnungsgrundlage>
         </xsc:kurs>
@@ -295,34 +310,34 @@
                 <!-- Englisch -->
             </xsc:fach>
             <xsc:aufgabenfeld>
-                <xsc:code>
-                    <code>http://xschule.digital/def/kmk/1.0/code/aufgabenfeld/slk</code>
+                <xsc:code listVersionID="2027-01-01">
+                    <code>http://xschule.digital/def/code/kmk/aufgabenfeld/slk</code>
                 </xsc:code>
             </xsc:aufgabenfeld>
             <xsc:anforderungsniveau
                 listURI="urn:xschule-digital:xschule:codeliste:anforderungsniveau"
-                listVersionID="1.0">
+                listVersionID="2027">
                 <code>http://xschule.digital/def/xschule/1.0/code/anforderungsniveau/grundlegendes_anforderungsniveau</code>
             </xsc:anforderungsniveau>
             <xsc:verpflichtungsgrad>
-                <xsc:code>
-                    <code>http://xschule.digital/def/xschule/1.0/code/verpflichtungsgrad/pflichtunterricht</code>
+                <xsc:code listVersionID="2027-01-01">
+                    <code>http://xschule.digital/def/code/xschule/verpflichtungsgrad/pflichtunterricht</code>
                 </xsc:code>
-            </xsc:verpflichtungsgrad>
-            <xsc:jahrgangsstufe>
-                <code>http://xschule.digital/def/xschule/1.0/code/jahrgangsstufe/qualifikationsphase_1</code>
+            </xsc:verpflichtungsgrad>            
+            <xsc:jahrgangsstufe listVersionID="2027-01-01">
+                <code>http://xschule.digital/def/code/xschule/jahrgangsstufe/qualifikationsphase_1</code>
             </xsc:jahrgangsstufe>
-            <xsc:halbjahr>
-                <code>http://xschule.digital/def/xschule/1.0/code/halbjahr/1_halbjahr</code>
-            </xsc:halbjahr>
+           <xsc:halbjahr listVersionID="2027-01-01">
+                <code>http://xschule.digital/def/code/xschule/halbjahr/1_halbjahr</code>
+            </xsc:halbjahr>            
             <xsc:note>
                 <xbd:punkte>05</xbd:punkte>
                 <xbd:bewertungsschemaPunkte>
                     <xbd:schemaURI>http://xbildung.de/def/xbildung/2025-02-04/code/bewertungsschema/de_kmk_abitur_00_05_15</xbd:schemaURI>
                 </xbd:bewertungsschemaPunkte>
             </xsc:note>
-            <xsc:status>
-                <code>http://xschule.digital/def/xschule/1.0/code/kursstatus/bestanden</code>
+           <xsc:status listVersionID="2027-01-01">
+                <code>http://xschule.digital/def/code/xschule/kursstatus/bestanden</code>
             </xsc:status>
             <xsc:berechnungsgrundlage>true</xsc:berechnungsgrundlage>
         </xsc:kurs>
@@ -334,8 +349,8 @@
                 <!-- Englisch -->
             </xsc:fach>
             <xsc:aufgabenfeld>
-                <xsc:code>
-                    <code>http://xschule.digital/def/kmk/1.0/code/aufgabenfeld/slk</code>
+                <xsc:code listVersionID="2027-01-01">
+                    <code>http://xschule.digital/def/code/kmk/aufgabenfeld/slk</code>
                 </xsc:code>
             </xsc:aufgabenfeld>
             <xsc:anforderungsniveau
@@ -344,15 +359,15 @@
                 <code>http://xschule.digital/def/xschule/1.0/code/anforderungsniveau/grundlegendes_anforderungsniveau</code>
             </xsc:anforderungsniveau>
             <xsc:verpflichtungsgrad>
-                <xsc:code>
-                    <code>http://xschule.digital/def/xschule/1.0/code/verpflichtungsgrad/pflichtunterricht</code>
+                <xsc:code listVersionID="2027-01-01">
+                    <code>http://xschule.digital/def/code/xschule/verpflichtungsgrad/pflichtunterricht</code>
                 </xsc:code>
             </xsc:verpflichtungsgrad>
-            <xsc:jahrgangsstufe>
-                <code>http://xschule.digital/def/xschule/1.0/code/jahrgangsstufe/qualifikationsphase_1</code>
+              <xsc:jahrgangsstufe listVersionID="2027-01-01">
+                <code>http://xschule.digital/def/code/xschule/jahrgangsstufe/qualifikationsphase_1</code>
             </xsc:jahrgangsstufe>
-            <xsc:halbjahr>
-                <code>http://xschule.digital/def/xschule/1.0/code/halbjahr/2_halbjahr</code>
+             <xsc:halbjahr listVersionID="2027-01-01">
+                <code>http://xschule.digital/def/code/xschule/halbjahr/2_halbjahr</code>
             </xsc:halbjahr>
             <xsc:note>
                 <xbd:punkte>08</xbd:punkte>
@@ -360,8 +375,8 @@
                     <xbd:schemaURI>http://xbildung.de/def/xbildung/2025-02-04/code/bewertungsschema/de_kmk_abitur_00_05_15</xbd:schemaURI>
                 </xbd:bewertungsschemaPunkte>
             </xsc:note>
-            <xsc:status>
-                <code>http://xschule.digital/def/xschule/1.0/code/kursstatus/bestanden</code>
+           <xsc:status listVersionID="2027-01-01">
+                <code>http://xschule.digital/def/code/xschule/kursstatus/bestanden</code>
             </xsc:status>
             <xsc:berechnungsgrundlage>true</xsc:berechnungsgrundlage>
         </xsc:kurs>
@@ -373,8 +388,8 @@
                 <!-- Englisch -->
             </xsc:fach>
             <xsc:aufgabenfeld>
-                <xsc:code>
-                    <code>http://xschule.digital/def/kmk/1.0/code/aufgabenfeld/slk</code>
+                <xsc:code listVersionID="2027-01-01">
+                    <code>http://xschule.digital/def/code/kmk/aufgabenfeld/slk</code>
                 </xsc:code>
             </xsc:aufgabenfeld>
             <xsc:anforderungsniveau
@@ -383,24 +398,24 @@
                 <code>http://xschule.digital/def/xschule/1.0/code/anforderungsniveau/grundlegendes_anforderungsniveau</code>
             </xsc:anforderungsniveau>
             <xsc:verpflichtungsgrad>
-                <xsc:code>
-                    <code>http://xschule.digital/def/xschule/1.0/code/verpflichtungsgrad/pflichtunterricht</code>
+                <xsc:code listVersionID="2027-01-01">
+                    <code>http://xschule.digital/def/code/xschule/verpflichtungsgrad/pflichtunterricht</code>
                 </xsc:code>
             </xsc:verpflichtungsgrad>
-            <xsc:jahrgangsstufe>
-                <code>http://xschule.digital/def/xschule/1.0/code/jahrgangsstufe/qualifikationsphase_2</code>
+              <xsc:jahrgangsstufe listVersionID="2027-01-01">
+                <code>http://xschule.digital/def/code/xschule/jahrgangsstufe/qualifikationsphase_2</code>
             </xsc:jahrgangsstufe>
-            <xsc:halbjahr>
-                <code>http://xschule.digital/def/xschule/1.0/code/halbjahr/1_halbjahr</code>
-            </xsc:halbjahr>
+           <xsc:halbjahr listVersionID="2027-01-01">
+                <code>http://xschule.digital/def/code/xschule/halbjahr/1_halbjahr</code>
+            </xsc:halbjahr>            
             <xsc:note>
                 <xbd:punkte>07</xbd:punkte>
                 <xbd:bewertungsschemaPunkte>
                     <xbd:schemaURI>http://xbildung.de/def/xbildung/2025-02-04/code/bewertungsschema/de_kmk_abitur_00_05_15</xbd:schemaURI>
                 </xbd:bewertungsschemaPunkte>
             </xsc:note>
-            <xsc:status>
-                <code>http://xschule.digital/def/xschule/1.0/code/kursstatus/bestanden</code>
+           <xsc:status listVersionID="2027-01-01">
+                <code>http://xschule.digital/def/code/xschule/kursstatus/bestanden</code>
             </xsc:status>
             <xsc:berechnungsgrundlage>true</xsc:berechnungsgrundlage>
         </xsc:kurs>
@@ -412,8 +427,8 @@
                 <!-- Englisch -->
             </xsc:fach>
             <xsc:aufgabenfeld>
-                <xsc:code>
-                    <code>http://xschule.digital/def/kmk/1.0/code/aufgabenfeld/slk</code>
+                <xsc:code listVersionID="2027-01-01">
+                    <code>http://xschule.digital/def/code/kmk/aufgabenfeld/slk</code>
                 </xsc:code>
             </xsc:aufgabenfeld>
             <xsc:anforderungsniveau
@@ -422,15 +437,15 @@
                 <code>http://xschule.digital/def/xschule/1.0/code/anforderungsniveau/grundlegendes_anforderungsniveau</code>
             </xsc:anforderungsniveau>
             <xsc:verpflichtungsgrad>
-                <xsc:code>
-                    <code>http://xschule.digital/def/xschule/1.0/code/verpflichtungsgrad/pflichtunterricht</code>
+                <xsc:code listVersionID="2027-01-01">
+                    <code>http://xschule.digital/def/code/xschule/verpflichtungsgrad/pflichtunterricht</code>
                 </xsc:code>
             </xsc:verpflichtungsgrad>
-            <xsc:jahrgangsstufe>
-                <code>http://xschule.digital/def/xschule/1.0/code/jahrgangsstufe/qualifikationsphase_2</code>
+             <xsc:jahrgangsstufe listVersionID="2027-01-01">
+                <code>http://xschule.digital/def/code/xschule/jahrgangsstufe/qualifikationsphase_2</code>
             </xsc:jahrgangsstufe>
-            <xsc:halbjahr>
-                <code>http://xschule.digital/def/xschule/1.0/code/halbjahr/2_halbjahr</code>
+             <xsc:halbjahr listVersionID="2027-01-01">
+                <code>http://xschule.digital/def/code/xschule/halbjahr/2_halbjahr</code>
             </xsc:halbjahr>
             <xsc:note>
                 <xbd:punkte>06</xbd:punkte>
@@ -438,8 +453,8 @@
                     <xbd:schemaURI>http://xbildung.de/def/xbildung/2025-02-04/code/bewertungsschema/de_kmk_abitur_00_05_15</xbd:schemaURI>
                 </xbd:bewertungsschemaPunkte>
             </xsc:note>
-            <xsc:status>
-                <code>http://xschule.digital/def/xschule/1.0/code/kursstatus/bestanden</code>
+           <xsc:status listVersionID="2027-01-01">
+                <code>http://xschule.digital/def/code/xschule/kursstatus/bestanden</code>
             </xsc:status>
             <xsc:berechnungsgrundlage>true</xsc:berechnungsgrundlage>
         </xsc:kurs>
@@ -451,8 +466,8 @@
                 <!-- Kunst -->
             </xsc:fach>
             <xsc:aufgabenfeld>
-                <xsc:code>
-                    <code>http://xschule.digital/def/kmk/1.0/code/aufgabenfeld/slk</code>
+                <xsc:code listVersionID="2027-01-01">
+                    <code>http://xschule.digital/def/code/kmk/aufgabenfeld/slk</code>
                 </xsc:code>
             </xsc:aufgabenfeld>
             <xsc:anforderungsniveau
@@ -461,24 +476,24 @@
                 <code>http://xschule.digital/def/xschule/1.0/code/anforderungsniveau/grundlegendes_anforderungsniveau</code>
             </xsc:anforderungsniveau>
             <xsc:verpflichtungsgrad>
-                <xsc:code>
-                    <code>http://xschule.digital/def/xschule/1.0/code/verpflichtungsgrad/wahlpflichtunterricht</code>
+                <xsc:code listVersionID="2027-01-01">
+                    <code>http://xschule.digital/def/code/xschule/verpflichtungsgrad/wahlpflichtunterricht</code>
                 </xsc:code>
             </xsc:verpflichtungsgrad>
-            <xsc:jahrgangsstufe>
-                <code>http://xschule.digital/def/xschule/1.0/code/jahrgangsstufe/qualifikationsphase_1</code>
+             <xsc:jahrgangsstufe listVersionID="2027-01-01">
+                <code>http://xschule.digital/def/code/xschule/jahrgangsstufe/qualifikationsphase_1</code>
             </xsc:jahrgangsstufe>
-            <xsc:halbjahr>
-                <code>http://xschule.digital/def/xschule/1.0/code/halbjahr/1_halbjahr</code>
-            </xsc:halbjahr>
+           <xsc:halbjahr listVersionID="2027-01-01">
+                <code>http://xschule.digital/def/code/xschule/halbjahr/1_halbjahr</code>
+            </xsc:halbjahr>            
             <xsc:note>
                 <xbd:punkte>05</xbd:punkte>
                 <xbd:bewertungsschemaPunkte>
                     <xbd:schemaURI>http://xbildung.de/def/xbildung/2025-02-04/code/bewertungsschema/de_kmk_abitur_00_05_15</xbd:schemaURI>
                 </xbd:bewertungsschemaPunkte>
             </xsc:note>
-            <xsc:status>
-                <code>http://xschule.digital/def/xschule/1.0/code/kursstatus/bestanden</code>
+           <xsc:status listVersionID="2027-01-01">
+                <code>http://xschule.digital/def/code/xschule/kursstatus/bestanden</code>
             </xsc:status>
             <xsc:berechnungsgrundlage>true</xsc:berechnungsgrundlage>
         </xsc:kurs>
@@ -490,8 +505,8 @@
                 <!-- Kunst -->
             </xsc:fach>
             <xsc:aufgabenfeld>
-                <xsc:code>
-                    <code>http://xschule.digital/def/kmk/1.0/code/aufgabenfeld/slk</code>
+                <xsc:code listVersionID="2027-01-01">
+                    <code>http://xschule.digital/def/code/kmk/aufgabenfeld/slk</code>
                 </xsc:code>
             </xsc:aufgabenfeld>
             <xsc:anforderungsniveau
@@ -500,15 +515,15 @@
                 <code>http://xschule.digital/def/xschule/1.0/code/anforderungsniveau/grundlegendes_anforderungsniveau</code>
             </xsc:anforderungsniveau>
             <xsc:verpflichtungsgrad>
-                <xsc:code>
-                    <code>http://xschule.digital/def/xschule/1.0/code/verpflichtungsgrad/wahlpflichtunterricht</code>
+                <xsc:code listVersionID="2027-01-01">
+                    <code>http://xschule.digital/def/code/xschule/verpflichtungsgrad/wahlpflichtunterricht</code>
                 </xsc:code>
             </xsc:verpflichtungsgrad>
-            <xsc:jahrgangsstufe>
-                <code>http://xschule.digital/def/xschule/1.0/code/jahrgangsstufe/qualifikationsphase_1</code>
+             <xsc:jahrgangsstufe listVersionID="2027-01-01">
+                <code>http://xschule.digital/def/code/xschule/jahrgangsstufe/qualifikationsphase_1</code>
             </xsc:jahrgangsstufe>
-            <xsc:halbjahr>
-                <code>http://xschule.digital/def/xschule/1.0/code/halbjahr/2_halbjahr</code>
+             <xsc:halbjahr listVersionID="2027-01-01">
+                <code>http://xschule.digital/def/code/xschule/halbjahr/2_halbjahr</code>
             </xsc:halbjahr>
             <xsc:note>
                 <xbd:punkte>06</xbd:punkte>
@@ -516,8 +531,8 @@
                     <xbd:schemaURI>http://xbildung.de/def/xbildung/2025-02-04/code/bewertungsschema/de_kmk_abitur_00_05_15</xbd:schemaURI>
                 </xbd:bewertungsschemaPunkte>
             </xsc:note>
-            <xsc:status>
-                <code>http://xschule.digital/def/xschule/1.0/code/kursstatus/bestanden</code>
+           <xsc:status listVersionID="2027-01-01">
+                <code>http://xschule.digital/def/code/xschule/kursstatus/bestanden</code>
             </xsc:status>
             <xsc:berechnungsgrundlage>true</xsc:berechnungsgrundlage>
         </xsc:kurs>
@@ -529,8 +544,8 @@
                 <!-- Geographie -->
             </xsc:fach>
             <xsc:aufgabenfeld>
-                <xsc:code>
-                    <code>http://xschule.digital/def/kmk/1.0/code/aufgabenfeld/ges</code>
+                <xsc:code listVersionID="2027-01-01">
+                    <code>http://xschule.digital/def/code/kmk/aufgabenfeld/ges</code>
                 </xsc:code>
             </xsc:aufgabenfeld>
             <xsc:anforderungsniveau
@@ -539,24 +554,24 @@
                 <code>http://xschule.digital/def/xschule/1.0/code/anforderungsniveau/grundlegendes_anforderungsniveau</code>
             </xsc:anforderungsniveau>
             <xsc:verpflichtungsgrad>
-                <xsc:code>
-                    <code>http://xschule.digital/def/xschule/1.0/code/verpflichtungsgrad/pflichtunterricht</code>
+                <xsc:code listVersionID="2027-01-01">
+                    <code>http://xschule.digital/def/code/xschule/verpflichtungsgrad/pflichtunterricht</code>
                 </xsc:code>
-            </xsc:verpflichtungsgrad>
-            <xsc:jahrgangsstufe>
-                <code>http://xschule.digital/def/xschule/1.0/code/jahrgangsstufe/qualifikationsphase_1</code>
+            </xsc:verpflichtungsgrad>             
+             <xsc:jahrgangsstufe listVersionID="2027-01-01">
+                <code>http://xschule.digital/def/code/xschule/jahrgangsstufe/qualifikationsphase_1</code>
             </xsc:jahrgangsstufe>
-            <xsc:halbjahr>
-                <code>http://xschule.digital/def/xschule/1.0/code/halbjahr/1_halbjahr</code>
-            </xsc:halbjahr>
+           <xsc:halbjahr listVersionID="2027-01-01">
+                <code>http://xschule.digital/def/code/xschule/halbjahr/1_halbjahr</code>
+            </xsc:halbjahr>            
             <xsc:note>
                 <xbd:punkte>06</xbd:punkte>
                 <xbd:bewertungsschemaPunkte>
                     <xbd:schemaURI>http://xbildung.de/def/xbildung/2025-02-04/code/bewertungsschema/de_kmk_abitur_00_05_15</xbd:schemaURI>
                 </xbd:bewertungsschemaPunkte>
             </xsc:note>
-            <xsc:status>
-                <code>http://xschule.digital/def/xschule/1.0/code/kursstatus/bestanden</code>
+           <xsc:status listVersionID="2027-01-01">
+                <code>http://xschule.digital/def/code/xschule/kursstatus/bestanden</code>
             </xsc:status>
             <xsc:berechnungsgrundlage>false</xsc:berechnungsgrundlage>
         </xsc:kurs>
@@ -568,8 +583,8 @@
                 <!-- Geographie -->
             </xsc:fach>
             <xsc:aufgabenfeld>
-                <xsc:code>
-                    <code>http://xschule.digital/def/kmk/1.0/code/aufgabenfeld/ges</code>
+                <xsc:code listVersionID="2027-01-01">
+                    <code>http://xschule.digital/def/code/kmk/aufgabenfeld/ges</code>
                 </xsc:code>
             </xsc:aufgabenfeld>
             <xsc:anforderungsniveau
@@ -578,15 +593,15 @@
                 <code>http://xschule.digital/def/xschule/1.0/code/anforderungsniveau/grundlegendes_anforderungsniveau</code>
             </xsc:anforderungsniveau>
             <xsc:verpflichtungsgrad>
-                <xsc:code>
-                    <code>http://xschule.digital/def/xschule/1.0/code/verpflichtungsgrad/pflichtunterricht</code>
+                <xsc:code listVersionID="2027-01-01">
+                    <code>http://xschule.digital/def/code/xschule/verpflichtungsgrad/pflichtunterricht</code>
                 </xsc:code>
             </xsc:verpflichtungsgrad>
-            <xsc:jahrgangsstufe>
-                <code>http://xschule.digital/def/xschule/1.0/code/jahrgangsstufe/qualifikationsphase_1</code>
+              <xsc:jahrgangsstufe listVersionID="2027-01-01">
+                <code>http://xschule.digital/def/code/xschule/jahrgangsstufe/qualifikationsphase_1</code>
             </xsc:jahrgangsstufe>
-            <xsc:halbjahr>
-                <code>http://xschule.digital/def/xschule/1.0/code/halbjahr/2_halbjahr</code>
+             <xsc:halbjahr listVersionID="2027-01-01">
+                <code>http://xschule.digital/def/code/xschule/halbjahr/2_halbjahr</code>
             </xsc:halbjahr>
             <xsc:note>
                 <xbd:punkte>09</xbd:punkte>
@@ -594,8 +609,8 @@
                     <xbd:schemaURI>http://xbildung.de/def/xbildung/2025-02-04/code/bewertungsschema/de_kmk_abitur_00_05_15</xbd:schemaURI>
                 </xbd:bewertungsschemaPunkte>
             </xsc:note>
-            <xsc:status>
-                <code>http://xschule.digital/def/xschule/1.0/code/kursstatus/bestanden</code>
+           <xsc:status listVersionID="2027-01-01">
+                <code>http://xschule.digital/def/code/xschule/kursstatus/bestanden</code>
             </xsc:status>
             <xsc:berechnungsgrundlage>true</xsc:berechnungsgrundlage>
         </xsc:kurs>
@@ -607,8 +622,8 @@
                 <!-- Geographie -->
             </xsc:fach>
             <xsc:aufgabenfeld>
-                <xsc:code>
-                    <code>http://xschule.digital/def/kmk/1.0/code/aufgabenfeld/ges</code>
+                <xsc:code listVersionID="2027-01-01">
+                    <code>http://xschule.digital/def/code/kmk/aufgabenfeld/ges</code>
                 </xsc:code>
             </xsc:aufgabenfeld>
             <xsc:anforderungsniveau
@@ -617,24 +632,24 @@
                 <code>http://xschule.digital/def/xschule/1.0/code/anforderungsniveau/grundlegendes_anforderungsniveau</code>
             </xsc:anforderungsniveau>
             <xsc:verpflichtungsgrad>
-                <xsc:code>
-                    <code>http://xschule.digital/def/xschule/1.0/code/verpflichtungsgrad/pflichtunterricht</code>
+                <xsc:code listVersionID="2027-01-01">
+                    <code>http://xschule.digital/def/code/xschule/verpflichtungsgrad/pflichtunterricht</code>
                 </xsc:code>
             </xsc:verpflichtungsgrad>
-            <xsc:jahrgangsstufe>
-                <code>http://xschule.digital/def/xschule/1.0/code/jahrgangsstufe/qualifikationsphase_2</code>
+              <xsc:jahrgangsstufe listVersionID="2027-01-01">
+                <code>http://xschule.digital/def/code/xschule/jahrgangsstufe/qualifikationsphase_2</code>
             </xsc:jahrgangsstufe>
-            <xsc:halbjahr>
-                <code>http://xschule.digital/def/xschule/1.0/code/halbjahr/1_halbjahr</code>
-            </xsc:halbjahr>
+           <xsc:halbjahr listVersionID="2027-01-01">
+                <code>http://xschule.digital/def/code/xschule/halbjahr/1_halbjahr</code>
+            </xsc:halbjahr>            
             <xsc:note>
                 <xbd:punkte>07</xbd:punkte>
                 <xbd:bewertungsschemaPunkte>
                     <xbd:schemaURI>http://xbildung.de/def/xbildung/2025-02-04/code/bewertungsschema/de_kmk_abitur_00_05_15</xbd:schemaURI>
                 </xbd:bewertungsschemaPunkte>
             </xsc:note>
-            <xsc:status>
-                <code>http://xschule.digital/def/xschule/1.0/code/kursstatus/bestanden</code>
+           <xsc:status listVersionID="2027-01-01">
+                <code>http://xschule.digital/def/code/xschule/kursstatus/bestanden</code>
             </xsc:status>
             <xsc:berechnungsgrundlage>false</xsc:berechnungsgrundlage>
         </xsc:kurs>
@@ -646,8 +661,8 @@
                 <!-- Geographie -->
             </xsc:fach>
             <xsc:aufgabenfeld>
-                <xsc:code>
-                    <code>http://xschule.digital/def/kmk/1.0/code/aufgabenfeld/ges</code>
+                <xsc:code listVersionID="2027-01-01">
+                    <code>http://xschule.digital/def/code/kmk/aufgabenfeld/ges</code>
                 </xsc:code>
             </xsc:aufgabenfeld>
             <xsc:anforderungsniveau
@@ -656,15 +671,15 @@
                 <code>http://xschule.digital/def/xschule/1.0/code/anforderungsniveau/grundlegendes_anforderungsniveau</code>
             </xsc:anforderungsniveau>
             <xsc:verpflichtungsgrad>
-                <xsc:code>
-                    <code>http://xschule.digital/def/xschule/1.0/code/verpflichtungsgrad/pflichtunterricht</code>
+                <xsc:code listVersionID="2027-01-01">
+                    <code>http://xschule.digital/def/code/xschule/verpflichtungsgrad/pflichtunterricht</code>
                 </xsc:code>
             </xsc:verpflichtungsgrad>
-            <xsc:jahrgangsstufe>
-                <code>http://xschule.digital/def/xschule/1.0/code/jahrgangsstufe/qualifikationsphase_2</code>
+              <xsc:jahrgangsstufe listVersionID="2027-01-01">
+                <code>http://xschule.digital/def/code/xschule/jahrgangsstufe/qualifikationsphase_2</code>
             </xsc:jahrgangsstufe>
-            <xsc:halbjahr>
-                <code>http://xschule.digital/def/xschule/1.0/code/halbjahr/2_halbjahr</code>
+             <xsc:halbjahr listVersionID="2027-01-01">
+                <code>http://xschule.digital/def/code/xschule/halbjahr/2_halbjahr</code>
             </xsc:halbjahr>
             <xsc:note>
                 <xbd:punkte>04</xbd:punkte>
@@ -672,8 +687,8 @@
                     <xbd:schemaURI>http://xbildung.de/def/xbildung/2025-02-04/code/bewertungsschema/de_kmk_abitur_00_05_15</xbd:schemaURI>
                 </xbd:bewertungsschemaPunkte>
             </xsc:note>
-            <xsc:status>
-                <code>http://xschule.digital/def/xschule/1.0/code/kursstatus/nicht_bestanden</code>
+            <xsc:status listVersionID="2027-01-01">
+                <code>http://xschule.digital/def/code/xschule/kursstatus/nicht_bestanden</code>
             </xsc:status>
             <xsc:berechnungsgrundlage>false</xsc:berechnungsgrundlage>
         </xsc:kurs>
@@ -685,8 +700,8 @@
                 <!-- Geschichte -->
             </xsc:fach>
             <xsc:aufgabenfeld>
-                <xsc:code>
-                    <code>http://xschule.digital/def/kmk/1.0/code/aufgabenfeld/ges</code>
+                <xsc:code listVersionID="2027-01-01">
+                    <code>http://xschule.digital/def/code/kmk/aufgabenfeld/ges</code>
                 </xsc:code>
             </xsc:aufgabenfeld>
             <xsc:anforderungsniveau
@@ -695,24 +710,24 @@
                 <code>http://xschule.digital/def/xschule/1.0/code/anforderungsniveau/grundlegendes_anforderungsniveau</code>
             </xsc:anforderungsniveau>
             <xsc:verpflichtungsgrad>
-                <xsc:code>
-                    <code>http://xschule.digital/def/xschule/1.0/code/verpflichtungsgrad/pflichtunterricht</code>
+                <xsc:code listVersionID="2027-01-01">
+                    <code>http://xschule.digital/def/code/xschule/verpflichtungsgrad/pflichtunterricht</code>
                 </xsc:code>
             </xsc:verpflichtungsgrad>
-            <xsc:jahrgangsstufe>
-                <code>http://xschule.digital/def/xschule/1.0/code/jahrgangsstufe/qualifikationsphase_2</code>
+              <xsc:jahrgangsstufe listVersionID="2027-01-01">
+                <code>http://xschule.digital/def/code/xschule/jahrgangsstufe/qualifikationsphase_2</code>
             </xsc:jahrgangsstufe>
-            <xsc:halbjahr>
-                <code>http://xschule.digital/def/xschule/1.0/code/halbjahr/1_halbjahr</code>
-            </xsc:halbjahr>
+           <xsc:halbjahr listVersionID="2027-01-01">
+                <code>http://xschule.digital/def/code/xschule/halbjahr/1_halbjahr</code>
+            </xsc:halbjahr>            
             <xsc:note>
                 <xbd:punkte>10</xbd:punkte>
                 <xbd:bewertungsschemaPunkte>
                     <xbd:schemaURI>http://xbildung.de/def/xbildung/2025-02-04/code/bewertungsschema/de_kmk_abitur_00_05_15</xbd:schemaURI>
                 </xbd:bewertungsschemaPunkte>
             </xsc:note>
-            <xsc:status>
-                <code>http://xschule.digital/def/xschule/1.0/code/kursstatus/bestanden</code>
+           <xsc:status listVersionID="2027-01-01">
+                <code>http://xschule.digital/def/code/xschule/kursstatus/bestanden</code>
             </xsc:status>
             <xsc:berechnungsgrundlage>true</xsc:berechnungsgrundlage>
         </xsc:kurs>
@@ -724,8 +739,8 @@
                 <!-- Geschichte -->
             </xsc:fach>
             <xsc:aufgabenfeld>
-                <xsc:code>
-                    <code>http://xschule.digital/def/kmk/1.0/code/aufgabenfeld/ges</code>
+                <xsc:code listVersionID="2027-01-01">
+                    <code>http://xschule.digital/def/code/kmk/aufgabenfeld/ges</code>
                 </xsc:code>
             </xsc:aufgabenfeld>
             <xsc:anforderungsniveau
@@ -734,15 +749,15 @@
                 <code>http://xschule.digital/def/xschule/1.0/code/anforderungsniveau/grundlegendes_anforderungsniveau</code>
             </xsc:anforderungsniveau>
             <xsc:verpflichtungsgrad>
-                <xsc:code>
-                    <code>http://xschule.digital/def/xschule/1.0/code/verpflichtungsgrad/pflichtunterricht</code>
+                <xsc:code listVersionID="2027-01-01">
+                    <code>http://xschule.digital/def/code/xschule/verpflichtungsgrad/pflichtunterricht</code>
                 </xsc:code>
             </xsc:verpflichtungsgrad>
-            <xsc:jahrgangsstufe>
-                <code>http://xschule.digital/def/xschule/1.0/code/jahrgangsstufe/qualifikationsphase_2</code>
+              <xsc:jahrgangsstufe listVersionID="2027-01-01">
+                <code>http://xschule.digital/def/code/xschule/jahrgangsstufe/qualifikationsphase_2</code>
             </xsc:jahrgangsstufe>
-            <xsc:halbjahr>
-                <code>http://xschule.digital/def/xschule/1.0/code/halbjahr/2_halbjahr</code>
+             <xsc:halbjahr listVersionID="2027-01-01">
+                <code>http://xschule.digital/def/code/xschule/halbjahr/2_halbjahr</code>
             </xsc:halbjahr>
             <xsc:note>
                 <xbd:punkte>07</xbd:punkte>
@@ -750,8 +765,8 @@
                     <xbd:schemaURI>http://xbildung.de/def/xbildung/2025-02-04/code/bewertungsschema/de_kmk_abitur_00_05_15</xbd:schemaURI>
                 </xbd:bewertungsschemaPunkte>
             </xsc:note>
-            <xsc:status>
-                <code>http://xschule.digital/def/xschule/1.0/code/kursstatus/bestanden</code>
+           <xsc:status listVersionID="2027-01-01">
+                <code>http://xschule.digital/def/code/xschule/kursstatus/bestanden</code>
             </xsc:status>
             <xsc:berechnungsgrundlage>true</xsc:berechnungsgrundlage>
         </xsc:kurs>
@@ -763,8 +778,8 @@
                 <!-- Sozialwissenschaften -->
             </xsc:fach>
             <xsc:aufgabenfeld>
-                <xsc:code>
-                    <code>http://xschule.digital/def/kmk/1.0/code/aufgabenfeld/ges</code>
+                <xsc:code listVersionID="2027-01-01">
+                    <code>http://xschule.digital/def/code/kmk/aufgabenfeld/ges</code>
                 </xsc:code>
             </xsc:aufgabenfeld>
             <xsc:anforderungsniveau
@@ -773,24 +788,24 @@
                 <code>http://xschule.digital/def/xschule/1.0/code/anforderungsniveau/grundlegendes_anforderungsniveau</code>
             </xsc:anforderungsniveau>
             <xsc:verpflichtungsgrad>
-                <xsc:code>
-                    <code>http://xschule.digital/def/xschule/1.0/code/verpflichtungsgrad/pflichtunterricht</code>
+                <xsc:code listVersionID="2027-01-01">
+                    <code>http://xschule.digital/def/code/xschule/verpflichtungsgrad/pflichtunterricht</code>
                 </xsc:code>
             </xsc:verpflichtungsgrad>
-            <xsc:jahrgangsstufe>
-                <code>http://xschule.digital/def/xschule/1.0/code/jahrgangsstufe/qualifikationsphase_2</code>
+              <xsc:jahrgangsstufe listVersionID="2027-01-01">
+                <code>http://xschule.digital/def/code/xschule/jahrgangsstufe/qualifikationsphase_2</code>
             </xsc:jahrgangsstufe>
-            <xsc:halbjahr>
-                <code>http://xschule.digital/def/xschule/1.0/code/halbjahr/1_halbjahr</code>
-            </xsc:halbjahr>
+           <xsc:halbjahr listVersionID="2027-01-01">
+                <code>http://xschule.digital/def/code/xschule/halbjahr/1_halbjahr</code>
+            </xsc:halbjahr>            
             <xsc:note>
                 <xbd:punkte>10</xbd:punkte>
                 <xbd:bewertungsschemaPunkte>
                     <xbd:schemaURI>http://xbildung.de/def/xbildung/2025-02-04/code/bewertungsschema/de_kmk_abitur_00_05_15</xbd:schemaURI>
                 </xbd:bewertungsschemaPunkte>
             </xsc:note>
-            <xsc:status>
-                <code>http://xschule.digital/def/xschule/1.0/code/kursstatus/bestanden</code>
+           <xsc:status listVersionID="2027-01-01">
+                <code>http://xschule.digital/def/code/xschule/kursstatus/bestanden</code>
             </xsc:status>
             <xsc:berechnungsgrundlage>true</xsc:berechnungsgrundlage>
         </xsc:kurs>
@@ -802,8 +817,8 @@
                 <!-- Sozialwissenschaften -->
             </xsc:fach>
             <xsc:aufgabenfeld>
-                <xsc:code>
-                    <code>http://xschule.digital/def/kmk/1.0/code/aufgabenfeld/ges</code>
+                <xsc:code listVersionID="2027-01-01">
+                    <code>http://xschule.digital/def/code/kmk/aufgabenfeld/ges</code>
                 </xsc:code>
             </xsc:aufgabenfeld>
             <xsc:anforderungsniveau
@@ -812,15 +827,15 @@
                 <code>http://xschule.digital/def/xschule/1.0/code/anforderungsniveau/grundlegendes_anforderungsniveau</code>
             </xsc:anforderungsniveau>
             <xsc:verpflichtungsgrad>
-                <xsc:code>
-                    <code>http://xschule.digital/def/xschule/1.0/code/verpflichtungsgrad/pflichtunterricht</code>
+                <xsc:code listVersionID="2027-01-01">
+                    <code>http://xschule.digital/def/code/xschule/verpflichtungsgrad/pflichtunterricht</code>
                 </xsc:code>
             </xsc:verpflichtungsgrad>
-            <xsc:jahrgangsstufe>
-                <code>http://xschule.digital/def/xschule/1.0/code/jahrgangsstufe/qualifikationsphase_2</code>
+              <xsc:jahrgangsstufe listVersionID="2027-01-01">
+                <code>http://xschule.digital/def/code/xschule/jahrgangsstufe/qualifikationsphase_2</code>
             </xsc:jahrgangsstufe>
-            <xsc:halbjahr>
-                <code>http://xschule.digital/def/xschule/1.0/code/halbjahr/2_halbjahr</code>
+             <xsc:halbjahr listVersionID="2027-01-01">
+                <code>http://xschule.digital/def/code/xschule/halbjahr/2_halbjahr</code>
             </xsc:halbjahr>
             <xsc:note>
                 <xbd:punkte>07</xbd:punkte>
@@ -828,8 +843,8 @@
                     <xbd:schemaURI>http://xbildung.de/def/xbildung/2025-02-04/code/bewertungsschema/de_kmk_abitur_00_05_15</xbd:schemaURI>
                 </xbd:bewertungsschemaPunkte>
             </xsc:note>
-            <xsc:status>
-                <code>http://xschule.digital/def/xschule/1.0/code/kursstatus/bestanden</code>
+           <xsc:status listVersionID="2027-01-01">
+                <code>http://xschule.digital/def/code/xschule/kursstatus/bestanden</code>
             </xsc:status>
             <xsc:berechnungsgrundlage>true</xsc:berechnungsgrundlage>
         </xsc:kurs>
@@ -841,8 +856,8 @@
                 <!-- Erziehungswissenschaft -->
             </xsc:fach>
             <xsc:aufgabenfeld>
-                <xsc:code>
-                    <code>http://xschule.digital/def/kmk/1.0/code/aufgabenfeld/ges</code>
+                <xsc:code listVersionID="2027-01-01">
+                    <code>http://xschule.digital/def/code/kmk/aufgabenfeld/ges</code>
                 </xsc:code>
             </xsc:aufgabenfeld>
             <xsc:anforderungsniveau
@@ -851,24 +866,24 @@
                 <code>http://xschule.digital/def/xschule/1.0/code/anforderungsniveau/erhoehtes_anforderungsniveau</code>
             </xsc:anforderungsniveau>
             <xsc:verpflichtungsgrad>
-                <xsc:code>
-                    <code>http://xschule.digital/def/xschule/1.0/code/verpflichtungsgrad/wahlpflichtunterricht</code>
+                <xsc:code listVersionID="2027-01-01">
+                    <code>http://xschule.digital/def/code/xschule/verpflichtungsgrad/wahlpflichtunterricht</code>
                 </xsc:code>
             </xsc:verpflichtungsgrad>
-            <xsc:jahrgangsstufe>
-                <code>http://xschule.digital/def/xschule/1.0/code/jahrgangsstufe/qualifikationsphase_1</code>
+             <xsc:jahrgangsstufe listVersionID="2027-01-01">
+                <code>http://xschule.digital/def/code/xschule/jahrgangsstufe/qualifikationsphase_1</code>
             </xsc:jahrgangsstufe>
-            <xsc:halbjahr>
-                <code>http://xschule.digital/def/xschule/1.0/code/halbjahr/1_halbjahr</code>
-            </xsc:halbjahr>
+           <xsc:halbjahr listVersionID="2027-01-01">
+                <code>http://xschule.digital/def/code/xschule/halbjahr/1_halbjahr</code>
+            </xsc:halbjahr>            
             <xsc:note>
                 <xbd:punkte>12</xbd:punkte>
                 <xbd:bewertungsschemaPunkte>
                     <xbd:schemaURI>http://xbildung.de/def/xbildung/2025-02-04/code/bewertungsschema/de_kmk_abitur_00_05_15</xbd:schemaURI>
                 </xbd:bewertungsschemaPunkte>
             </xsc:note>
-            <xsc:status>
-                <code>http://xschule.digital/def/xschule/1.0/code/kursstatus/bestanden</code>
+           <xsc:status listVersionID="2027-01-01">
+                <code>http://xschule.digital/def/code/xschule/kursstatus/bestanden</code>
             </xsc:status>
             <xsc:berechnungsgrundlage>true</xsc:berechnungsgrundlage>
         </xsc:kurs>
@@ -880,8 +895,8 @@
                 <!-- Erziehungswissenschaft -->
             </xsc:fach>
             <xsc:aufgabenfeld>
-                <xsc:code>
-                    <code>http://xschule.digital/def/kmk/1.0/code/aufgabenfeld/ges</code>
+                <xsc:code listVersionID="2027-01-01">
+                    <code>http://xschule.digital/def/code/kmk/aufgabenfeld/ges</code>
                 </xsc:code>
             </xsc:aufgabenfeld>
             <xsc:anforderungsniveau
@@ -890,15 +905,15 @@
                 <code>http://xschule.digital/def/xschule/1.0/code/anforderungsniveau/erhoehtes_anforderungsniveau</code>
             </xsc:anforderungsniveau>
             <xsc:verpflichtungsgrad>
-                <xsc:code>
-                    <code>http://xschule.digital/def/xschule/1.0/code/verpflichtungsgrad/wahlpflichtunterricht</code>
+                <xsc:code listVersionID="2027-01-01">
+                    <code>http://xschule.digital/def/code/xschule/verpflichtungsgrad/wahlpflichtunterricht</code>
                 </xsc:code>
             </xsc:verpflichtungsgrad>
-            <xsc:jahrgangsstufe>
-                <code>http://xschule.digital/def/xschule/1.0/code/jahrgangsstufe/qualifikationsphase_1</code>
+             <xsc:jahrgangsstufe listVersionID="2027-01-01">
+                <code>http://xschule.digital/def/code/xschule/jahrgangsstufe/qualifikationsphase_1</code>
             </xsc:jahrgangsstufe>
-            <xsc:halbjahr>
-                <code>http://xschule.digital/def/xschule/1.0/code/halbjahr/2_halbjahr</code>
+             <xsc:halbjahr listVersionID="2027-01-01">
+                <code>http://xschule.digital/def/code/xschule/halbjahr/2_halbjahr</code>
             </xsc:halbjahr>
             <xsc:note>
                 <xbd:punkte>08</xbd:punkte>
@@ -906,8 +921,8 @@
                     <xbd:schemaURI>http://xbildung.de/def/xbildung/2025-02-04/code/bewertungsschema/de_kmk_abitur_00_05_15</xbd:schemaURI>
                 </xbd:bewertungsschemaPunkte>
             </xsc:note>
-            <xsc:status>
-                <code>http://xschule.digital/def/xschule/1.0/code/kursstatus/bestanden</code>
+           <xsc:status listVersionID="2027-01-01">
+                <code>http://xschule.digital/def/code/xschule/kursstatus/bestanden</code>
             </xsc:status>
             <xsc:berechnungsgrundlage>true</xsc:berechnungsgrundlage>
         </xsc:kurs>
@@ -919,8 +934,8 @@
                 <!-- Erziehungswissenschaft -->
             </xsc:fach>
             <xsc:aufgabenfeld>
-                <xsc:code>
-                    <code>http://xschule.digital/def/kmk/1.0/code/aufgabenfeld/ges</code>
+                <xsc:code listVersionID="2027-01-01">
+                    <code>http://xschule.digital/def/code/kmk/aufgabenfeld/ges</code>
                 </xsc:code>
             </xsc:aufgabenfeld>
             <xsc:anforderungsniveau
@@ -929,24 +944,24 @@
                 <code>http://xschule.digital/def/xschule/1.0/code/anforderungsniveau/erhoehtes_anforderungsniveau</code>
             </xsc:anforderungsniveau>
             <xsc:verpflichtungsgrad>
-                <xsc:code>
-                    <code>http://xschule.digital/def/xschule/1.0/code/verpflichtungsgrad/wahlpflichtunterricht</code>
+                <xsc:code listVersionID="2027-01-01">
+                    <code>http://xschule.digital/def/code/xschule/verpflichtungsgrad/wahlpflichtunterricht</code>
                 </xsc:code>
             </xsc:verpflichtungsgrad>
-            <xsc:jahrgangsstufe>
-                <code>http://xschule.digital/def/xschule/1.0/code/jahrgangsstufe/qualifikationsphase_2</code>
+             <xsc:jahrgangsstufe listVersionID="2027-01-01">
+                <code>http://xschule.digital/def/code/xschule/jahrgangsstufe/qualifikationsphase_2</code>
             </xsc:jahrgangsstufe>
-            <xsc:halbjahr>
-                <code>http://xschule.digital/def/xschule/1.0/code/halbjahr/1_halbjahr</code>
-            </xsc:halbjahr>
+           <xsc:halbjahr listVersionID="2027-01-01">
+                <code>http://xschule.digital/def/code/xschule/halbjahr/1_halbjahr</code>
+            </xsc:halbjahr>           
             <xsc:note>
                 <xbd:punkte>08</xbd:punkte>
                 <xbd:bewertungsschemaPunkte>
                     <xbd:schemaURI>http://xbildung.de/def/xbildung/2025-02-04/code/bewertungsschema/de_kmk_abitur_00_05_15</xbd:schemaURI>
                 </xbd:bewertungsschemaPunkte>
             </xsc:note>
-            <xsc:status>
-                <code>http://xschule.digital/def/xschule/1.0/code/kursstatus/bestanden</code>
+           <xsc:status listVersionID="2027-01-01">
+                <code>http://xschule.digital/def/code/xschule/kursstatus/bestanden</code>
             </xsc:status>
             <xsc:berechnungsgrundlage>true</xsc:berechnungsgrundlage>
         </xsc:kurs>
@@ -958,8 +973,8 @@
                 <!-- Erziehungswissenschaft -->
             </xsc:fach>
             <xsc:aufgabenfeld>
-                <xsc:code>
-                    <code>http://xschule.digital/def/kmk/1.0/code/aufgabenfeld/ges</code>
+                <xsc:code listVersionID="2027-01-01">
+                    <code>http://xschule.digital/def/code/kmk/aufgabenfeld/ges</code>
                 </xsc:code>
             </xsc:aufgabenfeld>
             <xsc:anforderungsniveau
@@ -968,15 +983,15 @@
                 <code>http://xschule.digital/def/xschule/1.0/code/anforderungsniveau/erhoehtes_anforderungsniveau</code>
             </xsc:anforderungsniveau>
             <xsc:verpflichtungsgrad>
-                <xsc:code>
-                    <code>http://xschule.digital/def/xschule/1.0/code/verpflichtungsgrad/wahlpflichtunterricht</code>
+                <xsc:code listVersionID="2027-01-01">
+                    <code>http://xschule.digital/def/code/xschule/verpflichtungsgrad/wahlpflichtunterricht</code>
                 </xsc:code>
             </xsc:verpflichtungsgrad>
-            <xsc:jahrgangsstufe>
-                <code>http://xschule.digital/def/xschule/1.0/code/jahrgangsstufe/qualifikationsphase_2</code>
+             <xsc:jahrgangsstufe listVersionID="2027-01-01">
+                <code>http://xschule.digital/def/code/xschule/jahrgangsstufe/qualifikationsphase_2</code>
             </xsc:jahrgangsstufe>
-            <xsc:halbjahr>
-                <code>http://xschule.digital/def/xschule/1.0/code/halbjahr/2_halbjahr</code>
+             <xsc:halbjahr listVersionID="2027-01-01">
+                <code>http://xschule.digital/def/code/xschule/halbjahr/2_halbjahr</code>
             </xsc:halbjahr>
             <xsc:note>
                 <xbd:punkte>07</xbd:punkte>
@@ -984,8 +999,8 @@
                     <xbd:schemaURI>http://xbildung.de/def/xbildung/2025-02-04/code/bewertungsschema/de_kmk_abitur_00_05_15</xbd:schemaURI>
                 </xbd:bewertungsschemaPunkte>
             </xsc:note>
-            <xsc:status>
-                <code>http://xschule.digital/def/xschule/1.0/code/kursstatus/bestanden</code>
+           <xsc:status listVersionID="2027-01-01">
+                <code>http://xschule.digital/def/code/xschule/kursstatus/bestanden</code>
             </xsc:status>
             <xsc:berechnungsgrundlage>true</xsc:berechnungsgrundlage>
         </xsc:kurs>
@@ -997,8 +1012,8 @@
                 <!-- Mathematik -->
             </xsc:fach>
             <xsc:aufgabenfeld>
-                <xsc:code>
-                    <code>http://xschule.digital/def/kmk/1.0/code/aufgabenfeld/mnt</code>
+                <xsc:code listVersionID="2027-01-01">
+                    <code>http://xschule.digital/def/code/kmk/aufgabenfeld/mnt</code>
                 </xsc:code>
             </xsc:aufgabenfeld>
             <xsc:anforderungsniveau
@@ -1007,15 +1022,54 @@
                 <code>http://xschule.digital/def/xschule/1.0/code/anforderungsniveau/grundlegendes_anforderungsniveau</code>
             </xsc:anforderungsniveau>
             <xsc:verpflichtungsgrad>
-                <xsc:code>
-                    <code>http://xschule.digital/def/xschule/1.0/code/verpflichtungsgrad/pflichtunterricht</code>
+                <xsc:code listVersionID="2027-01-01">
+                    <code>http://xschule.digital/def/code/xschule/verpflichtungsgrad/pflichtunterricht</code>
                 </xsc:code>
             </xsc:verpflichtungsgrad>
-            <xsc:jahrgangsstufe>
-                <code>http://xschule.digital/def/xschule/1.0/code/jahrgangsstufe/qualifikationsphase_1</code>
+              <xsc:jahrgangsstufe listVersionID="2027-01-01">
+                <code>http://xschule.digital/def/code/xschule/jahrgangsstufe/qualifikationsphase_1</code>
             </xsc:jahrgangsstufe>
-            <xsc:halbjahr>
-                <code>http://xschule.digital/def/xschule/1.0/code/halbjahr/1_halbjahr</code>
+           <xsc:halbjahr listVersionID="2027-01-01">
+                <code>http://xschule.digital/def/code/xschule/halbjahr/1_halbjahr</code>
+            </xsc:halbjahr>            
+            <xsc:note>
+                <xbd:punkte>04</xbd:punkte>
+                <xbd:bewertungsschemaPunkte>
+                    <xbd:schemaURI>http://xbildung.de/def/xbildung/2025-02-04/code/bewertungsschema/de_kmk_abitur_00_05_15</xbd:schemaURI>
+                </xbd:bewertungsschemaPunkte>
+            </xsc:note>
+            <xsc:status listVersionID="2027-01-01">
+                <code>http://xschule.digital/def/code/xschule/kursstatus/nicht_bestanden</code>
+            </xsc:status>
+            <xsc:berechnungsgrundlage>true</xsc:berechnungsgrundlage>
+        </xsc:kurs>
+
+        <xsc:kurs>
+            <xsc:bezeichnung>Mathematik</xsc:bezeichnung>
+            <xsc:fach listURI="urn:xschule-digital:xschule:codeliste:abiturfachdigital" listVersionID="2026">
+                <code>http://xschule.digital/def/xschule/2026/code/abiturfachdigital/740</code>
+                <!-- Mathematik -->
+            </xsc:fach>
+            <xsc:aufgabenfeld>
+                <xsc:code listVersionID="2027-01-01">
+                    <code>http://xschule.digital/def/code/kmk/aufgabenfeld/mnt</code>
+                </xsc:code>
+            </xsc:aufgabenfeld>
+            <xsc:anforderungsniveau
+                listURI="urn:xschule-digital:xschule:codeliste:anforderungsniveau"
+                listVersionID="1.0">
+                <code>http://xschule.digital/def/xschule/1.0/code/anforderungsniveau/grundlegendes_anforderungsniveau</code>
+            </xsc:anforderungsniveau>
+            <xsc:verpflichtungsgrad>
+                <xsc:code listVersionID="2027-01-01">
+                    <code>http://xschule.digital/def/code/xschule/verpflichtungsgrad/pflichtunterricht</code>
+                </xsc:code>
+            </xsc:verpflichtungsgrad>
+              <xsc:jahrgangsstufe listVersionID="2027-01-01">
+                <code>http://xschule.digital/def/code/xschule/jahrgangsstufe/qualifikationsphase_1</code>
+            </xsc:jahrgangsstufe>
+             <xsc:halbjahr listVersionID="2027-01-01">
+                <code>http://xschule.digital/def/code/xschule/halbjahr/2_halbjahr</code>
             </xsc:halbjahr>
             <xsc:note>
                 <xbd:punkte>04</xbd:punkte>
@@ -1023,8 +1077,8 @@
                     <xbd:schemaURI>http://xbildung.de/def/xbildung/2025-02-04/code/bewertungsschema/de_kmk_abitur_00_05_15</xbd:schemaURI>
                 </xbd:bewertungsschemaPunkte>
             </xsc:note>
-            <xsc:status>
-                <code>http://xschule.digital/def/xschule/1.0/code/kursstatus/nicht_bestanden</code>
+            <xsc:status listVersionID="2027-01-01">
+                <code>http://xschule.digital/def/code/xschule/kursstatus/nicht_bestanden</code>
             </xsc:status>
             <xsc:berechnungsgrundlage>true</xsc:berechnungsgrundlage>
         </xsc:kurs>
@@ -1036,8 +1090,8 @@
                 <!-- Mathematik -->
             </xsc:fach>
             <xsc:aufgabenfeld>
-                <xsc:code>
-                    <code>http://xschule.digital/def/kmk/1.0/code/aufgabenfeld/mnt</code>
+                <xsc:code listVersionID="2027-01-01">
+                    <code>http://xschule.digital/def/code/kmk/aufgabenfeld/mnt</code>
                 </xsc:code>
             </xsc:aufgabenfeld>
             <xsc:anforderungsniveau
@@ -1046,24 +1100,24 @@
                 <code>http://xschule.digital/def/xschule/1.0/code/anforderungsniveau/grundlegendes_anforderungsniveau</code>
             </xsc:anforderungsniveau>
             <xsc:verpflichtungsgrad>
-                <xsc:code>
-                    <code>http://xschule.digital/def/xschule/1.0/code/verpflichtungsgrad/pflichtunterricht</code>
+                <xsc:code listVersionID="2027-01-01">
+                    <code>http://xschule.digital/def/code/xschule/verpflichtungsgrad/pflichtunterricht</code>
                 </xsc:code>
             </xsc:verpflichtungsgrad>
-            <xsc:jahrgangsstufe>
-                <code>http://xschule.digital/def/xschule/1.0/code/jahrgangsstufe/qualifikationsphase_1</code>
+              <xsc:jahrgangsstufe listVersionID="2027-01-01">
+                <code>http://xschule.digital/def/code/xschule/jahrgangsstufe/qualifikationsphase_2</code>
             </xsc:jahrgangsstufe>
-            <xsc:halbjahr>
-                <code>http://xschule.digital/def/xschule/1.0/code/halbjahr/2_halbjahr</code>
-            </xsc:halbjahr>
+           <xsc:halbjahr listVersionID="2027-01-01">
+                <code>http://xschule.digital/def/code/xschule/halbjahr/1_halbjahr</code>
+            </xsc:halbjahr>            
             <xsc:note>
-                <xbd:punkte>04</xbd:punkte>
+                <xbd:punkte>05</xbd:punkte>
                 <xbd:bewertungsschemaPunkte>
                     <xbd:schemaURI>http://xbildung.de/def/xbildung/2025-02-04/code/bewertungsschema/de_kmk_abitur_00_05_15</xbd:schemaURI>
                 </xbd:bewertungsschemaPunkte>
             </xsc:note>
-            <xsc:status>
-                <code>http://xschule.digital/def/xschule/1.0/code/kursstatus/nicht_bestanden</code>
+           <xsc:status listVersionID="2027-01-01">
+                <code>http://xschule.digital/def/code/xschule/kursstatus/bestanden</code>
             </xsc:status>
             <xsc:berechnungsgrundlage>true</xsc:berechnungsgrundlage>
         </xsc:kurs>
@@ -1075,8 +1129,8 @@
                 <!-- Mathematik -->
             </xsc:fach>
             <xsc:aufgabenfeld>
-                <xsc:code>
-                    <code>http://xschule.digital/def/kmk/1.0/code/aufgabenfeld/mnt</code>
+                <xsc:code listVersionID="2027-01-01">
+                    <code>http://xschule.digital/def/code/kmk/aufgabenfeld/mnt</code>
                 </xsc:code>
             </xsc:aufgabenfeld>
             <xsc:anforderungsniveau
@@ -1085,15 +1139,15 @@
                 <code>http://xschule.digital/def/xschule/1.0/code/anforderungsniveau/grundlegendes_anforderungsniveau</code>
             </xsc:anforderungsniveau>
             <xsc:verpflichtungsgrad>
-                <xsc:code>
-                    <code>http://xschule.digital/def/xschule/1.0/code/verpflichtungsgrad/pflichtunterricht</code>
+                <xsc:code listVersionID="2027-01-01">
+                    <code>http://xschule.digital/def/code/xschule/verpflichtungsgrad/pflichtunterricht</code>
                 </xsc:code>
             </xsc:verpflichtungsgrad>
-            <xsc:jahrgangsstufe>
-                <code>http://xschule.digital/def/xschule/1.0/code/jahrgangsstufe/qualifikationsphase_2</code>
+              <xsc:jahrgangsstufe listVersionID="2027-01-01">
+                <code>http://xschule.digital/def/code/xschule/jahrgangsstufe/qualifikationsphase_2</code>
             </xsc:jahrgangsstufe>
-            <xsc:halbjahr>
-                <code>http://xschule.digital/def/xschule/1.0/code/halbjahr/1_halbjahr</code>
+             <xsc:halbjahr listVersionID="2027-01-01">
+                <code>http://xschule.digital/def/code/xschule/halbjahr/2_halbjahr</code>
             </xsc:halbjahr>
             <xsc:note>
                 <xbd:punkte>05</xbd:punkte>
@@ -1101,47 +1155,8 @@
                     <xbd:schemaURI>http://xbildung.de/def/xbildung/2025-02-04/code/bewertungsschema/de_kmk_abitur_00_05_15</xbd:schemaURI>
                 </xbd:bewertungsschemaPunkte>
             </xsc:note>
-            <xsc:status>
-                <code>http://xschule.digital/def/xschule/1.0/code/kursstatus/bestanden</code>
-            </xsc:status>
-            <xsc:berechnungsgrundlage>true</xsc:berechnungsgrundlage>
-        </xsc:kurs>
-
-        <xsc:kurs>
-            <xsc:bezeichnung>Mathematik</xsc:bezeichnung>
-            <xsc:fach listURI="urn:xschule-digital:xschule:codeliste:abiturfachdigital" listVersionID="2026">
-                <code>http://xschule.digital/def/xschule/2026/code/abiturfachdigital/740</code>
-                <!-- Mathematik -->
-            </xsc:fach>
-            <xsc:aufgabenfeld>
-                <xsc:code>
-                    <code>http://xschule.digital/def/kmk/1.0/code/aufgabenfeld/mnt</code>
-                </xsc:code>
-            </xsc:aufgabenfeld>
-            <xsc:anforderungsniveau
-                listURI="urn:xschule-digital:xschule:codeliste:anforderungsniveau"
-                listVersionID="1.0">
-                <code>http://xschule.digital/def/xschule/1.0/code/anforderungsniveau/grundlegendes_anforderungsniveau</code>
-            </xsc:anforderungsniveau>
-            <xsc:verpflichtungsgrad>
-                <xsc:code>
-                    <code>http://xschule.digital/def/xschule/1.0/code/verpflichtungsgrad/pflichtunterricht</code>
-                </xsc:code>
-            </xsc:verpflichtungsgrad>
-            <xsc:jahrgangsstufe>
-                <code>http://xschule.digital/def/xschule/1.0/code/jahrgangsstufe/qualifikationsphase_2</code>
-            </xsc:jahrgangsstufe>
-            <xsc:halbjahr>
-                <code>http://xschule.digital/def/xschule/1.0/code/halbjahr/2_halbjahr</code>
-            </xsc:halbjahr>
-            <xsc:note>
-                <xbd:punkte>05</xbd:punkte>
-                <xbd:bewertungsschemaPunkte>
-                    <xbd:schemaURI>http://xbildung.de/def/xbildung/2025-02-04/code/bewertungsschema/de_kmk_abitur_00_05_15</xbd:schemaURI>
-                </xbd:bewertungsschemaPunkte>
-            </xsc:note>
-            <xsc:status>
-                <code>http://xschule.digital/def/xschule/1.0/code/kursstatus/bestanden</code>
+           <xsc:status listVersionID="2027-01-01">
+                <code>http://xschule.digital/def/code/xschule/kursstatus/bestanden</code>
             </xsc:status>
             <xsc:berechnungsgrundlage>true</xsc:berechnungsgrundlage>
         </xsc:kurs>
@@ -1153,8 +1168,8 @@
                 <!-- Biologie -->
             </xsc:fach>
             <xsc:aufgabenfeld>
-                <xsc:code>
-                    <code>http://xschule.digital/def/kmk/1.0/code/aufgabenfeld/mnt</code>
+                <xsc:code listVersionID="2027-01-01">
+                    <code>http://xschule.digital/def/code/kmk/aufgabenfeld/mnt</code>
                 </xsc:code>
             </xsc:aufgabenfeld>
             <xsc:anforderungsniveau
@@ -1163,24 +1178,24 @@
                 <code>http://xschule.digital/def/xschule/1.0/code/anforderungsniveau/grundlegendes_anforderungsniveau</code>
             </xsc:anforderungsniveau>
             <xsc:verpflichtungsgrad>
-                <xsc:code>
-                    <code>http://xschule.digital/def/xschule/1.0/code/verpflichtungsgrad/pflichtunterricht</code>
+                <xsc:code listVersionID="2027-01-01">
+                    <code>http://xschule.digital/def/code/xschule/verpflichtungsgrad/pflichtunterricht</code>
                 </xsc:code>
             </xsc:verpflichtungsgrad>
-            <xsc:jahrgangsstufe>
-                <code>http://xschule.digital/def/xschule/1.0/code/jahrgangsstufe/qualifikationsphase_1</code>
+              <xsc:jahrgangsstufe listVersionID="2027-01-01">
+                <code>http://xschule.digital/def/code/xschule/jahrgangsstufe/qualifikationsphase_1</code>
             </xsc:jahrgangsstufe>
-            <xsc:halbjahr>
-                <code>http://xschule.digital/def/xschule/1.0/code/halbjahr/1_halbjahr</code>
-            </xsc:halbjahr>
+           <xsc:halbjahr listVersionID="2027-01-01">
+                <code>http://xschule.digital/def/code/xschule/halbjahr/1_halbjahr</code>
+            </xsc:halbjahr>            
             <xsc:note>
                 <xbd:punkte>04</xbd:punkte>
                 <xbd:bewertungsschemaPunkte>
                     <xbd:schemaURI>http://xbildung.de/def/xbildung/2025-02-04/code/bewertungsschema/de_kmk_abitur_00_05_15</xbd:schemaURI>
                 </xbd:bewertungsschemaPunkte>
             </xsc:note>
-            <xsc:status>
-                <code>http://xschule.digital/def/xschule/1.0/code/kursstatus/nicht_bestanden</code>
+            <xsc:status listVersionID="2027-01-01">
+                <code>http://xschule.digital/def/code/xschule/kursstatus/nicht_bestanden</code>
             </xsc:status>
             <xsc:berechnungsgrundlage>false</xsc:berechnungsgrundlage>
         </xsc:kurs>
@@ -1192,8 +1207,8 @@
                 <!-- Biologie -->
             </xsc:fach>
             <xsc:aufgabenfeld>
-                <xsc:code>
-                    <code>http://xschule.digital/def/kmk/1.0/code/aufgabenfeld/mnt</code>
+                <xsc:code listVersionID="2027-01-01">
+                    <code>http://xschule.digital/def/code/kmk/aufgabenfeld/mnt</code>
                 </xsc:code>
             </xsc:aufgabenfeld>
             <xsc:anforderungsniveau
@@ -1202,15 +1217,15 @@
                 <code>http://xschule.digital/def/xschule/1.0/code/anforderungsniveau/grundlegendes_anforderungsniveau</code>
             </xsc:anforderungsniveau>
             <xsc:verpflichtungsgrad>
-                <xsc:code>
-                    <code>http://xschule.digital/def/xschule/1.0/code/verpflichtungsgrad/pflichtunterricht</code>
+                <xsc:code listVersionID="2027-01-01">
+                    <code>http://xschule.digital/def/code/xschule/verpflichtungsgrad/pflichtunterricht</code>
                 </xsc:code>
             </xsc:verpflichtungsgrad>
-            <xsc:jahrgangsstufe>
-                <code>http://xschule.digital/def/xschule/1.0/code/jahrgangsstufe/qualifikationsphase_1</code>
+              <xsc:jahrgangsstufe listVersionID="2027-01-01">
+                <code>http://xschule.digital/def/code/xschule/jahrgangsstufe/qualifikationsphase_1</code>
             </xsc:jahrgangsstufe>
-            <xsc:halbjahr>
-                <code>http://xschule.digital/def/xschule/1.0/code/halbjahr/2_halbjahr</code>
+             <xsc:halbjahr listVersionID="2027-01-01">
+                <code>http://xschule.digital/def/code/xschule/halbjahr/2_halbjahr</code>
             </xsc:halbjahr>
             <xsc:note>
                 <xbd:punkte>05</xbd:punkte>
@@ -1218,8 +1233,8 @@
                     <xbd:schemaURI>http://xbildung.de/def/xbildung/2025-02-04/code/bewertungsschema/de_kmk_abitur_00_05_15</xbd:schemaURI>
                 </xbd:bewertungsschemaPunkte>
             </xsc:note>
-            <xsc:status>
-                <code>http://xschule.digital/def/xschule/1.0/code/kursstatus/bestanden</code>
+           <xsc:status listVersionID="2027-01-01">
+                <code>http://xschule.digital/def/code/xschule/kursstatus/bestanden</code>
             </xsc:status>
             <xsc:berechnungsgrundlage>false</xsc:berechnungsgrundlage>
         </xsc:kurs>
@@ -1231,8 +1246,8 @@
                 <!-- Biologie -->
             </xsc:fach>
             <xsc:aufgabenfeld>
-                <xsc:code>
-                    <code>http://xschule.digital/def/kmk/1.0/code/aufgabenfeld/mnt</code>
+                <xsc:code listVersionID="2027-01-01">
+                    <code>http://xschule.digital/def/code/kmk/aufgabenfeld/mnt</code>
                 </xsc:code>
             </xsc:aufgabenfeld>
             <xsc:anforderungsniveau
@@ -1241,24 +1256,24 @@
                 <code>http://xschule.digital/def/xschule/1.0/code/anforderungsniveau/grundlegendes_anforderungsniveau</code>
             </xsc:anforderungsniveau>
             <xsc:verpflichtungsgrad>
-                <xsc:code>
-                    <code>http://xschule.digital/def/xschule/1.0/code/verpflichtungsgrad/pflichtunterricht</code>
+                <xsc:code listVersionID="2027-01-01">
+                    <code>http://xschule.digital/def/code/xschule/verpflichtungsgrad/pflichtunterricht</code>
                 </xsc:code>
             </xsc:verpflichtungsgrad>
-            <xsc:jahrgangsstufe>
-                <code>http://xschule.digital/def/xschule/1.0/code/jahrgangsstufe/qualifikationsphase_2</code>
+              <xsc:jahrgangsstufe listVersionID="2027-01-01">
+                <code>http://xschule.digital/def/code/xschule/jahrgangsstufe/qualifikationsphase_2</code>
             </xsc:jahrgangsstufe>
-            <xsc:halbjahr>
-                <code>http://xschule.digital/def/xschule/1.0/code/halbjahr/1_halbjahr</code>
-            </xsc:halbjahr>
+           <xsc:halbjahr listVersionID="2027-01-01">
+                <code>http://xschule.digital/def/code/xschule/halbjahr/1_halbjahr</code>
+            </xsc:halbjahr>            
             <xsc:note>
                 <xbd:punkte>08</xbd:punkte>
                 <xbd:bewertungsschemaPunkte>
                     <xbd:schemaURI>http://xbildung.de/def/xbildung/2025-02-04/code/bewertungsschema/de_kmk_abitur_00_05_15</xbd:schemaURI>
                 </xbd:bewertungsschemaPunkte>
             </xsc:note>
-            <xsc:status>
-                <code>http://xschule.digital/def/xschule/1.0/code/kursstatus/bestanden</code>
+           <xsc:status listVersionID="2027-01-01">
+                <code>http://xschule.digital/def/code/xschule/kursstatus/bestanden</code>
             </xsc:status>
             <xsc:berechnungsgrundlage>true</xsc:berechnungsgrundlage>
         </xsc:kurs>
@@ -1270,8 +1285,8 @@
                 <!-- Biologie -->
             </xsc:fach>
             <xsc:aufgabenfeld>
-                <xsc:code>
-                    <code>http://xschule.digital/def/kmk/1.0/code/aufgabenfeld/mnt</code>
+                <xsc:code listVersionID="2027-01-01">
+                    <code>http://xschule.digital/def/code/kmk/aufgabenfeld/mnt</code>
                 </xsc:code>
             </xsc:aufgabenfeld>
             <xsc:anforderungsniveau
@@ -1280,15 +1295,15 @@
                 <code>http://xschule.digital/def/xschule/1.0/code/anforderungsniveau/grundlegendes_anforderungsniveau</code>
             </xsc:anforderungsniveau>
             <xsc:verpflichtungsgrad>
-                <xsc:code>
-                    <code>http://xschule.digital/def/xschule/1.0/code/verpflichtungsgrad/pflichtunterricht</code>
+                <xsc:code listVersionID="2027-01-01">
+                    <code>http://xschule.digital/def/code/xschule/verpflichtungsgrad/pflichtunterricht</code>
                 </xsc:code>
             </xsc:verpflichtungsgrad>
-            <xsc:jahrgangsstufe>
-                <code>http://xschule.digital/def/xschule/1.0/code/jahrgangsstufe/qualifikationsphase_2</code>
+              <xsc:jahrgangsstufe listVersionID="2027-01-01">
+                <code>http://xschule.digital/def/code/xschule/jahrgangsstufe/qualifikationsphase_2</code>
             </xsc:jahrgangsstufe>
-            <xsc:halbjahr>
-                <code>http://xschule.digital/def/xschule/1.0/code/halbjahr/2_halbjahr</code>
+             <xsc:halbjahr listVersionID="2027-01-01">
+                <code>http://xschule.digital/def/code/xschule/halbjahr/2_halbjahr</code>
             </xsc:halbjahr>
             <xsc:note>
                 <xbd:punkte>07</xbd:punkte>
@@ -1296,8 +1311,8 @@
                     <xbd:schemaURI>http://xbildung.de/def/xbildung/2025-02-04/code/bewertungsschema/de_kmk_abitur_00_05_15</xbd:schemaURI>
                 </xbd:bewertungsschemaPunkte>
             </xsc:note>
-            <xsc:status>
-                <code>http://xschule.digital/def/xschule/1.0/code/kursstatus/bestanden</code>
+           <xsc:status listVersionID="2027-01-01">
+                <code>http://xschule.digital/def/code/xschule/kursstatus/bestanden</code>
             </xsc:status>
             <xsc:berechnungsgrundlage>true</xsc:berechnungsgrundlage>
         </xsc:kurs>
@@ -1309,8 +1324,8 @@
                 <!-- Physik -->
             </xsc:fach>
             <xsc:aufgabenfeld>
-                <xsc:code>
-                    <code>http://xschule.digital/def/kmk/1.0/code/aufgabenfeld/mnt</code>
+                <xsc:code listVersionID="2027-01-01">
+                    <code>http://xschule.digital/def/code/kmk/aufgabenfeld/mnt</code>
                 </xsc:code>
             </xsc:aufgabenfeld>
             <xsc:anforderungsniveau
@@ -1319,24 +1334,24 @@
                 <code>http://xschule.digital/def/xschule/1.0/code/anforderungsniveau/grundlegendes_anforderungsniveau</code>
             </xsc:anforderungsniveau>
             <xsc:verpflichtungsgrad>
-                <xsc:code>
-                    <code>http://xschule.digital/def/xschule/1.0/code/verpflichtungsgrad/pflichtunterricht</code>
+                <xsc:code listVersionID="2027-01-01">
+                    <code>http://xschule.digital/def/code/xschule/verpflichtungsgrad/pflichtunterricht</code>
                 </xsc:code>
             </xsc:verpflichtungsgrad>
-            <xsc:jahrgangsstufe>
-                <code>http://xschule.digital/def/xschule/1.0/code/jahrgangsstufe/qualifikationsphase_1</code>
+              <xsc:jahrgangsstufe listVersionID="2027-01-01">
+                <code>http://xschule.digital/def/code/xschule/jahrgangsstufe/qualifikationsphase_1</code>
             </xsc:jahrgangsstufe>
-            <xsc:halbjahr>
-                <code>http://xschule.digital/def/xschule/1.0/code/halbjahr/1_halbjahr</code>
-            </xsc:halbjahr>
+           <xsc:halbjahr listVersionID="2027-01-01">
+                <code>http://xschule.digital/def/code/xschule/halbjahr/1_halbjahr</code>
+            </xsc:halbjahr>            
             <xsc:note>
                 <xbd:punkte>05</xbd:punkte>
                 <xbd:bewertungsschemaPunkte>
                     <xbd:schemaURI>http://xbildung.de/def/xbildung/2025-02-04/code/bewertungsschema/de_kmk_abitur_00_05_15</xbd:schemaURI>
                 </xbd:bewertungsschemaPunkte>
             </xsc:note>
-            <xsc:status>
-                <code>http://xschule.digital/def/xschule/1.0/code/kursstatus/bestanden</code>
+           <xsc:status listVersionID="2027-01-01">
+                <code>http://xschule.digital/def/code/xschule/kursstatus/bestanden</code>
             </xsc:status>
             <xsc:berechnungsgrundlage>true</xsc:berechnungsgrundlage>
         </xsc:kurs>
@@ -1348,8 +1363,8 @@
                 <!-- Physik -->
             </xsc:fach>
             <xsc:aufgabenfeld>
-                <xsc:code>
-                    <code>http://xschule.digital/def/kmk/1.0/code/aufgabenfeld/mnt</code>
+                <xsc:code listVersionID="2027-01-01">
+                    <code>http://xschule.digital/def/code/kmk/aufgabenfeld/mnt</code>
                 </xsc:code>
             </xsc:aufgabenfeld>
             <xsc:anforderungsniveau
@@ -1358,15 +1373,15 @@
                 <code>http://xschule.digital/def/xschule/1.0/code/anforderungsniveau/grundlegendes_anforderungsniveau</code>
             </xsc:anforderungsniveau>
             <xsc:verpflichtungsgrad>
-                <xsc:code>
-                    <code>http://xschule.digital/def/xschule/1.0/code/verpflichtungsgrad/pflichtunterricht</code>
+                <xsc:code listVersionID="2027-01-01">
+                    <code>http://xschule.digital/def/code/xschule/verpflichtungsgrad/pflichtunterricht</code>
                 </xsc:code>
             </xsc:verpflichtungsgrad>
-            <xsc:jahrgangsstufe>
-                <code>http://xschule.digital/def/xschule/1.0/code/jahrgangsstufe/qualifikationsphase_1</code>
+              <xsc:jahrgangsstufe listVersionID="2027-01-01">
+                <code>http://xschule.digital/def/code/xschule/jahrgangsstufe/qualifikationsphase_1</code>
             </xsc:jahrgangsstufe>
-            <xsc:halbjahr>
-                <code>http://xschule.digital/def/xschule/1.0/code/halbjahr/2_halbjahr</code>
+             <xsc:halbjahr listVersionID="2027-01-01">
+                <code>http://xschule.digital/def/code/xschule/halbjahr/2_halbjahr</code>
             </xsc:halbjahr>
             <xsc:note>
                 <xbd:punkte>06</xbd:punkte>
@@ -1374,8 +1389,8 @@
                     <xbd:schemaURI>http://xbildung.de/def/xbildung/2025-02-04/code/bewertungsschema/de_kmk_abitur_00_05_15</xbd:schemaURI>
                 </xbd:bewertungsschemaPunkte>
             </xsc:note>
-            <xsc:status>
-                <code>http://xschule.digital/def/xschule/1.0/code/kursstatus/bestanden</code>
+           <xsc:status listVersionID="2027-01-01">
+                <code>http://xschule.digital/def/code/xschule/kursstatus/bestanden</code>
             </xsc:status>
             <xsc:berechnungsgrundlage>true</xsc:berechnungsgrundlage>
         </xsc:kurs>
@@ -1387,8 +1402,8 @@
                 <!-- Physik -->
             </xsc:fach>
             <xsc:aufgabenfeld>
-                <xsc:code>
-                    <code>http://xschule.digital/def/kmk/1.0/code/aufgabenfeld/mnt</code>
+                <xsc:code listVersionID="2027-01-01">
+                    <code>http://xschule.digital/def/code/kmk/aufgabenfeld/mnt</code>
                 </xsc:code>
             </xsc:aufgabenfeld>
             <xsc:anforderungsniveau
@@ -1397,24 +1412,24 @@
                 <code>http://xschule.digital/def/xschule/1.0/code/anforderungsniveau/grundlegendes_anforderungsniveau</code>
             </xsc:anforderungsniveau>
             <xsc:verpflichtungsgrad>
-                <xsc:code>
-                    <code>http://xschule.digital/def/xschule/1.0/code/verpflichtungsgrad/pflichtunterricht</code>
+                <xsc:code listVersionID="2027-01-01">
+                    <code>http://xschule.digital/def/code/xschule/verpflichtungsgrad/pflichtunterricht</code>
                 </xsc:code>
             </xsc:verpflichtungsgrad>
-            <xsc:jahrgangsstufe>
-                <code>http://xschule.digital/def/xschule/1.0/code/jahrgangsstufe/qualifikationsphase_2</code>
+              <xsc:jahrgangsstufe listVersionID="2027-01-01">
+                <code>http://xschule.digital/def/code/xschule/jahrgangsstufe/qualifikationsphase_2</code>
             </xsc:jahrgangsstufe>
-            <xsc:halbjahr>
-                <code>http://xschule.digital/def/xschule/1.0/code/halbjahr/1_halbjahr</code>
-            </xsc:halbjahr>
+           <xsc:halbjahr listVersionID="2027-01-01">
+                <code>http://xschule.digital/def/code/xschule/halbjahr/1_halbjahr</code>
+            </xsc:halbjahr>            
             <xsc:note>
                 <xbd:punkte>07</xbd:punkte>
                 <xbd:bewertungsschemaPunkte>
                     <xbd:schemaURI>http://xbildung.de/def/xbildung/2025-02-04/code/bewertungsschema/de_kmk_abitur_00_05_15</xbd:schemaURI>
                 </xbd:bewertungsschemaPunkte>
             </xsc:note>
-            <xsc:status>
-                <code>http://xschule.digital/def/xschule/1.0/code/kursstatus/bestanden</code>
+           <xsc:status listVersionID="2027-01-01">
+                <code>http://xschule.digital/def/code/xschule/kursstatus/bestanden</code>
             </xsc:status>
             <xsc:berechnungsgrundlage>true</xsc:berechnungsgrundlage>
         </xsc:kurs>
@@ -1426,8 +1441,8 @@
                 <!-- Physik -->
             </xsc:fach>
             <xsc:aufgabenfeld>
-                <xsc:code>
-                    <code>http://xschule.digital/def/kmk/1.0/code/aufgabenfeld/mnt</code>
+                <xsc:code listVersionID="2027-01-01">
+                    <code>http://xschule.digital/def/code/kmk/aufgabenfeld/mnt</code>
                 </xsc:code>
             </xsc:aufgabenfeld>
             <xsc:anforderungsniveau
@@ -1436,15 +1451,15 @@
                 <code>http://xschule.digital/def/xschule/1.0/code/anforderungsniveau/grundlegendes_anforderungsniveau</code>
             </xsc:anforderungsniveau>
             <xsc:verpflichtungsgrad>
-                <xsc:code>
-                    <code>http://xschule.digital/def/xschule/1.0/code/verpflichtungsgrad/pflichtunterricht</code>
+                <xsc:code listVersionID="2027-01-01">
+                    <code>http://xschule.digital/def/code/xschule/verpflichtungsgrad/pflichtunterricht</code>
                 </xsc:code>
             </xsc:verpflichtungsgrad>
-            <xsc:jahrgangsstufe>
-                <code>http://xschule.digital/def/xschule/1.0/code/jahrgangsstufe/qualifikationsphase_2</code>
+              <xsc:jahrgangsstufe listVersionID="2027-01-01">
+                <code>http://xschule.digital/def/code/xschule/jahrgangsstufe/qualifikationsphase_2</code>
             </xsc:jahrgangsstufe>
-            <xsc:halbjahr>
-                <code>http://xschule.digital/def/xschule/1.0/code/halbjahr/2_halbjahr</code>
+             <xsc:halbjahr listVersionID="2027-01-01">
+                <code>http://xschule.digital/def/code/xschule/halbjahr/2_halbjahr</code>
             </xsc:halbjahr>
             <xsc:note>
                 <xbd:punkte>07</xbd:punkte>
@@ -1452,8 +1467,8 @@
                     <xbd:schemaURI>http://xbildung.de/def/xbildung/2025-02-04/code/bewertungsschema/de_kmk_abitur_00_05_15</xbd:schemaURI>
                 </xbd:bewertungsschemaPunkte>
             </xsc:note>
-            <xsc:status>
-                <code>http://xschule.digital/def/xschule/1.0/code/kursstatus/bestanden</code>
+           <xsc:status listVersionID="2027-01-01">
+                <code>http://xschule.digital/def/code/xschule/kursstatus/bestanden</code>
             </xsc:status>
             <xsc:berechnungsgrundlage>true</xsc:berechnungsgrundlage>
         </xsc:kurs>
@@ -1465,34 +1480,34 @@
                 <!-- Kath. Religionslehre -->
             </xsc:fach>
             <xsc:aufgabenfeld>
-                <xsc:code>
-                    <code>http://xschule.digital/def/kmk/1.0/code/aufgabenfeld/ohne_zuordnung</code>
+                <xsc:code listVersionID="2027-01-01">
+                    <code>http://xschule.digital/def/code/kmk/aufgabenfeld/ohne_zuordnung</code>
                 </xsc:code>
             </xsc:aufgabenfeld>
             <xsc:anforderungsniveau
                 listURI="urn:xschule-digital:xschule:codeliste:anforderungsniveau"
-                listVersionID="1.0">
+                listVersionID="2027">
                 <code>http://xschule.digital/def/xschule/1.0/code/anforderungsniveau/grundlegendes_anforderungsniveau</code>
             </xsc:anforderungsniveau>
             <xsc:verpflichtungsgrad>
-                <xsc:code>
-                    <code>http://xschule.digital/def/xschule/1.0/code/verpflichtungsgrad/wahlpflichtunterricht</code>
+                <xsc:code listVersionID="2027-01-01">
+                    <code>http://xschule.digital/def/code/xschule/verpflichtungsgrad/wahlpflichtunterricht</code>
                 </xsc:code>
             </xsc:verpflichtungsgrad>
-            <xsc:jahrgangsstufe>
-                <code>http://xschule.digital/def/xschule/1.0/code/jahrgangsstufe/qualifikationsphase_1</code>
+             <xsc:jahrgangsstufe listVersionID="2027-01-01">
+                <code>http://xschule.digital/def/code/xschule/jahrgangsstufe/qualifikationsphase_1</code>
             </xsc:jahrgangsstufe>
-            <xsc:halbjahr>
-                <code>http://xschule.digital/def/xschule/1.0/code/halbjahr/1_halbjahr</code>
-            </xsc:halbjahr>
+           <xsc:halbjahr listVersionID="2027-01-01">
+                <code>http://xschule.digital/def/code/xschule/halbjahr/1_halbjahr</code>
+            </xsc:halbjahr>            
             <xsc:note>
                 <xbd:punkte>05</xbd:punkte>
                 <xbd:bewertungsschemaPunkte>
                     <xbd:schemaURI>http://xbildung.de/def/xbildung/2025-02-04/code/bewertungsschema/de_kmk_abitur_00_05_15</xbd:schemaURI>
                 </xbd:bewertungsschemaPunkte>
             </xsc:note>
-            <xsc:status>
-                <code>http://xschule.digital/def/xschule/1.0/code/kursstatus/bestanden</code>
+           <xsc:status listVersionID="2027-01-01">
+                <code>http://xschule.digital/def/code/xschule/kursstatus/bestanden</code>
             </xsc:status>
             <xsc:berechnungsgrundlage>true</xsc:berechnungsgrundlage>
         </xsc:kurs>
@@ -1504,8 +1519,8 @@
                 <!-- Kath. Religionslehre -->
             </xsc:fach>
             <xsc:aufgabenfeld>
-                <xsc:code>
-                    <code>http://xschule.digital/def/kmk/1.0/code/aufgabenfeld/ohne_zuordnung</code>
+                <xsc:code listVersionID="2027-01-01">
+                    <code>http://xschule.digital/def/code/kmk/aufgabenfeld/ohne_zuordnung</code>
                 </xsc:code>
             </xsc:aufgabenfeld>
             <xsc:anforderungsniveau
@@ -1514,15 +1529,15 @@
                 <code>http://xschule.digital/def/xschule/1.0/code/anforderungsniveau/grundlegendes_anforderungsniveau</code>
             </xsc:anforderungsniveau>
             <xsc:verpflichtungsgrad>
-                <xsc:code>
-                    <code>http://xschule.digital/def/xschule/1.0/code/verpflichtungsgrad/wahlpflichtunterricht</code>
+                <xsc:code listVersionID="2027-01-01">
+                    <code>http://xschule.digital/def/code/xschule/verpflichtungsgrad/wahlpflichtunterricht</code>
                 </xsc:code>
             </xsc:verpflichtungsgrad>
-            <xsc:jahrgangsstufe>
-                <code>http://xschule.digital/def/xschule/1.0/code/jahrgangsstufe/qualifikationsphase_1</code>
+             <xsc:jahrgangsstufe listVersionID="2027-01-01">
+                <code>http://xschule.digital/def/code/xschule/jahrgangsstufe/qualifikationsphase_1</code>
             </xsc:jahrgangsstufe>
-            <xsc:halbjahr>
-                <code>http://xschule.digital/def/xschule/1.0/code/halbjahr/2_halbjahr</code>
+             <xsc:halbjahr listVersionID="2027-01-01">
+                <code>http://xschule.digital/def/code/xschule/halbjahr/2_halbjahr</code>
             </xsc:halbjahr>
             <xsc:note>
                 <xbd:punkte>10</xbd:punkte>
@@ -1530,8 +1545,8 @@
                     <xbd:schemaURI>http://xbildung.de/def/xbildung/2025-02-04/code/bewertungsschema/de_kmk_abitur_00_05_15</xbd:schemaURI>
                 </xbd:bewertungsschemaPunkte>
             </xsc:note>
-            <xsc:status>
-                <code>http://xschule.digital/def/xschule/1.0/code/kursstatus/bestanden</code>
+           <xsc:status listVersionID="2027-01-01">
+                <code>http://xschule.digital/def/code/xschule/kursstatus/bestanden</code>
             </xsc:status>
             <xsc:berechnungsgrundlage>true</xsc:berechnungsgrundlage>
         </xsc:kurs>
@@ -1543,8 +1558,8 @@
                 <!-- Sport -->
             </xsc:fach>
             <xsc:aufgabenfeld>
-                <xsc:code>
-                    <code>http://xschule.digital/def/kmk/1.0/code/aufgabenfeld/ohne_zuordnung</code>
+                <xsc:code listVersionID="2027-01-01">
+                    <code>http://xschule.digital/def/code/kmk/aufgabenfeld/ohne_zuordnung</code>
                 </xsc:code>
             </xsc:aufgabenfeld>
             <xsc:anforderungsniveau
@@ -1553,15 +1568,56 @@
                 <code>http://xschule.digital/def/xschule/1.0/code/anforderungsniveau/grundlegendes_anforderungsniveau</code>
             </xsc:anforderungsniveau>
             <xsc:verpflichtungsgrad>
-                <xsc:code>
-                    <code>http://xschule.digital/def/xschule/1.0/code/verpflichtungsgrad/wahlpflichtunterricht</code>
+                <xsc:code listVersionID="2027-01-01">
+                    <code>http://xschule.digital/def/code/xschule/verpflichtungsgrad/wahlpflichtunterricht</code>
                 </xsc:code>
             </xsc:verpflichtungsgrad>
-            <xsc:jahrgangsstufe>
-                <code>http://xschule.digital/def/xschule/1.0/code/jahrgangsstufe/qualifikationsphase_1</code>
+             <xsc:jahrgangsstufe listVersionID="2027-01-01">
+                <code>http://xschule.digital/def/code/xschule/jahrgangsstufe/qualifikationsphase_1</code>
             </xsc:jahrgangsstufe>
-            <xsc:halbjahr>
-                <code>http://xschule.digital/def/xschule/1.0/code/halbjahr/1_halbjahr</code>
+           <xsc:halbjahr listVersionID="2027-01-01">
+                <code>http://xschule.digital/def/code/xschule/halbjahr/1_halbjahr</code>
+            </xsc:halbjahr>            
+            <xsc:note>
+                <xbd:punkte>12</xbd:punkte>
+                <xbd:bewertungsschemaPunkte>
+                    <xbd:schemaURI>http://xbildung.de/def/xbildung/2025-02-04/code/bewertungsschema/de_kmk_abitur_00_05_15</xbd:schemaURI>
+                </xbd:bewertungsschemaPunkte>
+            </xsc:note>
+           <xsc:status listVersionID="2027-01-01">
+                <code>http://xschule.digital/def/code/xschule/kursstatus/bestanden</code>
+            </xsc:status>
+            <xsc:berechnungsgrundlage>true</xsc:berechnungsgrundlage>
+        </xsc:kurs>
+
+        <xsc:kurs>
+            <xsc:bezeichnung>Sport</xsc:bezeichnung>
+            <xsc:fach listURI="urn:xschule-digital:xschule:codeliste:abiturfachdigital" listVersionID="2027">
+                <code>http://xschule.digital/def/code/xschule/abiturfachdigital/1160</code>
+                <!-- Sport -->
+            </xsc:fach>
+            <xsc:aufgabenfeld>
+                <xsc:code listVersionID="2027-01-01">
+                    <code>http://xschule.digital/def/code/kmk/aufgabenfeld/ohne_zuordnung</code>
+                </xsc:code>
+            </xsc:aufgabenfeld>
+
+            </xsc:aufgabenfeld>
+            <xsc:anforderungsniveau
+                listURI="urn:xschule-digital:xschule:codeliste:anforderungsniveau"
+                listVersionID="1.0">
+                <code>http://xschule.digital/def/xschule/1.0/code/anforderungsniveau/grundlegendes_anforderungsniveau</code>
+            </xsc:anforderungsniveau>
+            <xsc:verpflichtungsgrad>
+                <xsc:code listVersionID="2027-01-01">
+                    <code>http://xschule.digital/def/code/xschule/verpflichtungsgrad/wahlpflichtunterricht</code>
+                </xsc:code>
+            </xsc:verpflichtungsgrad>
+             <xsc:jahrgangsstufe listVersionID="2027-01-01">
+                <code>http://xschule.digital/def/code/xschule/jahrgangsstufe/qualifikationsphase_1</code>
+            </xsc:jahrgangsstufe>
+             <xsc:halbjahr listVersionID="2027-01-01">
+                <code>http://xschule.digital/def/code/xschule/halbjahr/2_halbjahr</code>
             </xsc:halbjahr>
             <xsc:note>
                 <xbd:punkte>12</xbd:punkte>
@@ -1569,8 +1625,8 @@
                     <xbd:schemaURI>http://xbildung.de/def/xbildung/2025-02-04/code/bewertungsschema/de_kmk_abitur_00_05_15</xbd:schemaURI>
                 </xbd:bewertungsschemaPunkte>
             </xsc:note>
-            <xsc:status>
-                <code>http://xschule.digital/def/xschule/1.0/code/kursstatus/bestanden</code>
+           <xsc:status listVersionID="2027-01-01">
+                <code>http://xschule.digital/def/code/xschule/kursstatus/bestanden</code>
             </xsc:status>
             <xsc:berechnungsgrundlage>true</xsc:berechnungsgrundlage>
         </xsc:kurs>
@@ -1582,9 +1638,11 @@
                 <!-- Sport -->
             </xsc:fach>
             <xsc:aufgabenfeld>
-                <xsc:code>
-                    <code>http://xschule.digital/def/kmk/1.0/code/aufgabenfeld/ohne_zuordnung</code>
+                <xsc:code listVersionID="2027-01-01">
+                    <code>http://xschule.digital/def/code/kmk/aufgabenfeld/ohne_zuordnung</code>
                 </xsc:code>
+            </xsc:aufgabenfeld>
+
             </xsc:aufgabenfeld>
             <xsc:anforderungsniveau
                 listURI="urn:xschule-digital:xschule:codeliste:anforderungsniveau"
@@ -1592,24 +1650,24 @@
                 <code>http://xschule.digital/def/xschule/1.0/code/anforderungsniveau/grundlegendes_anforderungsniveau</code>
             </xsc:anforderungsniveau>
             <xsc:verpflichtungsgrad>
-                <xsc:code>
-                    <code>http://xschule.digital/def/xschule/1.0/code/verpflichtungsgrad/wahlpflichtunterricht</code>
+                <xsc:code listVersionID="2027-01-01">
+                    <code>http://xschule.digital/def/code/xschule/verpflichtungsgrad/wahlpflichtunterricht</code>
                 </xsc:code>
             </xsc:verpflichtungsgrad>
-            <xsc:jahrgangsstufe>
-                <code>http://xschule.digital/def/xschule/1.0/code/jahrgangsstufe/qualifikationsphase_1</code>
+             <xsc:jahrgangsstufe listVersionID="2027-01-01">
+                <code>http://xschule.digital/def/code/xschule/jahrgangsstufe/qualifikationsphase_2</code>
             </xsc:jahrgangsstufe>
-            <xsc:halbjahr>
-                <code>http://xschule.digital/def/xschule/1.0/code/halbjahr/2_halbjahr</code>
-            </xsc:halbjahr>
+           <xsc:halbjahr listVersionID="2027-01-01">
+                <code>http://xschule.digital/def/code/xschule/halbjahr/1_halbjahr</code>
+            </xsc:halbjahr>            
             <xsc:note>
-                <xbd:punkte>12</xbd:punkte>
+                <xbd:punkte>08</xbd:punkte>
                 <xbd:bewertungsschemaPunkte>
                     <xbd:schemaURI>http://xbildung.de/def/xbildung/2025-02-04/code/bewertungsschema/de_kmk_abitur_00_05_15</xbd:schemaURI>
                 </xbd:bewertungsschemaPunkte>
             </xsc:note>
-            <xsc:status>
-                <code>http://xschule.digital/def/xschule/1.0/code/kursstatus/bestanden</code>
+           <xsc:status listVersionID="2027-01-01">
+                <code>http://xschule.digital/def/code/xschule/kursstatus/bestanden</code>
             </xsc:status>
             <xsc:berechnungsgrundlage>true</xsc:berechnungsgrundlage>
         </xsc:kurs>
@@ -1621,9 +1679,11 @@
                 <!-- Sport -->
             </xsc:fach>
             <xsc:aufgabenfeld>
-                <xsc:code>
-                    <code>http://xschule.digital/def/kmk/1.0/code/aufgabenfeld/ohne_zuordnung</code>
+                <xsc:code listVersionID="2027-01-01">
+                    <code>http://xschule.digital/def/code/kmk/aufgabenfeld/ohne_zuordnung</code>
                 </xsc:code>
+            </xsc:aufgabenfeld>
+
             </xsc:aufgabenfeld>
             <xsc:anforderungsniveau
                 listURI="urn:xschule-digital:xschule:codeliste:anforderungsniveau"
@@ -1631,15 +1691,15 @@
                 <code>http://xschule.digital/def/xschule/1.0/code/anforderungsniveau/grundlegendes_anforderungsniveau</code>
             </xsc:anforderungsniveau>
             <xsc:verpflichtungsgrad>
-                <xsc:code>
-                    <code>http://xschule.digital/def/xschule/1.0/code/verpflichtungsgrad/wahlpflichtunterricht</code>
+                <xsc:code listVersionID="2027-01-01">
+                    <code>http://xschule.digital/def/code/xschule/verpflichtungsgrad/wahlpflichtunterricht</code>
                 </xsc:code>
             </xsc:verpflichtungsgrad>
-            <xsc:jahrgangsstufe>
-                <code>http://xschule.digital/def/xschule/1.0/code/jahrgangsstufe/qualifikationsphase_2</code>
+             <xsc:jahrgangsstufe listVersionID="2027-01-01">
+                <code>http://xschule.digital/def/code/xschule/jahrgangsstufe/qualifikationsphase_2</code>
             </xsc:jahrgangsstufe>
-            <xsc:halbjahr>
-                <code>http://xschule.digital/def/xschule/1.0/code/halbjahr/1_halbjahr</code>
+             <xsc:halbjahr listVersionID="2027-01-01">
+                <code>http://xschule.digital/def/code/xschule/halbjahr/2_halbjahr</code>
             </xsc:halbjahr>
             <xsc:note>
                 <xbd:punkte>08</xbd:punkte>
@@ -1647,47 +1707,8 @@
                     <xbd:schemaURI>http://xbildung.de/def/xbildung/2025-02-04/code/bewertungsschema/de_kmk_abitur_00_05_15</xbd:schemaURI>
                 </xbd:bewertungsschemaPunkte>
             </xsc:note>
-            <xsc:status>
-                <code>http://xschule.digital/def/xschule/1.0/code/kursstatus/bestanden</code>
-            </xsc:status>
-            <xsc:berechnungsgrundlage>true</xsc:berechnungsgrundlage>
-        </xsc:kurs>
-
-        <xsc:kurs>
-            <xsc:bezeichnung>Sport</xsc:bezeichnung>
-            <xsc:fach listURI="urn:xschule-digital:xschule:codeliste:abiturfachdigital" listVersionID="2026">
-                <code>http://xschule.digital/def/xschule/2026/code/abiturfachdigital/1160</code>
-                <!-- Sport -->
-            </xsc:fach>
-            <xsc:aufgabenfeld>
-                <xsc:code>
-                    <code>http://xschule.digital/def/kmk/1.0/code/aufgabenfeld/ohne_zuordnung</code>
-                </xsc:code>
-            </xsc:aufgabenfeld>
-            <xsc:anforderungsniveau
-                listURI="urn:xschule-digital:xschule:codeliste:anforderungsniveau"
-                listVersionID="1.0">
-                <code>http://xschule.digital/def/xschule/1.0/code/anforderungsniveau/grundlegendes_anforderungsniveau</code>
-            </xsc:anforderungsniveau>
-            <xsc:verpflichtungsgrad>
-                <xsc:code>
-                    <code>http://xschule.digital/def/xschule/1.0/code/verpflichtungsgrad/wahlpflichtunterricht</code>
-                </xsc:code>
-            </xsc:verpflichtungsgrad>
-            <xsc:jahrgangsstufe>
-                <code>http://xschule.digital/def/xschule/1.0/code/jahrgangsstufe/qualifikationsphase_2</code>
-            </xsc:jahrgangsstufe>
-            <xsc:halbjahr>
-                <code>http://xschule.digital/def/xschule/1.0/code/halbjahr/2_halbjahr</code>
-            </xsc:halbjahr>
-            <xsc:note>
-                <xbd:punkte>08</xbd:punkte>
-                <xbd:bewertungsschemaPunkte>
-                    <xbd:schemaURI>http://xbildung.de/def/xbildung/2025-02-04/code/bewertungsschema/de_kmk_abitur_00_05_15</xbd:schemaURI>
-                </xbd:bewertungsschemaPunkte>
-            </xsc:note>
-            <xsc:status>
-                <code>http://xschule.digital/def/xschule/1.0/code/kursstatus/bestanden</code>
+           <xsc:status listVersionID="2027-01-01">
+                <code>http://xschule.digital/def/code/xschule/kursstatus/bestanden</code>
             </xsc:status>
             <xsc:berechnungsgrundlage>true</xsc:berechnungsgrundlage>
         </xsc:kurs>
@@ -1716,11 +1737,11 @@
                 <code>http://xschule.digital/def/xschule/1.0/code/anforderungsniveau/erhoehtes_anforderungsniveau</code>
             </xsc:anforderungsniveau>
             <xsc:verpflichtungsgrad>
-                <xsc:code>
-                    <code>http://xschule.digital/def/xschule/1.0/code/verpflichtungsgrad/pflichtunterricht</code>
+                <xsc:code listVersionID="2027-01-01">
+                    <code>http://xschule.digital/def/code/xschule/verpflichtungsgrad/pflichtunterricht</code>
                 </xsc:code>
             </xsc:verpflichtungsgrad>
-        </xsc:pruefungsergebnis>
+         </xsc:pruefungsergebnis>
 
         <xsc:pruefungsergebnis>
             <xsc:note>
@@ -1744,11 +1765,11 @@
                 <code>http://xschule.digital/def/xschule/1.0/code/anforderungsniveau/erhoehtes_anforderungsniveau</code>
             </xsc:anforderungsniveau>
             <xsc:verpflichtungsgrad>
-                <xsc:code>
-                    <code>http://xschule.digital/def/xschule/1.0/code/verpflichtungsgrad/pflichtunterricht</code>
+                <xsc:code listVersionID="2027-01-01">
+                    <code>http://xschule.digital/def/code/xschule/verpflichtungsgrad/pflichtunterricht</code>
                 </xsc:code>
             </xsc:verpflichtungsgrad>
-        </xsc:pruefungsergebnis>
+         </xsc:pruefungsergebnis>
 
         <xsc:pruefungsergebnis>
             <xsc:note>
@@ -1772,11 +1793,11 @@
                 <code>http://xschule.digital/def/xschule/1.0/code/anforderungsniveau/erhoehtes_anforderungsniveau</code>
             </xsc:anforderungsniveau>
             <xsc:verpflichtungsgrad>
-                <xsc:code>
-                    <code>http://xschule.digital/def/xschule/1.0/code/verpflichtungsgrad/pflichtunterricht</code>
+                <xsc:code listVersionID="2027-01-01">
+                    <code>http://xschule.digital/def/code/xschule/verpflichtungsgrad/pflichtunterricht</code>
                 </xsc:code>
             </xsc:verpflichtungsgrad>
-        </xsc:pruefungsergebnis>
+         </xsc:pruefungsergebnis>
 
         <xsc:pruefungsergebnis>
             <xsc:note>
@@ -1800,11 +1821,11 @@
                 <code>http://xschule.digital/def/xschule/1.0/code/anforderungsniveau/erhoehtes_anforderungsniveau</code>
             </xsc:anforderungsniveau>
             <xsc:verpflichtungsgrad>
-                <xsc:code>
-                    <code>http://xschule.digital/def/xschule/1.0/code/verpflichtungsgrad/pflichtunterricht</code>
+                <xsc:code listVersionID="2027-01-01">
+                    <code>http://xschule.digital/def/code/xschule/verpflichtungsgrad/pflichtunterricht</code>
                 </xsc:code>
             </xsc:verpflichtungsgrad>
-        </xsc:pruefungsergebnis>
+         </xsc:pruefungsergebnis>
 
         <xsc:pruefungsergebnis>
             <xsc:note>
@@ -1828,11 +1849,11 @@
                 <code>http://xschule.digital/def/xschule/1.0/code/anforderungsniveau/grundlegendes_anforderungsniveau</code>
             </xsc:anforderungsniveau>
             <xsc:verpflichtungsgrad>
-                <xsc:code>
-                    <code>http://xschule.digital/def/xschule/1.0/code/verpflichtungsgrad/pflichtunterricht</code>
+                <xsc:code listVersionID="2027-01-01">
+                    <code>http://xschule.digital/def/code/xschule/verpflichtungsgrad/pflichtunterricht</code>
                 </xsc:code>
             </xsc:verpflichtungsgrad>
-        </xsc:pruefungsergebnis>
+         </xsc:pruefungsergebnis>
 
         <xsc:pruefungsergebnis>
             <xsc:note>
@@ -1856,11 +1877,11 @@
                 <code>http://xschule.digital/def/xschule/1.0/code/anforderungsniveau/grundlegendes_anforderungsniveau</code>
             </xsc:anforderungsniveau>
             <xsc:verpflichtungsgrad>
-                <xsc:code>
-                    <code>http://xschule.digital/def/xschule/1.0/code/verpflichtungsgrad/pflichtunterricht</code>
+                <xsc:code listVersionID="2027-01-01">
+                    <code>http://xschule.digital/def/code/xschule/verpflichtungsgrad/pflichtunterricht</code>
                 </xsc:code>
             </xsc:verpflichtungsgrad>
-        </xsc:pruefungsergebnis>
+         </xsc:pruefungsergebnis>
 
         <xsc:pruefungsergebnis>
             <xsc:note>
@@ -1884,11 +1905,11 @@
                 <code>http://xschule.digital/def/xschule/1.0/code/anforderungsniveau/grundlegendes_anforderungsniveau</code>
             </xsc:anforderungsniveau>
             <xsc:verpflichtungsgrad>
-                <xsc:code>
-                    <code>http://xschule.digital/def/xschule/1.0/code/verpflichtungsgrad/pflichtunterricht</code>
+                <xsc:code listVersionID="2027-01-01">
+                    <code>http://xschule.digital/def/code/xschule/verpflichtungsgrad/pflichtunterricht</code>
                 </xsc:code>
             </xsc:verpflichtungsgrad>
-        </xsc:pruefungsergebnis>
+         </xsc:pruefungsergebnis>
     </xsc:block-ii>
 
     <xsc:block-iii>
@@ -1987,4 +2008,4 @@
             Nr. 3.1)</xsc:beschreibung>
     </xsc:bemerkung>
 
-</xsc:schueler.abiturzeugnis.0002>
+</xsc:abiturzeugnis>

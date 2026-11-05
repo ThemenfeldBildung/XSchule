@@ -1,16 +1,16 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<xsc:schueler.bvjzeugnis.0005 xmlns:ds="http://www.w3.org/2000/09/xmldsig#"
-    xmlns:xbd="http://xbildung.de/def/xbildung/1.2/xsd"
+<xsc:dokumente.bvjzeugnis xmlns:ds="http://www.w3.org/2000/09/xmldsig#"
+    xmlns:xbd="http://xbildung.de/def/xbildung/1.3/xsd"
     xmlns:din91379="urn:xoev-de:kosit:xoev:datentyp:din-91379_2022-08"
-    xmlns:xsc="http://xschule.digital/def/xschule/1.2/xsd"
+    xmlns:xsc="http://xschule.digital/def/xschule/1.3/xsd"
     xmlns:xoev-code="http://xoev.de/schemata/code/1_0"
     xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
-    xsi:schemaLocation="http://xschule.digital/def/xschule/1.2/xsd http://xschule.digital/def/xschule/1.2/xsd/xschule.xsd">
+    xsi:schemaLocation="http://xschule.digital/def/xschule/1.3/xsd">
 
     <!--
-        Datum: 13.11.2025
+        Datum: 05.11.2026
         Beispieldatei: - - -
-        Lizenz: Creative Commons 4.0 Namensnennung International, ]init[ AG im Auftrag des Landes Sachsen-Anhalt
+        Lizenz: Creative Commons 4.0 Namensnennung International, ]init[ AG im Auftrag der Bundesrepublik Deutschland
     -->
 
 
@@ -21,7 +21,7 @@
         <xbd:datum>2024-11-11</xbd:datum>
         <xbd:ort>
             <xbd:ort>Bad Kreuznach</xbd:ort>
-            <xbd:staat listVersionID="2024-08-01">
+            <xbd:staat listVersionID="2026-08-05">
                 <code>000</code>
                 <name>Deutschland</name>
             </xbd:staat>
@@ -35,7 +35,7 @@
 
     <xsc:allgemeineAngaben>
         <xsc:artDesZeugnisses>
-            <code>http://xschule.digital/def/xschule/1.0/code/zeugnisart/abschlusszeugnis</code>
+            <code>http://xschule.digital/def/xschule/code/zeugnisart/abschlusszeugnis</code>
         </xsc:artDesZeugnisses>
 
         <xsc:bildungsgang>BVJ</xsc:bildungsgang>
@@ -62,14 +62,14 @@
         <xsc:artDerBerufsreife>Berufsreife</xsc:artDerBerufsreife>
         <xsc:artDesSchulabschlusses>
             <xsc:code>
-                <code>http://xbildung.de/def/destatis/2025-10-28/code/artdesschulabschlusses/erster_schulabschluss</code>
+                <code>http://xbildung.de/def/destatis/code/artdesschulabschlusses/erster_schulabschluss</code>
             </xsc:code>
         </xsc:artDesSchulabschlusses>
         <xsc:erwerb>
             <xsc:datum>2024-11-11</xsc:datum>
             <xsc:ort>
                 <xsc:ort>Bad Kreuznach</xsc:ort>
-                <xsc:staat listVersionID="2024-08-01">
+                <xsc:staat listVersionID="2026-08-05">
                     <code>000</code>
                     <name>Deutschland</name>
                 </xsc:staat>
@@ -93,7 +93,7 @@
             </xsc:datum>
             <xsc:geburtsort>
                 <xsc:ort>Bad Kreuznach</xsc:ort>
-                <xsc:staat listVersionID="2024-08-01">
+                <xsc:staat listVersionID="2026-08-05">
                     <code>000</code>
                     <name>Deutschland</name>
                 </xsc:staat>
@@ -107,22 +107,22 @@
         </xsc:name>
         <xsc:anschrift>
             <xsc:ort>Bad Kreuznach</xsc:ort>
-            <xsc:staat listVersionID="2024-08-01">
+            <xsc:staat listVersionID="2026-08-05">
                 <code>000</code>
                 <name>Deutschland</name>
             </xsc:staat>
         </xsc:anschrift>
         <xsc:artDerTraegerschaft>
-            <code>http://xbildung.de/def/xbildung/1.0/code/artdertraegerschaft/kreis</code>
+            <code>http://xbildung.de/def/xbildung/code/artdertraegerschaft/kreis</code>
         </xsc:artDerTraegerschaft>
         <xsc:schulform>
             <xsc:code>
-                <code>http://xbildung.de/def/kmk/1.0/code/artderschule/berufsvorbereitungsjahr</code>
+                <code>http://xbildung.de/def/kmk/code/artderschule/berufsvorbereitungsjahr</code>
             </xsc:code>
         </xsc:schulform>
         <xsc:schulform>
             <xsc:code>
-                <code>http://xbildung.de/def/kmk/1.0/code/artderschule/berufsfachschule</code>
+                <code>http://xbildung.de/def/kmk/code/artderschule/berufsfachschule</code>
             </xsc:code>
         </xsc:schulform>
     </xsc:schule>
@@ -140,34 +140,34 @@
             <xbd:note>1</xbd:note>
             <xbd:wortbezeichnung>sehr gut</xbd:wortbezeichnung>
             <xbd:bewertungsschemaNote>
-                <xbd:schemaURI>http://xbildung.de/def/xbildung/2025-02-04/code/bewertungsschema/de_kmk_schulnote_6_4_1</xbd:schemaURI>
+                <xbd:schemaURI>http://xbildung.de/def/xbildung/code/bewertungsschema/de_kmk_schulnote_6_4_1</xbd:schemaURI>
             </xbd:bewertungsschemaNote>
         </xsc:gesamtnote>
 
         <xsc:kurs>
             <xsc:bezeichnung>Berufsbezogener Unterricht</xsc:bezeichnung>
             <xsc:fach listURI="urn:xschule-digital:kmk:codeliste:kdsfach" listVersionID="2025-02-25">
-                <code>http://xschule.digital/def/kmk/2025-02-25/code/kdsfach/110</code>
+                <code>http://xschule.digital/def/kmk/code/kdsfach/110</code>
             </xsc:fach>
             <xsc:anforderungsniveau listURI="urn:xschule-digital:rp:codeliste:bvj:anforderungsniveau" listVersionID="2025">
                 <code>http://example.org/rp:codeliste:bvj:anforderungsniveau/kernfach</code>
             </xsc:anforderungsniveau>
             <xsc:verpflichtungsgrad>
                 <xsc:code>
-                    <code>http://xschule.digital/def/xschule/1.0/code/verpflichtungsgrad/pflichtunterricht</code>
+                    <code>http://xschule.digital/def/xschule/code/verpflichtungsgrad/pflichtunterricht</code>
                 </xsc:code>
             </xsc:verpflichtungsgrad>
             <xsc:jahrgangsstufe>
-                <code>http://xschule.digital/def/xschule/1.0/code/jahrgangsstufe/nicht_zugeordnet</code>
+                <code>http://xschule.digital/def/xschule/code/jahrgangsstufe/nicht_zugeordnet</code>
             </xsc:jahrgangsstufe>
             <xsc:halbjahr>
-                <code>http://xschule.digital/def/xschule/1.0/code/halbjahr/ganzes_jahr</code>
+                <code>http://xschule.digital/def/xschule/code/halbjahr/ganzes_jahr</code>
             </xsc:halbjahr>
             <xsc:note>
                 <xbd:note>1</xbd:note>
                 <xbd:wortbezeichnung>sehr gut</xbd:wortbezeichnung>
                 <xbd:bewertungsschemaNote>
-                    <xbd:schemaURI>http://xbildung.de/def/xbildung/2025-02-04/code/bewertungsschema/de_kmk_schulnote_6_4_1</xbd:schemaURI>
+                    <xbd:schemaURI>http://xbildung.de/def/xbildung/code/bewertungsschema/de_kmk_schulnote_6_4_1</xbd:schemaURI>
                 </xbd:bewertungsschemaNote>
             </xsc:note>
         </xsc:kurs>
@@ -175,27 +175,27 @@
         <xsc:kurs>
             <xsc:bezeichnung>Unterricht in Fachpraxis</xsc:bezeichnung>
             <xsc:fach listURI="urn:xschule-digital:kmk:codeliste:kdsfach" listVersionID="2025-02-25">
-                <code>http://xschule.digital/def/kmk/2025-02-25/code/kdsfach/110</code>
+                <code>http://xschule.digital/def/kmk/code/kdsfach/110</code>
             </xsc:fach>
             <xsc:anforderungsniveau listURI="urn:xschule-digital:rp:codeliste:bvj:anforderungsniveau" listVersionID="2025">
                 <code>http://example.org/rp:codeliste:bvj:anforderungsniveau/kernfach</code>
             </xsc:anforderungsniveau>
             <xsc:verpflichtungsgrad>
                 <xsc:code>
-                    <code>http://xschule.digital/def/xschule/1.0/code/verpflichtungsgrad/pflichtunterricht</code>
+                    <code>http://xschule.digital/def/xschule/code/verpflichtungsgrad/pflichtunterricht</code>
                 </xsc:code>
             </xsc:verpflichtungsgrad>
             <xsc:jahrgangsstufe>
-                <code>http://xschule.digital/def/xschule/1.0/code/jahrgangsstufe/nicht_zugeordnet</code>
+                <code>http://xschule.digital/def/xschule/code/jahrgangsstufe/nicht_zugeordnet</code>
             </xsc:jahrgangsstufe>
             <xsc:halbjahr>
-                <code>http://xschule.digital/def/xschule/1.0/code/halbjahr/ganzes_jahr</code>
+                <code>http://xschule.digital/def/xschule/code/halbjahr/ganzes_jahr</code>
             </xsc:halbjahr>
             <xsc:note>
                 <xbd:note>1</xbd:note>
                 <xbd:wortbezeichnung>sehr gut</xbd:wortbezeichnung>
                 <xbd:bewertungsschemaNote>
-                    <xbd:schemaURI>http://xbildung.de/def/xbildung/2025-02-04/code/bewertungsschema/de_kmk_schulnote_6_4_1</xbd:schemaURI>
+                    <xbd:schemaURI>http://xbildung.de/def/xbildung/code/bewertungsschema/de_kmk_schulnote_6_4_1</xbd:schemaURI>
                 </xbd:bewertungsschemaNote>
             </xsc:note>
         </xsc:kurs>
@@ -210,27 +210,27 @@
         <xsc:kurs>
             <xsc:bezeichnung>Deutsch / Berufsbezogene Kommunikation</xsc:bezeichnung>
             <xsc:fach listURI="urn:xschule-digital:kmk:codeliste:kdsfach" listVersionID="2025-02-25">
-                <code>http://xschule.digital/def/kmk/2025-02-25/code/kdsfach/190</code>
+                <code>http://xschule.digital/def/kmk/code/kdsfach/190</code>
             </xsc:fach>
             <xsc:anforderungsniveau listURI="urn:xschule-digital:rp:codeliste:bvj:anforderungsniveau" listVersionID="2025">
                 <code>http://example.org/rp:codeliste:bvj:anforderungsniveau/kernfach</code>
             </xsc:anforderungsniveau>
             <xsc:verpflichtungsgrad>
                 <xsc:code>
-                    <code>http://xschule.digital/def/xschule/1.0/code/verpflichtungsgrad/pflichtunterricht</code>
+                    <code>http://xschule.digital/def/xschule/code/verpflichtungsgrad/pflichtunterricht</code>
                 </xsc:code>
             </xsc:verpflichtungsgrad>
             <xsc:jahrgangsstufe>
-                <code>http://xschule.digital/def/xschule/1.0/code/jahrgangsstufe/nicht_zugeordnet</code>
+                <code>http://xschule.digital/def/xschule/code/jahrgangsstufe/nicht_zugeordnet</code>
             </xsc:jahrgangsstufe>
             <xsc:halbjahr>
-                <code>http://xschule.digital/def/xschule/1.0/code/halbjahr/ganzes_jahr</code>
+                <code>http://xschule.digital/def/xschule/code/halbjahr/ganzes_jahr</code>
             </xsc:halbjahr>
             <xsc:note>
                 <xbd:note>1</xbd:note>
                 <xbd:wortbezeichnung>sehr gut</xbd:wortbezeichnung>
                 <xbd:bewertungsschemaNote>
-                    <xbd:schemaURI>http://xbildung.de/def/xbildung/2025-02-04/code/bewertungsschema/de_kmk_schulnote_6_4_1</xbd:schemaURI>
+                    <xbd:schemaURI>http://xbildung.de/def/xbildung/code/bewertungsschema/de_kmk_schulnote_6_4_1</xbd:schemaURI>
                 </xbd:bewertungsschemaNote>
             </xsc:note>
         </xsc:kurs>
@@ -239,27 +239,27 @@
         <xsc:kurs>
             <xsc:bezeichnung>Mathematik / Berufsbezogenes Rechnen</xsc:bezeichnung>
             <xsc:fach listURI="urn:xschule-digital:kmk:codeliste:kdsfach" listVersionID="2025-02-25">
-                <code>http://xschule.digital/def/kmk/2025-02-25/code/kdsfach/450</code>
+                <code>http://xschule.digital/def/kmk/code/kdsfach/450</code>
             </xsc:fach>
             <xsc:anforderungsniveau listURI="urn:xschule-digital:rp:codeliste:bvj:anforderungsniveau" listVersionID="2025">
                 <code>http://example.org/rp:codeliste:bvj:anforderungsniveau/kernfach</code>
             </xsc:anforderungsniveau>
             <xsc:verpflichtungsgrad>
                 <xsc:code>
-                    <code>http://xschule.digital/def/xschule/1.0/code/verpflichtungsgrad/pflichtunterricht</code>
+                    <code>http://xschule.digital/def/xschule/code/verpflichtungsgrad/pflichtunterricht</code>
                 </xsc:code>
             </xsc:verpflichtungsgrad>
             <xsc:jahrgangsstufe>
-                <code>http://xschule.digital/def/xschule/1.0/code/jahrgangsstufe/nicht_zugeordnet</code>
+                <code>http://xschule.digital/def/xschule/code/jahrgangsstufe/nicht_zugeordnet</code>
             </xsc:jahrgangsstufe>
             <xsc:halbjahr>
-                <code>http://xschule.digital/def/xschule/1.0/code/halbjahr/ganzes_jahr</code>
+                <code>http://xschule.digital/def/xschule/code/halbjahr/ganzes_jahr</code>
             </xsc:halbjahr>
             <xsc:note>
                 <xbd:note>1</xbd:note>
                 <xbd:wortbezeichnung>sehr gut</xbd:wortbezeichnung>
                 <xbd:bewertungsschemaNote>
-                    <xbd:schemaURI>http://xbildung.de/def/xbildung/2025-02-04/code/bewertungsschema/de_kmk_schulnote_6_4_1</xbd:schemaURI>
+                    <xbd:schemaURI>http://xbildung.de/def/xbildung/code/bewertungsschema/de_kmk_schulnote_6_4_1</xbd:schemaURI>
                 </xbd:bewertungsschemaNote>
             </xsc:note>
         </xsc:kurs>
@@ -268,27 +268,27 @@
         <xsc:kurs>
             <xsc:bezeichnung>Englisch</xsc:bezeichnung>
             <xsc:fach listURI="urn:xschule-digital:kmk:codeliste:kdsfach" listVersionID="2025-02-25">
-                <code>http://xschule.digital/def/kmk/2025-02-25/code/kdsfach/230</code>
+                <code>http://xschule.digital/def/kmk/code/kdsfach/230</code>
             </xsc:fach>
             <xsc:anforderungsniveau listURI="urn:xschule-digital:rp:codeliste:bvj:anforderungsniveau" listVersionID="2025">
                 <code>http://example.org/rp:codeliste:bvj:anforderungsniveau/grundfach</code>
             </xsc:anforderungsniveau>
             <xsc:verpflichtungsgrad>
                 <xsc:code>
-                    <code>http://xschule.digital/def/xschule/1.0/code/verpflichtungsgrad/pflichtunterricht</code>
+                    <code>http://xschule.digital/def/xschule/code/verpflichtungsgrad/pflichtunterricht</code>
                 </xsc:code>
             </xsc:verpflichtungsgrad>
             <xsc:jahrgangsstufe>
-                <code>http://xschule.digital/def/xschule/1.0/code/jahrgangsstufe/nicht_zugeordnet</code>
+                <code>http://xschule.digital/def/xschule/code/jahrgangsstufe/nicht_zugeordnet</code>
             </xsc:jahrgangsstufe>
             <xsc:halbjahr>
-                <code>http://xschule.digital/def/xschule/1.0/code/halbjahr/ganzes_jahr</code>
+                <code>http://xschule.digital/def/xschule/code/halbjahr/ganzes_jahr</code>
             </xsc:halbjahr>
             <xsc:note>
                 <xbd:note>1</xbd:note>
                 <xbd:wortbezeichnung>sehr gut</xbd:wortbezeichnung>
                 <xbd:bewertungsschemaNote>
-                    <xbd:schemaURI>http://xbildung.de/def/xbildung/2025-02-04/code/bewertungsschema/de_kmk_schulnote_6_4_1</xbd:schemaURI>
+                    <xbd:schemaURI>http://xbildung.de/def/xbildung/code/bewertungsschema/de_kmk_schulnote_6_4_1</xbd:schemaURI>
                 </xbd:bewertungsschemaNote>
             </xsc:note>
         </xsc:kurs>
@@ -297,27 +297,27 @@
         <xsc:kurs>
             <xsc:bezeichnung>Sozialkunde und Wirtschaftslehre</xsc:bezeichnung>
             <xsc:fach listURI="urn:xschule-digital:kmk:codeliste:kdsfach" listVersionID="2025-02-25">
-                <code>http://xschule.digital/def/kmk/2025-02-25/code/kdsfach/650</code>
+                <code>http://xschule.digital/def/kmk/code/kdsfach/650</code>
             </xsc:fach>
             <xsc:anforderungsniveau listURI="urn:xschule-digital:rp:codeliste:bvj:anforderungsniveau" listVersionID="2025">
                 <code>http://example.org/rp:codeliste:bvj:anforderungsniveau/grundfach</code>
             </xsc:anforderungsniveau>
             <xsc:verpflichtungsgrad>
                 <xsc:code>
-                    <code>http://xschule.digital/def/xschule/1.0/code/verpflichtungsgrad/pflichtunterricht</code>
+                    <code>http://xschule.digital/def/xschule/code/verpflichtungsgrad/pflichtunterricht</code>
                 </xsc:code>
             </xsc:verpflichtungsgrad>
             <xsc:jahrgangsstufe>
-                <code>http://xschule.digital/def/xschule/1.0/code/jahrgangsstufe/nicht_zugeordnet</code>
+                <code>http://xschule.digital/def/xschule/code/jahrgangsstufe/nicht_zugeordnet</code>
             </xsc:jahrgangsstufe>
             <xsc:halbjahr>
-                <code>http://xschule.digital/def/xschule/1.0/code/halbjahr/ganzes_jahr</code>
+                <code>http://xschule.digital/def/xschule/code/halbjahr/ganzes_jahr</code>
             </xsc:halbjahr>
             <xsc:note>
                 <xbd:note>1</xbd:note>
                 <xbd:wortbezeichnung>sehr gut</xbd:wortbezeichnung>
                 <xbd:bewertungsschemaNote>
-                    <xbd:schemaURI>http://xbildung.de/def/xbildung/2025-02-04/code/bewertungsschema/de_kmk_schulnote_6_4_1</xbd:schemaURI>
+                    <xbd:schemaURI>http://xbildung.de/def/xbildung/code/bewertungsschema/de_kmk_schulnote_6_4_1</xbd:schemaURI>
                 </xbd:bewertungsschemaNote>
             </xsc:note>
         </xsc:kurs>
@@ -326,27 +326,27 @@
         <xsc:kurs>
             <xsc:bezeichnung>Religion / Ethik</xsc:bezeichnung>
             <xsc:fach listURI="urn:xschule-digital:kmk:codeliste:kdsfach" listVersionID="2025-02-25">
-                <code>http://xschule.digital/def/kmk/2025-02-25/code/kdsfach/270</code>
+                <code>http://xschule.digital/def/kmk/code/kdsfach/270</code>
             </xsc:fach>
             <xsc:anforderungsniveau listURI="urn:xschule-digital:rp:codeliste:bvj:anforderungsniveau" listVersionID="2025">
                 <code>http://example.org/rp:codeliste:bvj:anforderungsniveau/grundfach</code>
             </xsc:anforderungsniveau>
             <xsc:verpflichtungsgrad>
                 <xsc:code>
-                    <code>http://xschule.digital/def/xschule/1.0/code/verpflichtungsgrad/pflichtunterricht</code>
+                    <code>http://xschule.digital/def/xschule/code/verpflichtungsgrad/pflichtunterricht</code>
                 </xsc:code>
             </xsc:verpflichtungsgrad>
             <xsc:jahrgangsstufe>
-                <code>http://xschule.digital/def/xschule/1.0/code/jahrgangsstufe/nicht_zugeordnet</code>
+                <code>http://xschule.digital/def/xschule/code/jahrgangsstufe/nicht_zugeordnet</code>
             </xsc:jahrgangsstufe>
             <xsc:halbjahr>
-                <code>http://xschule.digital/def/xschule/1.0/code/halbjahr/ganzes_jahr</code>
+                <code>http://xschule.digital/def/xschule/code/halbjahr/ganzes_jahr</code>
             </xsc:halbjahr>
             <xsc:note>
                 <xbd:note>1</xbd:note>
                 <xbd:wortbezeichnung>sehr gut</xbd:wortbezeichnung>
                 <xbd:bewertungsschemaNote>
-                    <xbd:schemaURI>http://xbildung.de/def/xbildung/2025-02-04/code/bewertungsschema/de_kmk_schulnote_6_4_1</xbd:schemaURI>
+                    <xbd:schemaURI>http://xbildung.de/def/xbildung/code/bewertungsschema/de_kmk_schulnote_6_4_1</xbd:schemaURI>
                 </xbd:bewertungsschemaNote>
             </xsc:note>
         </xsc:kurs>
@@ -355,27 +355,27 @@
         <xsc:kurs>
             <xsc:bezeichnung>Gesundheitserziehung / Sport</xsc:bezeichnung>
             <xsc:fach listURI="urn:xschule-digital:kmk:codeliste:kdsfach" listVersionID="2025-02-25">
-                <code>http://xschule.digital/def/kmk/2025-02-25/code/kdsfach/750</code>
+                <code>http://xschule.digital/def/kmk/code/kdsfach/750</code>
             </xsc:fach>
             <xsc:anforderungsniveau listURI="urn:xschule-digital:rp:codeliste:bvj:anforderungsniveau" listVersionID="2025">
                 <code>http://example.org/rp:codeliste:bvj:anforderungsniveau/grundfach</code>
             </xsc:anforderungsniveau>
             <xsc:verpflichtungsgrad>
                 <xsc:code>
-                    <code>http://xschule.digital/def/xschule/1.0/code/verpflichtungsgrad/pflichtunterricht</code>
+                    <code>http://xschule.digital/def/xschule/code/verpflichtungsgrad/pflichtunterricht</code>
                 </xsc:code>
             </xsc:verpflichtungsgrad>
             <xsc:jahrgangsstufe>
-                <code>http://xschule.digital/def/xschule/1.0/code/jahrgangsstufe/nicht_zugeordnet</code>
+                <code>http://xschule.digital/def/xschule/code/jahrgangsstufe/nicht_zugeordnet</code>
             </xsc:jahrgangsstufe>
             <xsc:halbjahr>
-                <code>http://xschule.digital/def/xschule/1.0/code/halbjahr/ganzes_jahr</code>
+                <code>http://xschule.digital/def/xschule/code/halbjahr/ganzes_jahr</code>
             </xsc:halbjahr>
             <xsc:note>
                 <xbd:note>1</xbd:note>
                 <xbd:wortbezeichnung>sehr gut</xbd:wortbezeichnung>
                 <xbd:bewertungsschemaNote>
-                    <xbd:schemaURI>http://xbildung.de/def/xbildung/2025-02-04/code/bewertungsschema/de_kmk_schulnote_6_4_1</xbd:schemaURI>
+                    <xbd:schemaURI>http://xbildung.de/def/xbildung/code/bewertungsschema/de_kmk_schulnote_6_4_1</xbd:schemaURI>
                 </xbd:bewertungsschemaNote>
             </xsc:note>
         </xsc:kurs>
@@ -384,27 +384,27 @@
         <xsc:kurs>
             <xsc:bezeichnung>Arbeiten mit digitalen Medien / Standardsoftware</xsc:bezeichnung>
             <xsc:fach listURI="urn:xschule-digital:kmk:codeliste:kdsfach" listVersionID="2025-02-25">
-                <code>http://xschule.digital/def/kmk/2025-02-25/code/kdsfach/650</code>
+                <code>http://xschule.digital/def/kmk/code/kdsfach/650</code>
             </xsc:fach>
             <xsc:anforderungsniveau listURI="urn:xschule-digital:rp:codeliste:bvj:anforderungsniveau" listVersionID="2025">
                 <code>http://example.org/rp:codeliste:bvj:anforderungsniveau/grundfach</code>
             </xsc:anforderungsniveau>
             <xsc:verpflichtungsgrad>
                 <xsc:code>
-                    <code>http://xschule.digital/def/xschule/1.0/code/verpflichtungsgrad/pflichtunterricht</code>
+                    <code>http://xschule.digital/def/xschule/code/verpflichtungsgrad/pflichtunterricht</code>
                 </xsc:code>
             </xsc:verpflichtungsgrad>
             <xsc:jahrgangsstufe>
-                <code>http://xschule.digital/def/xschule/1.0/code/jahrgangsstufe/nicht_zugeordnet</code>
+                <code>http://xschule.digital/def/xschule/code/jahrgangsstufe/nicht_zugeordnet</code>
             </xsc:jahrgangsstufe>
             <xsc:halbjahr>
-                <code>http://xschule.digital/def/xschule/1.0/code/halbjahr/ganzes_jahr</code>
+                <code>http://xschule.digital/def/xschule/code/halbjahr/ganzes_jahr</code>
             </xsc:halbjahr>
             <xsc:note>
                 <xbd:note>1</xbd:note>
                 <xbd:wortbezeichnung>sehr gut</xbd:wortbezeichnung>
                 <xbd:bewertungsschemaNote>
-                    <xbd:schemaURI>http://xbildung.de/def/xbildung/2025-02-04/code/bewertungsschema/de_kmk_schulnote_6_4_1</xbd:schemaURI>
+                    <xbd:schemaURI>http://xbildung.de/def/xbildung/code/bewertungsschema/de_kmk_schulnote_6_4_1</xbd:schemaURI>
                 </xbd:bewertungsschemaNote>
             </xsc:note>
         </xsc:kurs>
@@ -413,24 +413,24 @@
         <xsc:kurs>
             <xsc:bezeichnung>Leben und Beruf</xsc:bezeichnung>
             <xsc:fach listURI="urn:xschule-digital:kmk:codeliste:kdsfach" listVersionID="2025-02-25">
-                <code>http://xschule.digital/def/kmk/2025-02-25/code/kdsfach/690</code>
+                <code>http://xschule.digital/def/kmk/code/kdsfach/690</code>
             </xsc:fach>
             <xsc:anforderungsniveau listURI="urn:xschule-digital:rp:codeliste:bvj:anforderungsniveau" listVersionID="2025">
                 <code>http://example.org/rp:codeliste:bvj:anforderungsniveau/grundfach</code>
             </xsc:anforderungsniveau>
             <xsc:verpflichtungsgrad>
                 <xsc:code>
-                    <code>http://xschule.digital/def/xschule/1.0/code/verpflichtungsgrad/pflichtunterricht</code>
+                    <code>http://xschule.digital/def/xschule/code/verpflichtungsgrad/pflichtunterricht</code>
                 </xsc:code>
             </xsc:verpflichtungsgrad>
             <xsc:jahrgangsstufe>
-                <code>http://xschule.digital/def/xschule/1.0/code/jahrgangsstufe/nicht_zugeordnet</code>
+                <code>http://xschule.digital/def/xschule/code/jahrgangsstufe/nicht_zugeordnet</code>
             </xsc:jahrgangsstufe>
             <xsc:halbjahr>
-                <code>http://xschule.digital/def/xschule/1.0/code/halbjahr/ganzes_jahr</code>
+                <code>http://xschule.digital/def/xschule/code/halbjahr/ganzes_jahr</code>
             </xsc:halbjahr>
             <xsc:status>
-                <code>http://xschule.digital/def/xschule/1.0/code/kursstatus/erfolgreich_teilgenommen</code>
+                <code>http://xschule.digital/def/xschule/code/kursstatus/erfolgreich_teilgenommen</code>
             </xsc:status>
         </xsc:kurs>
         
@@ -439,24 +439,24 @@
         <xsc:kurs>
             <xsc:bezeichnung>Förderunterricht Deutsch / Berufsbezogene Kommunikation</xsc:bezeichnung>
             <xsc:fach listURI="urn:xschule-digital:kmk:codeliste:kdsfach" listVersionID="2025-02-25">
-                <code>http://xschule.digital/def/kmk/2025-02-25/code/kdsfach/190</code>
+                <code>http://xschule.digital/def/kmk/code/kdsfach/190</code>
             </xsc:fach>
             <xsc:verpflichtungsgrad>
                 <xsc:code>
-                    <code>http://xschule.digital/def/xschule/1.0/code/verpflichtungsgrad/wahlpflichtunterricht</code>
+                    <code>http://xschule.digital/def/xschule/code/verpflichtungsgrad/wahlpflichtunterricht</code>
                 </xsc:code>
             </xsc:verpflichtungsgrad>
             <xsc:jahrgangsstufe>
-                <code>http://xschule.digital/def/xschule/1.0/code/jahrgangsstufe/nicht_zugeordnet</code>
+                <code>http://xschule.digital/def/xschule/code/jahrgangsstufe/nicht_zugeordnet</code>
             </xsc:jahrgangsstufe>
             <xsc:halbjahr>
-                <code>http://xschule.digital/def/xschule/1.0/code/halbjahr/ganzes_jahr</code>
+                <code>http://xschule.digital/def/xschule/code/halbjahr/ganzes_jahr</code>
             </xsc:halbjahr>
             <xsc:note>
                 <xbd:note>1</xbd:note>
                 <xbd:wortbezeichnung>sehr gut</xbd:wortbezeichnung>
                 <xbd:bewertungsschemaNote>
-                    <xbd:schemaURI>http://xbildung.de/def/xbildung/2025-02-04/code/bewertungsschema/de_kmk_schulnote_6_4_1</xbd:schemaURI>
+                    <xbd:schemaURI>http://xbildung.de/def/xbildung/code/bewertungsschema/de_kmk_schulnote_6_4_1</xbd:schemaURI>
                 </xbd:bewertungsschemaNote>
             </xsc:note>
         </xsc:kurs>
@@ -465,24 +465,24 @@
         <xsc:kurs>
             <xsc:bezeichnung>Förderunterricht Mathematik / Berufsbezogenes Rechnen</xsc:bezeichnung>
             <xsc:fach listURI="urn:xschule-digital:kmk:codeliste:kdsfach" listVersionID="2025-02-25">
-                <code>http://xschule.digital/def/kmk/2025-02-25/code/kdsfach/450</code>
+                <code>http://xschule.digital/def/kmk/code/kdsfach/450</code>
             </xsc:fach>
             <xsc:verpflichtungsgrad>
                 <xsc:code>
-                    <code>http://xschule.digital/def/xschule/1.0/code/verpflichtungsgrad/wahlpflichtunterricht</code>
+                    <code>http://xschule.digital/def/xschule/code/verpflichtungsgrad/wahlpflichtunterricht</code>
                 </xsc:code>
             </xsc:verpflichtungsgrad>
             <xsc:jahrgangsstufe>
-                <code>http://xschule.digital/def/xschule/1.0/code/jahrgangsstufe/nicht_zugeordnet</code>
+                <code>http://xschule.digital/def/xschule/code/jahrgangsstufe/nicht_zugeordnet</code>
             </xsc:jahrgangsstufe>
             <xsc:halbjahr>
-                <code>http://xschule.digital/def/xschule/1.0/code/halbjahr/ganzes_jahr</code>
+                <code>http://xschule.digital/def/xschule/code/halbjahr/ganzes_jahr</code>
             </xsc:halbjahr>
             <xsc:note>
                 <xbd:note>1</xbd:note>
                 <xbd:wortbezeichnung>sehr gut</xbd:wortbezeichnung>
                 <xbd:bewertungsschemaNote>
-                    <xbd:schemaURI>http://xbildung.de/def/xbildung/2025-02-04/code/bewertungsschema/de_kmk_schulnote_6_4_1</xbd:schemaURI>
+                    <xbd:schemaURI>http://xbildung.de/def/xbildung/code/bewertungsschema/de_kmk_schulnote_6_4_1</xbd:schemaURI>
                 </xbd:bewertungsschemaNote>
             </xsc:note>
         </xsc:kurs>
@@ -496,19 +496,19 @@
         <xsc:kurs>
             <xsc:bezeichnung>Fachtheorie Bautechnik</xsc:bezeichnung>
             <xsc:fach listURI="urn:xschule-digital:kmk:codeliste:kdsfach" listVersionID="2025-02-25">
-                <code>http://xschule.digital/def/kmk/2025-02-25/code/kdsfach/110</code>
+                <code>http://xschule.digital/def/kmk/code/kdsfach/110</code>
             </xsc:fach>
             <xsc:jahrgangsstufe>
-                <code>http://xschule.digital/def/xschule/1.0/code/jahrgangsstufe/nicht_zugeordnet</code>
+                <code>http://xschule.digital/def/xschule/code/jahrgangsstufe/nicht_zugeordnet</code>
             </xsc:jahrgangsstufe>
             <xsc:halbjahr>
-                <code>http://xschule.digital/def/xschule/1.0/code/halbjahr/ganzes_jahr</code>
+                <code>http://xschule.digital/def/xschule/code/halbjahr/ganzes_jahr</code>
             </xsc:halbjahr>
             <xsc:note>
                 <xbd:note>1</xbd:note>
                 <xbd:wortbezeichnung>sehr gut</xbd:wortbezeichnung>
                 <xbd:bewertungsschemaNote>
-                    <xbd:schemaURI>http://xbildung.de/def/xbildung/2025-02-04/code/bewertungsschema/de_kmk_schulnote_6_4_1</xbd:schemaURI>
+                    <xbd:schemaURI>http://xbildung.de/def/xbildung/code/bewertungsschema/de_kmk_schulnote_6_4_1</xbd:schemaURI>
                 </xbd:bewertungsschemaNote>
             </xsc:note>
         </xsc:kurs>
@@ -517,19 +517,19 @@
         <xsc:kurs>
             <xsc:bezeichnung>Fachtheorie Ernährung / Lebensmitteltechnik</xsc:bezeichnung>
             <xsc:fach listURI="urn:xschule-digital:kmk:codeliste:kdsfach" listVersionID="2025-02-25">
-                <code>http://xschule.digital/def/kmk/2025-02-25/code/kdsfach/110</code>
+                <code>http://xschule.digital/def/kmk/code/kdsfach/110</code>
             </xsc:fach>
             <xsc:jahrgangsstufe>
-                <code>http://xschule.digital/def/xschule/1.0/code/jahrgangsstufe/nicht_zugeordnet</code>
+                <code>http://xschule.digital/def/xschule/code/jahrgangsstufe/nicht_zugeordnet</code>
             </xsc:jahrgangsstufe>
             <xsc:halbjahr>
-                <code>http://xschule.digital/def/xschule/1.0/code/halbjahr/ganzes_jahr</code>
+                <code>http://xschule.digital/def/xschule/code/halbjahr/ganzes_jahr</code>
             </xsc:halbjahr>
             <xsc:note>
                 <xbd:note>1</xbd:note>
                 <xbd:wortbezeichnung>sehr gut</xbd:wortbezeichnung>
                 <xbd:bewertungsschemaNote>
-                    <xbd:schemaURI>http://xbildung.de/def/xbildung/2025-02-04/code/bewertungsschema/de_kmk_schulnote_6_4_1</xbd:schemaURI>
+                    <xbd:schemaURI>http://xbildung.de/def/xbildung/code/bewertungsschema/de_kmk_schulnote_6_4_1</xbd:schemaURI>
                 </xbd:bewertungsschemaNote>
             </xsc:note>
         </xsc:kurs>
@@ -543,19 +543,19 @@
         <xsc:kurs>
             <xsc:bezeichnung>Fachpraxis Bautechnik</xsc:bezeichnung>
             <xsc:fach listURI="urn:xschule-digital:kmk:codeliste:kdsfach" listVersionID="2025-02-25">
-                <code>http://xschule.digital/def/kmk/2025-02-25/code/kdsfach/110</code>
+                <code>http://xschule.digital/def/kmk/code/kdsfach/110</code>
             </xsc:fach>
             <xsc:jahrgangsstufe>
-                <code>http://xschule.digital/def/xschule/1.0/code/jahrgangsstufe/nicht_zugeordnet</code>
+                <code>http://xschule.digital/def/xschule/code/jahrgangsstufe/nicht_zugeordnet</code>
             </xsc:jahrgangsstufe>
             <xsc:halbjahr>
-                <code>http://xschule.digital/def/xschule/1.0/code/halbjahr/ganzes_jahr</code>
+                <code>http://xschule.digital/def/xschule/code/halbjahr/ganzes_jahr</code>
             </xsc:halbjahr>
             <xsc:note>
                 <xbd:note>1</xbd:note>
                 <xbd:wortbezeichnung>sehr gut</xbd:wortbezeichnung>
                 <xbd:bewertungsschemaNote>
-                    <xbd:schemaURI>http://xbildung.de/def/xbildung/2025-02-04/code/bewertungsschema/de_kmk_schulnote_6_4_1</xbd:schemaURI>
+                    <xbd:schemaURI>http://xbildung.de/def/xbildung/code/bewertungsschema/de_kmk_schulnote_6_4_1</xbd:schemaURI>
                 </xbd:bewertungsschemaNote>
             </xsc:note>
         </xsc:kurs>
@@ -564,21 +564,21 @@
         <xsc:kurs>
             <xsc:bezeichnung>Fachpraxis Ernährung</xsc:bezeichnung>
             <xsc:fach listURI="urn:xschule-digital:kmk:codeliste:kdsfach" listVersionID="2025-02-25">
-                <code>http://xschule.digital/def/kmk/2025-02-25/code/kdsfach/110</code>
+                <code>http://xschule.digital/def/kmk/code/kdsfach/110</code>
             </xsc:fach>
             <xsc:jahrgangsstufe>
-                <code>http://xschule.digital/def/xschule/1.0/code/jahrgangsstufe/nicht_zugeordnet</code>
+                <code>http://xschule.digital/def/xschule/code/jahrgangsstufe/nicht_zugeordnet</code>
             </xsc:jahrgangsstufe>
             <xsc:halbjahr>
-                <code>http://xschule.digital/def/xschule/1.0/code/halbjahr/ganzes_jahr</code>
+                <code>http://xschule.digital/def/xschule/code/halbjahr/ganzes_jahr</code>
             </xsc:halbjahr>
             <xsc:note>
                 <xbd:note>1</xbd:note>
                 <xbd:wortbezeichnung>sehr gut</xbd:wortbezeichnung>
                 <xbd:bewertungsschemaNote>
-                    <xbd:schemaURI>http://xbildung.de/def/xbildung/2025-02-04/code/bewertungsschema/de_kmk_schulnote_6_4_1</xbd:schemaURI>
+                    <xbd:schemaURI>http://xbildung.de/def/xbildung/code/bewertungsschema/de_kmk_schulnote_6_4_1</xbd:schemaURI>
                 </xbd:bewertungsschemaNote>
             </xsc:note>
         </xsc:kurs>
     </xsc:lernbereich>
-</xsc:schueler.bvjzeugnis.0005>
+</xsc:dokumente.bvjzeugnis>

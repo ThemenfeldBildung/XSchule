@@ -5,35 +5,116 @@
          xmlns:xlink="http://www.w3.org/1999/xlink"
          version="5"
          xml:lang="de"
-         xml:id="XSchule.Nachweise.schueler.abiturzeugnis.0002">
-   <title>schueler.abiturzeugnis.0002</title>
-   <subtitle>Nachricht: <emphasis role="codebf">schueler.abiturzeugnis.0002</emphasis>
-   </subtitle><para>Diese Nachricht bildet das Abiturzeugnis ab. Es enthält Informationen zur Art des Zeugnisses, der besuchten Schule, dem jungen Menschen, der Art der Hochschulberechtigung sowie Informationen zu den einzelnen besuchten Kursen sowie Ergebnissen der Abitur-Prüfungen.</para>
-<para>Der Nachrichtentyp ist nur für Abitur-Abschlusszeugnisse geeignet. Zwischenstände, Jahreszeugnisse und andere "Vorstufen" sollen als <xref linkend="XSchule.Nachweise.schueler.zeugnis.0003" role="Titel"/> modelliert werden.</para>
+         xml:id="XSchule.Dokumente.abiturzeugnis">
+   <title>abiturzeugnis</title>
+   <subtitle>Dokument: <emphasis role="codebf">abiturzeugnis</emphasis>
+   </subtitle><para>Bei diesem Dokument handelt es um das Abitur-Abschlusszeugnis. Zwischenstände, Jahreszeugnisse und andere "Vorstufen" sollen als <xref linkend="XSchule.Dokumente.zeugnis" role="Titel"/> modelliert werden.</para>
 
 <para>
-  Der Nachweis <code>schueler.abiturzeugnis.0002</code> stellt eine technische Erweiterung der Klasse <link xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="https://xbildung.de/def/xbildung/current/spec/spezifikation.pdf#XBildung.Baukasten.Dokument">Dokument</link>
- dar. Sie enthält folgende Eigenschaften:<code>sprache</code>, <code>gueltigkeitsdatum</code>, <code>titel</code>, <code>ausstellung</code> und <code>nonce</code>. Für die Erstellung dieses Nachweises gelten folgende Regeln:</para>
+ Das Dokument <code>abiturzeugnis</code> ist eine Erweiterung des XBildungs-Basistyps <link xmlns:xlink="http://www.w3.org/1999/xlink" linkend="externe.modelle">Dokument</link>. Zur stärkeren Standardisierung des Dokuments gelten für die Kindelemente des Basistyps Dokument folgende Vorgaben:</para>
 
-<para><itemizedlist spacing="compact" mark="-">
-<listitem><para>Die Eigenschaft <code>sprache</code> <emphasis>MUSS</emphasis>, üblicherweise mit folgendem Code, verwendet werden: <code>https://publications.europa.eu/resource/authority/language/DEU</code></para></listitem>
-<listitem><para>Die Eigenschaft <code>titel</code> <emphasis>SOLL</emphasis> verwendet werden.</para></listitem>
-<listitem><para>Die Eigenschaft <code>ausstellung</code> <emphasis>KANN</emphasis> verwendet werden. Im Vordergrund steht jedoch die Eigenschaft <code>erwerb</code> aus <code>allgemeineAngaben</code>.</para></listitem>
-<listitem><para>Die Eigenschaften <code>gueltigkeitsdatum</code> und <code>nonce</code> sind <emphasis>KÖNNEN</emphasis> verwendet werden.</para></listitem>
-</itemizedlist>
-</para><figure xml:id="figure.XSchule.Nachweise.schueler.abiturzeugnis.0002">
-      <title>schueler.abiturzeugnis.0002</title>
+<para><informaltable>
+      <tgroup cols="4">
+         <colspec colname="child" colnum="1" colwidth="4*"/>
+         <colspec colname="description" colnum="2" colwidth="10*"/>
+         <colspec colname="type" colnum="3" colwidth="4*"/>
+         <colspec colname="cardinality" colnum="4" colwidth="2*"/>
+
+         <thead>
+            <row>
+               <entry>Kindelement</entry>
+               <entry>Beschreibung</entry>
+               <entry>Typ</entry>
+               <entry>Anz.</entry>
+            </row>
+         </thead>
+
+         <tbody>
+
+            <row>
+               <entry>
+                  <emphasis role="bold">sprache</emphasis>
+               </entry>
+               <entry> Die Eigenschaft MUSS verwendet werden, üblicherweise mit dem Sprachcode
+                     <uri>https://publications.europa.eu/resource/authority/language/DEU</uri>. </entry>
+               <entry>
+                  <emphasis role="codebf">Code.Language</emphasis>
+               </entry>
+               <entry>
+                  <emphasis role="bold">1</emphasis>
+               </entry>
+            </row>
+
+            <row>
+               <entry>
+                  <emphasis role="bold">titel</emphasis>
+               </entry>
+               <entry> Die Eigenschaft SOLL verwendet werden. </entry>
+               <entry>
+                  <emphasis role="codebf">String.Localized</emphasis>
+               </entry>
+               <entry>
+                  <emphasis role="bold">0..1</emphasis>
+               </entry>
+            </row>
+
+            <row>
+               <entry>
+                  <emphasis role="bold">ausstellung</emphasis>
+               </entry>
+               <entry> Die Eigenschaft KANN verwendet werden. Im Vordergrund steht jedoch die
+                  Eigenschaft <emphasis role="bold">erwerb</emphasis> aus <emphasis role="bold"
+                     >allgemeineAngaben</emphasis>.</entry>
+               <entry>
+                  <emphasis role="codebf">xs:date</emphasis> und <emphasis role="codebf">Ortsangabe</emphasis>
+               </entry>
+               <entry>
+                  <emphasis role="bold">0..n</emphasis>
+               </entry>
+            </row>
+
+            <row>
+               <entry>
+                  <emphasis role="bold">gueltigkeitsdatum</emphasis>
+               </entry>
+               <entry> Die Eigenschaft KANN verwendet werden. </entry>
+               <entry>
+                  <emphasis role="codebf">xs:date</emphasis>
+               </entry>
+               <entry>
+                  <emphasis role="bold">0..1</emphasis>
+               </entry>
+            </row>
+
+            <row>
+               <entry>
+                  <emphasis role="bold">nonce</emphasis>
+               </entry>
+               <entry> Die Eigenschaft KANN verwendet werden. </entry>
+               <entry>
+                  <emphasis role="codebf">xs:string</emphasis>
+               </entry>
+               <entry>
+                  <emphasis role="bold">0..1</emphasis>
+               </entry>
+            </row>
+
+         </tbody>
+      </tgroup>
+   </informaltable>
+</para><figure xml:id="figure.XSchule.Dokumente.abiturzeugnis">
+      <title>abiturzeugnis</title>
       <mediaobject>
          <imageobject>
             <imagedata format="svg"
                        align="center"
                        scale="79"
-                       fileref="../../../zeichnungen/XSchule/Nachweise/schueler.abiturzeugnis.0002.svg"/>
+                       fileref="../../../zeichnungen/XSchule/Dokumente/abiturzeugnis.svg"/>
          </imageobject>
       </mediaobject>
    </figure>
-   <para>Diese Nachricht  ist eine Erweiterung des Basistyps <emphasis role="codebf">Dokument</emphasis> (siehe <xref linkend="externe.modelle.XBildung" role="AS"/>).</para>
-   <informaltable xml:id="table.XSchule.Nachweise.schueler.abiturzeugnis.0002">
+   <para>Das Dokument <emphasis role="codebf">abiturzeugnis</emphasis> ist eine Erweiterung des Basistyps <emphasis role="codebf">Dokument</emphasis> (siehe <xref linkend="externe.modelle.XBildung" role="AS"/>).</para>
+   <informaltable xml:id="table.XSchule.Dokumente.abiturzeugnis">
       <tgroup cols="11">
          <colspec colname="indent0" colnum="1" colwidth="5mm"/>
          <colspec colname="indent1" colnum="2" colwidth="5mm"/>
@@ -48,7 +129,7 @@
          <colspec colname="page" colnum="11" colwidth="12mm"/>
          <thead>
             <row>
-               <entry namest="indent0" nameend="page" align="center">Kindelemente von <emphasis role="codebf">schueler.abiturzeugnis.0002</emphasis>
+               <entry namest="indent0" nameend="page" align="center">Kindelemente von <emphasis role="codebf">abiturzeugnis</emphasis>
                </entry>
             </row>
             <row>
@@ -122,7 +203,7 @@
                <entry rowsep="0" colsep="1"/>
                <entry namest="indent1" nameend="page"><para>Hier soll das für das Zeugnis zuständige Bundesland angegeben werden.</para><para>
                      <emphasis role="strong">Umsetzungshinweise:</emphasis>
-                  </para><para><emphasis role="bold">Empfohlen:</emphasis> Die Verwendung dieser Eigenschaft wird nachdrücklich empfohlen. Der fachliche Grund für einen Verzicht, zum Beispiel weil es sich um eine Deutsche Auslandsschulen handelt, sollte mittels einer <code>&lt;bemerkung&gt;</code> erläutert werden.</para></entry>
+                  </para><para><emphasis role="bold">Empfohlen:</emphasis> Die Verwendung dieser Eigenschaft wird nachdrücklich empfohlen. Der fachliche Grund für einen Verzicht, zum Beispiel weil es sich um eine Deutsche Auslandsschulen handelt, sollte mittels einer <xref linkend="XSchule.Baukasten.Bemerkung" role="Titel"/> erläutert werden. Die Bemerkung ist eine freie Formulierung und ermöglicht so verschiedene Angabeformen.</para></entry>
             </row>
             <row>
                <entry rowsep="0" colsep="1"/>
@@ -144,7 +225,7 @@
             </row>
             <row>
                <entry rowsep="0" colsep="1"/>
-               <entry namest="indent1" nameend="page"><para>Hier können Angaben zum Niveau des Bildungsnachweises gemacht werden. Diese Angaben beziehen sich auf die Niveaus des  Europäischen Qualifikationsrahmens (EQR).</para><para>
+               <entry namest="indent1" nameend="page"><para>Hier können Angaben zum Niveau des Bildungsdokuments gemacht werden. Diese Angaben beziehen sich auf die Niveaus des  Europäischen Qualifikationsrahmens (EQR).</para><para>
                      <emphasis role="strong">Umsetzungshinweise:</emphasis>
                   </para><para><emphasis role="bold">Empfohlen:</emphasis> Die Verwendung dieser Eigenschaft wird nachdrücklich empfohlen. Für ein typisches deutsches Abiturzeugnis entspricht der anzuwendende Wert in der Regel:  <code>http://data.europa.eu/snb/eqf/4</code></para></entry>
             </row>
@@ -275,7 +356,7 @@
                <entry rowsep="0" colsep="0"/>
                <entry rowsep="0" colsep="1"/>
                <entry namest="indent2" nameend="child">
-                  <emphasis role="bold">ort</emphasis>
+                  <emphasis role="bold">ortsangabe</emphasis>
                </entry>
                <entry>
                   <emphasis role="codebf">Ortsangabe</emphasis>
@@ -740,7 +821,7 @@
    <para/>
    <section>
       <title>Geschäftsregeln</title>
-      <informaltable xml:id="table.XSchule.Nachweise.schueler.abiturzeugnis.0002.rules">
+      <informaltable xml:id="table.XSchule.Dokumente.abiturzeugnis.rules">
          <tgroup cols="2">
             <colspec colname="id" colnum="1" colwidth="20mm"/>
             <colspec colname="regel" colnum="2" colwidth="140mm"/>

@@ -2,12 +2,104 @@
 
 <!-- TOC start -->
 
+- [Version 1.3 Pre-Release](#version-13)
 - [Version 1.2](#version-12)
 - [Version 1.1](#version-11)
 - [Version 1.0](#version-10)
 - [Version 0.7](#version-07)
 
 <!-- TOC end -->
+
+<!-- TOC --><a name="version-13"></a>
+# Version 1.3 Pre-Release
+ 
+Veröffentlichungsdatum: 05.11.2026
+ 
+## Änderungen an Codelisten
+ 
+Mit der Version 1.3 wurden alle Typ 1-Codelisten auf Typ 3-Codelisten umgestellt, sodass diese nun unabhängig von Releases angepasst werden können. Mit dieser Änderung wurde zudem das URI-Konzept der Code-URI dahingehend angepasst, dass die Version aus der URI entfernt wurde und die Reihenfolge zunächst den Artefakttyp (code) und danach den Herausgeber nennt.
+ 
+## Aufnahme des generischen Abschlusszeugnisses
+ 
+Das generische Abschlusszeugnis wurde mit Version 1.3 neu in XSchule aufgenommen.
+ 
+**Angepasste Elemente**
+ 
+Gegenüber der vorab veröffentlichten generischen HZB wurden folgende Änderungen vorgenommen:
+ 
+- Umbenennung in generisches Abschlusszeugnis.
+- Die Angabe zur `artDerHZB` ist nun optional mit 0..1.
+- Aufnahme von Geburtsmonat- und Jahr.
+- Aufnahme von Staatsangehörigkeiten.
+- Aufnahme von Land, Kreis und Jahr des Erwerbs einschließlich des Staates des Erwerbs und verwaltungspolitischer Kodierung.
+- Aufnahme des EQR-Niveaus.
+ 
+## Anpassungen an der Schulbescheinigung
+ 
+**Angepasste Elemente**
+ 
+Folgende Elemente wurden angepasst:
+ 
+- Die Beschreibung der Schulbescheinigung wurde vereinheitlicht.
+- Aufnahme der Klasse `Beurlaubung` mit Kardinalität 0..* mit Beginn- und Enddatum.
+- Die Beschreibung der Eigenschaft `bildungsgang` war fehlerhaft und wurde korrigiert.
+- Die Eigenschaft `klasse` zur Angabe der besuchten Klasse wurde als String.Localized hinzugefügt.
+- Das Geschlecht des jungen Menschen wurde zur Schulbescheinigung als optionales Element hinzugefügt.
+- Das Lernzeitmodell kann in der Schulbescheinigung erfasst werden. Bei einem Schulbesuch in Teilzeit ist die Angabe von Stunden pro Woche möglich.
+ 
+## Anpassungen am Abiturzeugnis
+ 
+**Angepasste Elemente**
+ 
+Folgende Elemente wurden angepasst:
+ 
+- Die Beschreibungstexte im Abiturzeugnis wurden vereinheitlicht.
+- Der Beschreibungstext für die Angabe des Bundeslandes wurde überarbeitet.
+ 
+## Anpassungen am Wechseldokument
+ 
+**Angepasste Elemente**
+ 
+Folgende Elemente wurden angepasst:
+ 
+- Anpassung beim gesetzlichen Vertreter: Bislang konnte zwischen einer Organisation und einer natürlichen Person unterschieden werden. Die Differenzierung wurde angepasst und unterscheidet nun zwischen juristischer und natürlicher Person.
+- Aufnahme zur Angabe der besuchten Klasse in `SchuleBesucht` mit 0..1.
+ 
+## Sonstige Änderungen
+ 
+Die Nachrichten und Nachweise wurden nach dem Vorbild von XHochschule umbenannt zu `schulwechsel`, `abiturzeugnis`, `zeugnis`, `schulbescheinigung`, `bvjzeugnis` und `abschlusszeugnis`.
+ 
+Die Nachrichten und Nachweise wurden konsistent als Dokument umbenannt.
+ 
+Die Klasse `AllgemeinerName` wurde angepasst. Die `AlternativeRepraesentation` wurde aus den Kernkomponenten entfernt. Die Beschreibung wurde angepasst. Der Datentyp ist String.
+ 
+Vereinheitlichung der Ortsangabe. Die Ortsangabe wird nun einheitlich über die Eigenschaft `ortsangabe` eingebunden.
+ 
+## Liste der umgesetzten Tickets
+ 
+Folgende (intern dokumentierte) Tickets wurden umgesetzt:
+ 
+- XSC-418 Anpassung GesetzlicherVertreter:organisation
+- XSC-461 Aufnahme Lernzeitmodell in Schulbescheinigung
+- XSC-462 Aufnahme Klasse als Freitext
+- XSC-463 Aufnahme Geschlecht in Schulbescheinigung
+- XSC-467 Überarbeitung Beschreibungstext Abiturzeugnis
+- XSC-469 Anpassung der Beschreibung für das Bundesland bei Abiturzeugnis
+- XSC-472 Vereinheitlichung AllgemeinerName
+- XSC-475 Aufnahme von Anforderungen aus dem Hochschulstatistikgesetz
+- XSC-476 Umbenennung der Nachweise nach Vorbild XHS
+- XSC-477 Vereinheitlichung der Bezeichnung: Dokument statt Nachricht
+- XSC-478 Generische HZB zu Abschlusszeugnis umbenennen und `artDerHZB` auf 0..1 setzen
+- XSC-481 Aufnahme Beurlaubung in Schulbescheinigung
+- XSC-482 Vereinheitlichung der Beschreibung Schulbescheinigung/Schulbesuchsbescheinigung
+- XSC-485 Umstellung der Codelisten auf Typ3
+- XSC-486 Aufnahme von Fachrichtung im Abschlusszeugnis
+- XSC-488 Aufnahme von Staatsangehörigkeit in Schüler
+- XSC-489 Vereinheitlichung der Kernkomponente Ort über ortsangabe
+- XSC-490 Anpassung der Beschreibung bildungsgang in Schulbescheinigung
+- XSC-491 Einbindung der neuen Version XBildung 1.3
+- XSC-495 neues Kapitel zur Nutzung von Codelisten angelegt.
+- XSC-504 Aufnahme von Angaben zur Klasse in Wechseldokument
 
 <!-- TOC --><a name="version-12"></a>
 # Version 1.2
